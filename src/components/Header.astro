@@ -20,14 +20,14 @@ const links = [['#makis', 'Makis'], ['#barra', 'La barra'], ['#barra-libre', 'Ba
 </div>
 
 <style>
-  /* La cabecera es la cinta de nori: siempre negra, siempre legible */
+  /* La cabecera es una cinta de nori que cuelga del borde: siempre negra, siempre legible */
   .top {
     --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
-    position: fixed; z-index: 20; top: 0.75rem; left: var(--edge); right: var(--edge);
-    display: flex; align-items: center; gap: 2rem; padding: 0.4rem 0.4rem 0.4rem calc(var(--pad) - var(--edge)); border-radius: 99px;
+    position: fixed; z-index: 20; top: 0; left: var(--edge); right: var(--edge);
+    display: flex; align-items: center; gap: 2rem; padding: 0.6rem 0.6rem 0.6rem calc(var(--pad) - var(--edge)); border-radius: 0 0 1.75rem 1.75rem;
     background: var(--nori); color: var(--arroz);
   }
-  .logo { width: clamp(5.25rem, 7.6vw, 7rem); padding-block: 0.6rem; }
+  .logo { width: clamp(5.25rem, 7.6vw, 7rem); padding-block: 0.8rem; }
   nav { margin-left: auto; }
   nav ul { display: flex; gap: clamp(1rem, 2vw, 1.9rem); }
   nav a {
@@ -48,14 +48,16 @@ const links = [['#makis', 'Makis'], ['#barra', 'La barra'], ['#barra-libre', 'Ba
 
   @media (max-width: 60rem) {
     nav, .top > .btn { display: none; }
-    .top { justify-content: space-between; }
+    .top { --edge: 0px; justify-content: space-between; padding-right: var(--pad); }
     .menu { display: block; }
     summary {
       display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; cursor: pointer; list-style: none;
       font: 800 0.9375rem/1 var(--display); font-stretch: 110%; background: var(--arroz); color: var(--nori);
     }
     summary::-webkit-details-marker { display: none; }
-    .menu ul { position: absolute; left: 0; right: 0; top: calc(100% + 0.5rem); padding: 1rem 1.35rem 1.25rem; border-radius: 1.75rem; background: var(--nori); max-height: calc(100svh - 6rem); overflow-y: auto; overscroll-behavior: contain; }
+    /* al abrirse, la misma cinta se sigue desenrollando */
+    .top:has(.menu[open]) { border-radius: 0; }
+    .menu ul { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 0.5rem var(--pad) 1.25rem; border-radius: 0 0 1.75rem 1.75rem; background: var(--nori); max-height: calc(100svh - 5rem); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72); clip-path: inset(0 -100vmax -100vmax); }
     .menu li + li { border-top: 2px solid var(--nori-2); }
     .menu a { display: block; padding: 0.95rem 0; font-size: 1.5rem; text-decoration: none; }
   }

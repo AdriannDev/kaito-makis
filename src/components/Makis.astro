@@ -27,7 +27,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
     </dl>
   </div>
 
-  <div class="mandos">
+  <div class="mandos" data-mandos>
     <button class="redondo" type="button" data-paso="-1" aria-label="Maki anterior"><Icon name="left" /></button>
     <button class="btn dark desarmar" type="button" data-desarmar aria-pressed="false"><Icon name="layers" /><span>Desarmar</span></button>
     <button class="redondo" type="button" data-paso="1" aria-label="Maki siguiente"><Icon name="right" /></button>
@@ -64,11 +64,14 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   }
   .visor[data-tone='rice'] { color: var(--arroz); }
   .nombre {
-    position: absolute; z-index: 1; left: 50%; top: clamp(5.25rem, 11vh, 7rem); width: calc(100% - 2 * var(--pad)); translate: -50% 0;
+    --alto: clamp(5.25rem, 11vh, 7rem);
+    position: absolute; z-index: 1; left: 50%; top: var(--alto); width: calc(100% - 2 * var(--pad)); translate: -50% 0;
     font-family: var(--display); font-weight: 900; font-size: calc(var(--fd) * (100vw - 2 * var(--pad))); font-stretch: var(--wd);
     line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; text-align: center;
-    transition: font-stretch 0.8s var(--out), font-size 0.8s var(--out), opacity 0.5s var(--out);
+    transition: font-stretch 0.8s var(--out), font-size 0.8s var(--out), top 0.8s var(--out), opacity 0.5s var(--out);
   }
+  /* la tilde y la eñe piden aire bajo la cabecera */
+  .nombre[data-tilde] { top: max(var(--alto), 5rem + 0.16em); }
   .visor[data-abierto] .nombre { opacity: 0.12; }
   .plato { position: absolute; left: 50%; top: 20svh; width: min(46vw, 74svh); height: calc(80svh - 8.5rem); translate: -50% 0; }
   .giro { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; border-radius: 3rem; }
@@ -76,8 +79,10 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   .quieto { position: absolute; left: 50%; top: 20svh; height: calc(80svh - 8.5rem); width: auto; max-width: none; translate: -50% 0; }
   :global(.js-3d) .quieto { display: none; }
 
-  .ficha { position: relative; z-index: 3; max-width: 25rem; align-self: end; }
-  .ficha h3 { font-size: clamp(2rem, 3vw, 3rem); }
+  .ficha { position: relative; z-index: 3; max-width: min(25rem, 30vw); align-self: end; }
+  /* el nombre gigante ya se lee; el chico toma su lugar cuando el maki se desarma */
+  .ficha h3 { font-size: clamp(2rem, 3vw, 3rem); opacity: 0; transition: opacity 0.4s var(--out); }
+  .visor[data-abierto] .ficha h3 { opacity: 1; }
   .nota { margin-top: 0.5rem; font-size: 1.1875rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }
   dl { margin-top: 1rem; display: grid; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.4; }
   dt { font-weight: 800; }
@@ -125,11 +130,11 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
 
   @media (max-aspect-ratio: 1) {
     .frente { grid-template: minmax(0, 1fr) auto auto auto / 1fr; padding: 7.4rem var(--pad) 1rem; gap: 0.75rem; }
-    .nombre { font-size: calc(var(--fm) * (100vw - 2 * var(--pad))); font-stretch: var(--wm); top: 5rem; }
+    .nombre { font-size: calc(var(--fm) * (100vw - 2 * var(--pad))); font-stretch: var(--wm); --alto: 5rem; }
     .plato { position: relative; left: auto; top: auto; width: 100%; height: 100%; translate: none; }
     .quieto { top: 7.4rem; height: calc(100svh - 28rem); }
     .ficha { max-width: none; }
-    .ficha h3 { display: none; }
+    .ficha h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .nota { margin: 0; font-size: 1.0625rem; }
     dl { margin-top: 0.6rem; gap: 0.25rem; font-size: 0.875rem; }
     dl div { display: flex; gap: 0.5rem; }
@@ -147,10 +152,11 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   @media (max-height: 34rem) and (min-aspect-ratio: 1) {
     .pin { min-height: 0; }
     .frente { margin-top: -100svh; padding: 4.75rem var(--pad) 0.25rem; gap: 0.25rem 1rem; }
-    .nombre { top: 4.75rem; }
-    .plato, .quieto { top: 4.75rem; height: calc(100svh - 8.75rem); }
+    .nombre { --alto: 4.75rem; }
+    .plato, .quieto { top: 5.25rem; height: calc(100svh - 9.25rem); }
     .ficha { max-width: 13rem; }
-    .ficha h3, dl, .fn { display: none; }
+    .ficha h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    dl, .fn { display: none; }
     .nota { font-size: 1rem; }
     .cortes { padding-block: 0; gap: 0.75rem; }
     .cortes button { width: 2.4rem; padding: 0.35rem 0.25rem 0.2rem; }

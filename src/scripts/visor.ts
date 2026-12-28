@@ -44,6 +44,7 @@ export function visor() {
     s.setProperty('--fm', String(m.fit.m[0]));
     s.setProperty('--wm', `${m.fit.m[1]}%`);
     big.textContent = m.name;
+    big.toggleAttribute('data-tilde', /[áéíóúñ]/i.test(m.name));
     field('name').textContent = m.name;
     field('note').textContent = m.note;
     field('inside').textContent = m.inside.join(', ');

@@ -48,6 +48,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const roll = $('[data-rollo]');
   const plate = $('[data-plato]');
   const front = $('[data-frente]');
+  const header = $('[data-top]');
+  const keys = $('[data-mandos]');
   const after = $('#carta');
   const tint = $('[data-field] i');
   const lines = [...document.querySelectorAll<HTMLElement>('[data-capa]')];
@@ -338,6 +340,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const place = (k: number) => {
     const r = plate.getBoundingClientRect();
     const host = front.getBoundingClientRect();
+    const panel = keys.getBoundingClientRect();
     const show = k > 0.86;
     // El relleno sale hacia la derecha y lo de encima se reparte; en vertical todo va a la derecha.
     const narrow = tall();
@@ -350,24 +353,36 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
           box.getCenter(spot);
           const mid = stage.project(spot.x, spot.y, spot.z);
           const rim = stage.project(side ? box.max.x : box.min.x, spot.y, l.layer.role === 'fill' ? box.max.z : 0);
-          return { ...l, x: mix(mid.x, rim.x, 0.8), y: mid.y };
+          const w = l.li.offsetWidth;
+          const lh = l.li.offsetHeight;
+          // al borde del plato; si hay sitio al lado, sin taparle nada a la pieza
+          const right = Math.min(narrow ? r.right : Math.max(r.right + air, rim.x + 16 + w), innerWidth - 12);
+          const left = Math.max(narrow ? r.left : Math.min(r.left - air, rim.x - 16 - w), 12);
+          return { li: l.li, w, lh, px: mix(mid.x, rim.x, 0.8), py: mid.y, x: side ? right - w : left, y: mid.y };
         })
-        .sort((u, v) => u.y - v.y);
-      let floor = -Infinity;
+        .sort((u, v) => u.py - v.py);
+      // bajando, ningún rótulo queda bajo la cabecera ni sobre el anterior
+      let edge = header.getBoundingClientRect().bottom + 6;
       for (const l of list) {
-        const w = l.li.offsetWidth;
-        const lh = l.li.offsetHeight;
-        const y = Math.max(l.y, floor);
-        floor = y + lh + 6;
-        const x = side ? Math.min(r.right + air, innerWidth - 12) - w : Math.max(r.left - air, 12);
-        const from = side ? x : x + w;
-        const dx = l.x - from;
-        const dy = l.y - y;
-        l.li.style.transform = `translate(${(x - host.left).toFixed(1)}px, ${(y - lh / 2 - host.top).toFixed(1)}px)`;
-        l.li.style.setProperty('--l', `${Math.max(0, Math.hypot(dx, dy) - 4).toFixed(1)}px`);
-        l.li.style.setProperty('--r', `${(Math.atan2(dy, dx) - (side ? Math.PI : 0)).toFixed(4)}rad`);
-        l.li.classList.toggle('der', side);
-        l.li.classList.toggle('on', show && apartTo === 1);
+        l.y = Math.max(l.y, edge + l.lh / 2);
+        edge = l.y + l.lh / 2 + 6;
+      }
+      // subiendo, ninguno tapa los botones
+      edge = Infinity;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const l = list[i];
+        if (l.x < panel.right && l.x + l.w > panel.left - 8) edge = Math.min(edge, panel.top - 8);
+        l.y = Math.min(l.y, edge - l.lh / 2);
+        edge = l.y - l.lh / 2 - 6;
+      }
+      for (const { li, w, lh, px, py, x, y } of list) {
+        const dx = px - (side ? x : x + w);
+        const dy = py - y;
+        li.style.transform = `translate(${(x - host.left).toFixed(1)}px, ${(y - lh / 2 - host.top).toFixed(1)}px)`;
+        li.style.setProperty('--l', `${Math.max(0, Math.hypot(dx, dy) - 4).toFixed(1)}px`);
+        li.style.setProperty('--r', `${(Math.atan2(dy, dx) - (side ? Math.PI : 0)).toFixed(4)}rad`);
+        li.classList.toggle('der', side);
+        li.classList.toggle('on', show && apartTo === 1);
       }
     }
   };

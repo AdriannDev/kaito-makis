@@ -67,7 +67,7 @@ import Icon from './Icon.astro';
     pointer-events: none;
   }
   /* se queda debajo mientras el maki 3D aparece encima */
-  .js-3d .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
+  :global(.js-3d) .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
 
   .copy { position: relative; z-index: 3; width: min(45vw, 44rem); container-type: inline-size; }
   h1 { font-size: 100cqi; }
@@ -81,6 +81,7 @@ import Icon from './Icon.astro';
   .hoy { display: grid; justify-items: start; margin-top: var(--aire); font-size: 0.9375rem; }
   .hoy a { text-decoration: none; display: block; padding-block: 0.35rem; }
   .hoy a:hover span { text-decoration: underline; }
+  @media (pointer: coarse) { .hoy a { padding-block: 0.7rem; } }
   .hoy strong { font-weight: 700; margin-right: 0.35em; }
 
   .abre {
@@ -107,12 +108,13 @@ import Icon from './Icon.astro';
     }
     .arte { bottom: auto; height: calc(1430 * var(--u) + 1.5rem); border-bottom: 10px solid var(--arroz); }
     .delante { border-color: transparent; }
-    .copy { width: auto; padding: 1.5rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom)); }
+    /* el maki baja por delante del texto: crema sobre crema no se lee */
+    .copy { z-index: 1; width: auto; padding: 1.5rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom)); }
     h1 { font-size: calc(100cqi - 2.5rem); }
     .lead { margin-top: 1rem; }
     .cta { margin-top: 1.25rem; flex-wrap: nowrap; gap: 0.5rem; }
     .cta .btn { flex: 1 1 auto; padding-inline: 0.8rem; font-size: 0.9375rem; font-stretch: 88%; }
-    .hoy { margin-top: 1rem; font-size: 0.875rem; }
+    .hoy { margin-top: 0.6rem; font-size: 0.875rem; }
     .abre { display: none; }
   }
 </style>

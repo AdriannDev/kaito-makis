@@ -48,7 +48,7 @@ const plato = (id: string) => platos.find((p) => p.id === id)!;
   h2 .wide { font-size: clamp(1.7rem, 5.4vw, 5.7rem); margin-top: 0.12em; }
 
   .fila { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.4vw, 2.5rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
-  li { grid-column: span var(--c); display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+  li { grid-column: span var(--c); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
   .hueco { height: clamp(17rem, 33vw, 33rem); display: flex; align-items: flex-end; border-bottom: 10px solid var(--arroz); margin-inline: calc(clamp(1rem, 2.4vw, 2.5rem) / -2); padding-inline: calc(clamp(1rem, 2.4vw, 2.5rem) / 2); }
   li:first-child .hueco { margin-left: calc(var(--pad) * -1); padding-left: var(--pad); }
   li:last-child .hueco { margin-right: calc(var(--pad) * -1); padding-right: var(--pad); }
