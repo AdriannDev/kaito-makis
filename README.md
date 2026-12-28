@@ -2,6 +2,8 @@
 
 Web de [KAI-TO](https://www.instagram.com/kaitosushipe/), barra de sushi japo-peruana en Miraflores y Surco. Una sola página que muestra los 22 makis en 3D, el resto de la carta con fotos del restaurante, la barra libre con su calculadora, la reserva por WhatsApp y la salida a Rappi. No vende en la web.
 
+La carta completa tiene su propia página, `/carta/`: cada plato con su foto y su precio, y un pedido que se arma ahí mismo y sale por WhatsApp.
+
 ![Portada de la web](public/og.jpg)
 
 ## Correrla
@@ -46,6 +48,8 @@ Todo lo que cambia seguido está en `src/data`. Después de editar, `npm test` a
 | Alitas, gyozas, tragos y demás platos | `platos.json`, y su foto en `src/assets/fotos/<id>.jpg` |
 | Precios de la calculadora «¿Le ganas a la barra?» | `barra.json`, en `carta`. Son los mismos de la carta: `npm test` avisa si no coinciden |
 | Makis: nombre, ingredientes, familia y color | `makis.json` |
+| Carta completa: alitas por salsa, piqueos, bebidas, postres, menú kids y makis de la barra libre | `carta.json` |
+| Fotos de la carta | `src/assets/carta/<id>.webp`, y su descripción en `carta-fotos.json` |
 
 **Fiestas.** `fiestas.json` llega hasta el 1 de enero de 2027: hay que agregar las fechas siguientes cuando el restaurante las anuncie. Cada una lleva `"closed": true` si no abren o `"close": "18:30"` si cierran antes:
 
@@ -55,12 +59,24 @@ Todo lo que cambia seguido está en `src/data`. Después de editar, `npm test` a
 
 Los feriados nacionales, que cobran precio de fin de semana, no van ahí: se calculan solos en `src/lib/lima.ts`, Semana Santa incluida.
 
+### La carta
+
+Los makis y los combos de `/carta/` salen de `makis.json` y `combos.json`, los mismos de la portada. Lo demás está en `carta.json`:
+
+- **Precio.** Si el plato lleva `"price": 18`, sale con un botón que lo suma al pedido. Si todavía no tiene precio, lleva `"donde": "En el local"` y se lee eso en su lugar. Uno de los dos, nunca ambos.
+- **Foto.** El nombre del archivo es el `id` del plato (en las alitas, `alitas-<id>`). Un plato sin foto sale con su nombre en grande, y la foto aparece sola cuando el archivo existe. La lista de lo que falta está en [FUENTES.md](src/assets/carta/FUENTES.md).
+- **Encuadre.** Si el recorte corta el plato, `"focus": "50% 30%"` en `carta-fotos.json` mueve lo que se ve: primero a lo ancho, después a lo alto.
+- **Alitas.** `tamanos` acepta hasta tres tamaños. `hot` va de 0 a 3 ajíes.
+
+El pedido se guarda en el navegador de cada persona, no en un servidor. Los nombres y precios se leen siempre de la carta publicada.
+
 ### Agregar un maki
 
 1. Copia uno parecido en `src/data/makis.json`. `inside` y `outside` son los textos de la carta; `fill`, `cover`, `sauce`, `toppers` y `skin` eligen las piezas 3D de `public/cocina`.
 2. `python tools/type/fit.py` calcula el ancho de letra para que el nombre llene la pantalla.
 3. Con `npm run lab` abierto en otra terminal, `node tools/lab/fijas.mjs <id>` genera sus imágenes fijas. Si falta Playwright, el mismo comando dice cómo instalarlo.
-4. `npm test` confirma que no falta nada.
+4. Guarda su foto en `src/assets/carta/<id>.webp` y descríbela en `src/data/carta-fotos.json`.
+5. `npm test` confirma que no falta nada.
 
 Si el maki lleva un ingrediente que todavía no existe en 3D, se modela en `tools/kitchen` y se empaqueta con `npm run cocina`. Los pasos 2 y este usan Python 3.13 con `pip install -r tools/requirements.txt`.
 
@@ -73,7 +89,7 @@ Si el maki lleva un ingrediente que todavía no existe en 3D, se modela en `tool
 ```
 src/data        carta, precios, locales y fechas
 src/lib         reglas del negocio, sin pantalla: horarios, barra libre, WhatsApp
-src/components  una sección por archivo
+src/components  una sección por archivo; las de la carta, en src/components/carta
 src/scripts     interacción de cada sección
 src/stage       escena 3D: arroz, alga, rollo, luces y cámara
 tools/kitchen   modelado de ingredientes en Python
@@ -86,4 +102,5 @@ tests           pruebas de src/lib, de los datos y del 3D
 - [PRODUCT.md](PRODUCT.md): para quién es, qué debe lograr y qué falta confirmar con el restaurante.
 - [DESIGN.md](DESIGN.md): colores, letra, formas, componentes y reglas de diseño.
 - [Diseño de la web](docs/superpowers/specs/2026-12-27-web-kaito-design.md) y [plan de trabajo](docs/superpowers/plans/2026-12-27-web-kaito.md).
-- [Origen de fotos y recursos](src/assets/fotos/FUENTES.md).
+- [Diseño de la carta](docs/superpowers/specs/2026-12-28-carta-design.md).
+- Origen de las fotos: [portada y recursos](src/assets/fotos/FUENTES.md) y [carta](src/assets/carta/FUENTES.md).

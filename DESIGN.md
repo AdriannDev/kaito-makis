@@ -261,6 +261,18 @@ Fondo #fbfbf6, borde de 2px en nori, 3.25rem de alto. **Focus:** contorno coral 
 
 Pastilla chica que dice «Japón» (crema) o «Perú» (coral). Solo donde la historia es de dónde viene cada capa.
 
+### La carta (`/carta/`)
+
+Es la pared negra de los locales cubierta de platos: primero se elige con los ojos y después se lee. Sus cortes son 46rem (una columna, fotos de borde a borde) y 70rem (tablet: el plato grande toma la fila entera).
+
+- **Pared:** 36 piezas en una cuadrícula de 12 por 5, o 10 en el celular, sin huecos y con 4px entre ellas. Cada pieza tiene dos caras: la foto y un color plano. Al abrir se voltean en ola desde el letrero; al pasar por una categoría, las demás muestran su dorso. El letrero del centro escribe el nombre del plato y lo estira hasta llenar la línea.
+- **Riel:** las categorías cuelgan de la cabecera y la acompañan. La sección a la vista se ensancha de 62 % a 132 %.
+- **Plato:** foto recta, sin esquinas redondas ni marco, con el nombre angosto debajo. Al pasar, el nombre se ensancha y la foto crece 6 %. Cada familia tiene un plato grande: el de la mejor foto. La comida se ve entera: si el recorte la corta, se mueve el encuadre.
+- **Plato sin foto:** su nombre en letra angosta llena el cuadro negro. Nunca se usa la foto de otro.
+- **Precio:** pastilla de línea con un signo más. Al tocarla se llena de coral y pasa a contador.
+- **Vitrina:** los platos a pantalla completa, uno tras otro, como en una barra giratoria: entran de canto y se ponen de frente. En computadora la foto va entera; en el celular, de borde a borde.
+- **Tu pedido:** hoja crema que entra por la derecha. Reúne lo elegido y termina en un solo botón, el de WhatsApp.
+
 ## Do's and Don'ts
 
 ### Do:
