@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import { locales, type Local } from '../lib/hours';
 import { time12 } from '../lib/lima';
-import neon from '../assets/fotos/neon.jpg';
 import mesa from '../assets/fotos/mesa.jpg';
 import neonMesa from '../assets/fotos/neon-mesa.jpg';
+import trago from '../assets/fotos/trago-naranja.jpg';
 import Icon from './Icon.astro';
 
 const rango = ([a, b]: Local['hours']['sunday']) => `${time12(a)} a ${time12(b)}`;
@@ -31,9 +31,9 @@ const rango = ([a, b]: Local['hours']['sunday']) => `${time12(a)} a ${time12(b)}
   </div>
 
   <div class="fotos">
-    <Image src={neonMesa} alt="Mesa servida con makis y una jarra roja, frente a la pared de neones" widths={[360, 540]} sizes="(max-width: 52rem) 46vw, 26vw" loading="lazy" />
+    <Image src={neonMesa} alt="Mesa servida con makis y una jarra roja, frente a la pared negra con dibujos de neón y el logo KAI-TO" widths={[360, 540]} sizes="(max-width: 52rem) 46vw, 26vw" loading="lazy" />
     <Image src={mesa} alt="Mesa con cuatro platos de makis y alitas, vista desde arriba" widths={[540, 800, 1080]} sizes="(max-width: 52rem) 92vw, 42vw" loading="lazy" />
-    <Image src={neon} alt="Pared negra con dibujos de neón: el logo KAI-TO, makis, peces y un letrero All you can eat" widths={[360, 540]} sizes="(max-width: 52rem) 46vw, 26vw" loading="lazy" />
+    <Image src={trago} alt="Trago de naranja con borde de ají sobre una mesa de madera" widths={[360, 540]} sizes="(max-width: 52rem) 46vw, 26vw" loading="lazy" />
   </div>
 </section>
 

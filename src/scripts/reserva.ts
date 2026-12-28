@@ -110,8 +110,9 @@ export function reserva() {
       return;
     }
     const v = values();
-    const a = Object.assign(document.createElement('a'), { href: waLink(v.local.phone, reservaMessage(v)), target: '_blank', rel: 'noopener' });
-    a.click();
+    // en el celular la misma pestaña abre la app; una nueva quedaría en blanco
+    const target = matchMedia('(hover: hover)').matches ? '_blank' : '_self';
+    Object.assign(document.createElement('a'), { href: waLink(v.local.phone, reservaMessage(v)), target, rel: 'noopener' }).click();
   });
 
   return (iso: string) => {

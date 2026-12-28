@@ -19,7 +19,10 @@ const fotos = {
 <section class="carta solid" id="carta" aria-labelledby="carta-t">
   <header>
     <h2 id="carta-t" class="wide">Veintidós makis</h2>
-    <p class="precio"><strong class="tight num">S/ 28</strong> <span>los 12 cortes, el que elijas</span></p>
+    <div>
+      <p class="precio"><strong class="tight num">S/ 28</strong> <span>los 12 cortes, el que elijas</span></p>
+      <p class="pista">Toca uno para verlo de cerca<span>, girarlo y desarmarlo</span>.</p>
+    </div>
   </header>
 
   {families.map((f) => (
@@ -47,11 +50,13 @@ const fotos = {
 
 <style>
   .carta { margin-top: -100svh; background: var(--arroz); color: var(--nori); padding: var(--gap) var(--pad); border-radius: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem) 0 0; }
-  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; }
   h2 { font-size: clamp(2.1rem, 7.2vw, 7.5rem); }
   .precio { display: flex; align-items: end; gap: 0.75rem; font-weight: 600; line-height: 1.2; }
   .precio strong { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.8; }
   .precio span { max-width: 9rem; }
+  .pista { margin-top: 1.1rem; max-width: 17.5rem; line-height: 1.4; }
+  :global(html:not(.js-3d)) .pista span, :global(html:not(.js)) .pista { display: none; }
 
   .fam { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3.5rem, 8vw, 7rem); align-items: start; }
   .foto { position: sticky; top: 6rem; height: min(34rem, calc(100svh - 8rem)); overflow: hidden; border-radius: var(--arco); background: var(--arroz-2); }
@@ -79,6 +84,7 @@ const fotos = {
   @media (min-width: 52rem) { a:hover .n, a:focus-visible .n { font-stretch: 100%; } }
 
   @media (max-width: 52rem) {
+    header { grid-template-columns: minmax(0, 1fr); }
     .fam { grid-template-columns: 1fr; gap: 1.5rem; }
     .foto { position: static; height: 72vw; max-height: 26rem; }
     .n { white-space: normal; }

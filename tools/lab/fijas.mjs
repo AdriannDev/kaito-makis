@@ -21,7 +21,7 @@ const worker = async () => {
     await page.waitForFunction(() => document.title === 'listo', null, { timeout: 40000 });
     const png = await page.screenshot({ omitBackground: true });
     const out = `public/quietos/${job.id}.webp`;
-    const { size } = await sharp(png).webp({ quality: 82, alphaQuality: 88, effort: 5 }).toFile(out);
+    const { size } = await sharp(png).webp({ quality: job.id === 'rollo' ? 68 : 82, alphaQuality: 88, effort: 5 }).toFile(out);
     // versión chica para la lista de la carta
     if (makis.includes(job.id)) await sharp(png).resize(224).webp({ quality: 80, alphaQuality: 85, effort: 5 }).toFile(`public/quietos/mini/${job.id}.webp`);
     console.log(out, `${(size / 1024) | 0} KB`);

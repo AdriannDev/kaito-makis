@@ -66,7 +66,8 @@ import Icon from './Icon.astro';
     position: absolute; z-index: 2; left: var(--gx); top: calc(var(--gy) - 25.6 * var(--u)); width: calc(900 * var(--u)); max-width: none; transform: translate(-50%, -50%);
     pointer-events: none;
   }
-  .js-3d .quieto { visibility: hidden; }
+  /* se queda debajo mientras el maki 3D aparece encima */
+  .js-3d .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
 
   .copy { position: relative; z-index: 3; width: min(45vw, 44rem); container-type: inline-size; }
   h1 { font-size: 100cqi; }

@@ -14,7 +14,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const thrifty = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 // ?3d la fuerza en un equipo que dibuja por software
 const force = import.meta.env.DEV || new URLSearchParams(location.search).has('3d');
-const able = () => !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !force });
+const able = () => {
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !force });
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const card = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return force || !/swiftshader|llvmpipe|software|basic render/i.test(card);
+};
 if (!calm && !thrifty && able()) {
   const start = () => {
     import('../stage/director')

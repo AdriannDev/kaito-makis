@@ -256,13 +256,13 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
     // Maki suelto
     const free = inVisor ? c : 0;
-    if (!inVisor && worn !== hero) {
+    if (!inVisor && worn.id !== hero.id) {
       solo.dress(heroLayers);
       worn = hero;
       swap = 1;
       next = null;
       relabel();
-    } else if (inVisor && worn !== wanted && !next && c > 0.4) void change(wanted, 1);
+    } else if (inVisor && worn.id !== wanted.id && !next && c > 0.4) void change(wanted, 1);
 
     let land = 1;
     let whirl = 0;
@@ -389,7 +389,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   };
 
   const fit = () => {
-    // en móvil la barra del navegador cambia el alto: se usa el alto grande para no saltar
+    // incluye la barra del navegador del celular, que aparece y desaparece
     stage.resize(canvas.clientWidth, canvas.clientHeight, pace.scale);
     wake();
   };
