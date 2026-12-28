@@ -10,22 +10,25 @@ import { ruta } from '../lib/ruta';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 // Sin dominio definido (SITE_URL) la web funciona igual, pero no afirma cuál es su dirección
-const url = Astro.site && new URL(import.meta.env.BASE_URL, Astro.site).href;
-const image = Astro.site ? new URL(ruta('og.jpg'), Astro.site).href : ruta('og.jpg');
+const absoluta = (r: string) => Astro.site && new URL(r, Astro.site).href;
+const url = absoluta(Astro.url.pathname);
+const inicio = absoluta(ruta(''));
+const image = absoluta(ruta('og.jpg')) ?? ruta('og.jpg');
 const day = (d: string[], [opens, closes]: [string, string]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d, opens, closes });
 const ld = {
   '@context': 'https://schema.org',
   '@graph': locales.map((l) => ({
     '@type': 'Restaurant',
-    '@id': `${url ?? ''}#local-${l.id}`,
+    '@id': `${inicio ?? ''}#local-${l.id}`,
     name: `KAI-TO Barra Fusión ${l.name}`,
-    url,
-    image: url && image,
+    url: inicio,
+    logo: absoluta(ruta('logo.svg')),
+    image: inicio && image,
     telephone: l.phone,
     servesCuisine: ['Sushi', 'Nikkei', 'Japonesa', 'Peruana'],
     priceRange: `${soles(combos[0].price)} a ${soles(combos[combos.length - 1].price)}`,
     acceptsReservations: true,
-    hasMenu: url && `${url}#makis`,
+    hasMenu: inicio && `${inicio}#makis`,
     hasMap: l.maps,
     address: { '@type': 'PostalAddress', streetAddress: l.geo.street, addressLocality: l.geo.district, addressRegion: 'Lima', addressCountry: 'PE' },
     openingHoursSpecification: [
@@ -45,6 +48,7 @@ const ld = {
     <meta name="description" content={description} />
     {url && <link rel="canonical" href={url} />}
     <link rel="icon" href={ruta('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ruta('apple-touch-icon.png')} />
     <meta name="theme-color" content="#0b0a09" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />

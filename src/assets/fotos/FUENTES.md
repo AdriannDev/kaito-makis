@@ -35,7 +35,8 @@ En la carta, cada foto acompaña a una familia de makis. Solo la del Oriental co
 
 ## Lo que no es foto
 
-- **Logo, geisha y letras japonesas** (`src/brand/paths.ts`, `public/favicon.svg`): trazados en vector a partir de la identidad que el restaurante publicó en noviembre de 2026. Conviene cambiarlos por el vector original.
+- **Logo** (`public/logo.svg`, `public/apple-touch-icon.png` y el nombre en `src/brand/paths.ts`): el vector original que usa Kaito, recibido el 28 de diciembre de 2026. Solo se aligeró la imagen de las montañas que trae dentro. `public/favicon.svg` es su emblema, sin las montañas ni el nombre, para que se distinga en la pestaña.
+- **Geisha y letras 食べ放題** (`src/brand/paths.ts`): trazadas en vector a partir de lo que el restaurante publicó en noviembre de 2026.
 - **Makis en 3D** (`public/cocina/`): modelados para esta web en `tools/kitchen`, a partir de los ingredientes de la carta. No reproducen una foto concreta.
 - **Makis fijos** (`public/quietos/`): salen de esos mismos modelos con `tools/lab/fijas.mjs`.
 - **Imagen para compartir** (`public/og.jpg`): captura de la portada con `tools/lab/og.mjs`.

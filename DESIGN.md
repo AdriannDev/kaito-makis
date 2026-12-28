@@ -1,19 +1,13 @@
 ---
 name: KAI-TO Barra Fusión
-description: Una página que es un maki. Negro y crema por fuera; ají, rocoto y palta por dentro.
+description: Una página que es un maki, en los cuatro colores de Kaito (negro, crema, rojo coral y azul marino).
 colors:
   nori: "#0b0a09"
-  nori-2: "#1d1916"
-  arroz: "#fbf1e0"
-  arroz-2: "#eddfc6"
-  rocoto: "#ee4f33"
-  aji: "#ffa51f"
-  maracuya: "#f9cb1f"
-  palta: "#bcd84b"
-  trucha: "#ff8d60"
-  morado: "#43103a"
-  mar: "#0b5e73"
-  culantro: "#1c683a"
+  nori-2: "#1d1b19"
+  arroz: "#f1f1e7"
+  arroz-2: "#e1e1d2"
+  coral: "#e35956"
+  marino: "#303d71"
 typography:
   angosta:
     fontFamily: "'Anybody Variable', 'Arial Narrow', sans-serif"
@@ -57,16 +51,16 @@ spacing:
   pad: "clamp(1.25rem, 4vw, 4rem)"
   gap: "clamp(5rem, 11vw, 10rem)"
 components:
-  boton-aji:
-    backgroundColor: "{colors.aji}"
+  boton-coral:
+    backgroundColor: "{colors.coral}"
     textColor: "{colors.nori}"
     typography: "{typography.boton}"
     rounded: "{rounded.pastilla}"
     padding: "0.75rem 1.5rem"
     height: "3.25rem"
-  boton-aji-hover:
+  boton-coral-hover:
     backgroundColor: "transparent"
-    textColor: "{colors.aji}"
+    textColor: "{colors.coral}"
   boton-crema:
     backgroundColor: "{colors.arroz}"
     textColor: "{colors.nori}"
@@ -108,13 +102,13 @@ components:
     backgroundColor: "{colors.nori}"
     textColor: "{colors.arroz}"
   campo:
-    backgroundColor: "#fffaf0"
+    backgroundColor: "#fbfbf6"
     textColor: "{colors.nori}"
     rounded: "{rounded.campo}"
     padding: "0 1rem"
     height: "3.25rem"
   etiqueta-peru:
-    backgroundColor: "{colors.rocoto}"
+    backgroundColor: "{colors.coral}"
     textColor: "{colors.nori}"
     rounded: "{rounded.pastilla}"
     padding: "0.28rem 0.7rem"
@@ -136,7 +130,7 @@ components:
 
 **Creative North Star: "El rollo"**
 
-La página es un maki. Cerrada es Japón: negro nori, crema arroz y la geisha del logo en trazo grueso. Al abrirse es Perú: ají, rocoto, palta, maracuyá y maíz morado, cada uno a pantalla completa. El restaurante ya vive así, con neones de colores sobre una pared negra y una identidad en dos tintas.
+La página es un maki que se abre con el scroll, contado con los cuatro colores de Kaito: el negro de la pared de sus locales, y la crema, el rojo coral y el azul marino de su logo. Cada uno ocupa una pantalla entera. Los demás colores los pone la comida.
 
 La comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.
 
@@ -144,7 +138,7 @@ Rechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta e
 
 **Key Characteristics:**
 
-- Campos de color de ingrediente que ocupan secciones enteras, siempre enmarcados por negro y crema.
+- Campos planos de coral y marino que ocupan secciones enteras, siempre separados por negro o crema.
 - Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.
 - El arco del corte de Kaito (lomo redondo, base plana) como ventana de foto, borde de sección e icono.
 - Comida con volumen, interfaz sin sombras.
@@ -152,35 +146,28 @@ Rechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta e
 
 ## Colors
 
-Dos tintas de imprenta y una despensa peruana: los nombres son los ingredientes que dieron el color.
+Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. No se agrega ninguno; el resto lo pone la comida.
 
 ### Primary
 
-- **Nori** (#0b0a09): fondo de la marca, cabecera, barra de platos, locales y texto sobre cualquier campo claro.
-- **Arroz** (#fbf1e0): el blanco del sistema. Texto sobre nori, fondo de la carta y de la comanda.
+- **Nori** (#0b0a09): el negro. Fondo general, cabecera, barra de platos, reserva, locales y texto sobre crema o coral.
+- **Arroz** (#f1f1e7): la crema del logo. Texto sobre negro y marino, fondo de la carta, del delivery, de la comanda y del pie.
 
 ### Secondary
 
-- **Ají** (#ffa51f): la acción principal. Botón «Reservar», control de la calculadora y precios sobre negro.
-- **Rocoto** (#ee4f33): campo del maki de la portada y de la reserva; marca lo que viene de Perú y lo nuevo.
-
-### Tertiary
-
-- **Maracuyá** (#f9cb1f): campo de la barra libre.
-- **Palta** (#bcd84b): campo de Rappi y combos; estado «abierto ahora».
-- **Mar** (#0b5e73): campo de barcos y eventos.
-- **Trucha** (#ff8d60), **Morado** (#43103a), **Culantro** (#1c683a): campos de sabor en el visor y en las miniaturas de la carta.
+- **Coral** (#e35956): la acción principal y la barra libre. Botón «Reservar», precios sobre negro, lo que viene de Perú y lo nuevo.
+- **Marino** (#303d71): el mar del logo. Sección de barcos y campo de los makis.
 
 ### Neutral
 
-- **Nori 2** (#1d1916): tarjetas y separadores sobre nori.
-- **Arroz 2** (#eddfc6): estado de paso del mouse y fondo de foto sobre arroz.
+- **Nori 2** (#1d1b19): tarjetas y separadores sobre negro.
+- **Arroz 2** (#e1e1d2): paso del mouse y fondo de foto sobre crema.
 
 ### Named Rules
 
-**Regla del campo.** Un color de ingrediente llena un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca es degradado, borde decorativo ni fondo de tarjeta con texto.
+**Regla del campo.** Coral y marino llenan un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca son degradado ni borde decorativo. En el visor, dos makis seguidos no comparten campo.
 
-**Regla de la tinta.** Sobre arroz, ají, rocoto, maracuyá, palta y trucha se escribe en nori. Sobre nori, morado, mar y culantro se escribe en arroz. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#6a5c4b).
+**Regla de la tinta.** Sobre crema y coral se escribe en negro. Sobre negro y marino se escribe en crema. El coral solo es letra sobre negro (5.5:1); sobre crema queda para la marca y sobre marino no se usa. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#5f5e55).
 
 ## Typography
 
@@ -219,7 +206,7 @@ La interfaz es plana. No hay sombras de tarjeta: la profundidad sale del cambio 
 
 - **Halo de lectura** (`text-shadow: 0 0 0.6em rgb(11 10 9 / 0.75), 0 0 0.12em rgb(11 10 9 / 0.65)`): solo en los nombres que se escriben encima del rollo abierto.
 - **Telón del menú** (`box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72)`): oscurece la página cuando el menú está abierto.
-- **Anillo del control** (`box-shadow: 0 0 0 3px #ffa51f`): rodea el botón deslizante de la calculadora. Es un aro, no una sombra.
+- **Anillo del control** (`box-shadow: 0 0 0 3px #e35956`): rodea el botón deslizante de la calculadora. Es un aro, no una sombra.
 
 ### Named Rules
 
@@ -240,14 +227,14 @@ El corte de Kaito manda: lomo redondo y base plana. Aparece como ventana de foto
 
 Sólidos y de dedo grande: 3.25rem de alto, pastilla, borde de 2px del mismo color.
 
-- **Ají:** la acción principal. Siempre lleva a reservar.
+- **Coral:** la acción principal. Siempre lleva a reservar.
 - **Crema, oscuro y línea:** acciones de apoyo, según el campo donde estén.
 - **Redondo:** 3.25rem, para pasar de un maki a otro.
 - **Hover:** se invierte (relleno por línea) en 0.25s. **Active:** baja 1px. **Focus:** contorno de 3px del color del texto, a 4px.
 
 ### Navigation
 
-- **Cabecera:** una cinta de nori que cuelga del borde superior, con esquinas de 1.75rem abajo. En escritorio el enlace activo se subraya con 3px; en celular el menú continúa la misma cinta hacia abajo y oscurece el resto.
+- **Cabecera:** una cinta de nori que cuelga del borde superior, con esquinas de 1.75rem abajo. El logo redondo cuelga de ella como una medalla, más alto que la cinta y con un aro negro que lo separa de lo que pase por debajo. En escritorio el enlace activo se subraya con 3px; en celular el menú continúa la misma cinta hacia abajo y oscurece el resto.
 - **Barra fija:** en celular, «Reservar» y «Pedir por Rappi» siempre al alcance del pulgar. Se esconde en la portada, en el rollo y en la reserva.
 
 ### Selector de cortes
@@ -268,11 +255,11 @@ Una línea crema de 10px de borde a borde. Los platos asoman detrás con el arco
 
 ### Inputs / Fields
 
-Fondo #fffaf0, borde de 2px en nori, 3.25rem de alto. **Focus:** contorno rocoto de 3px. **Error:** borde #b3200c y mensaje debajo en #a81d0b, con el foco en el primer campo que falta. Las opciones de local, plan y hora son botones de radio que se llenan de nori al elegirlas.
+Fondo #fbfbf6, borde de 2px en nori, 3.25rem de alto. **Focus:** contorno coral de 3px. **Error:** borde #b3200c y mensaje debajo en #a81d0b, con el foco en el primer campo que falta. Las opciones de local, plan y hora son botones de radio que se llenan de nori al elegirlas.
 
 ### Etiqueta de origen
 
-Pastilla chica que dice «Japón» (crema) o «Perú» (rocoto). Solo donde la historia es de dónde viene cada capa.
+Pastilla chica que dice «Japón» (crema) o «Perú» (coral). Solo donde la historia es de dónde viene cada capa.
 
 ## Do's and Don'ts
 
@@ -280,7 +267,7 @@ Pastilla chica que dice «Japón» (crema) o «Perú» (rocoto). Solo donde la h
 
 - **Do** mostrar el producto en cada sección: maki 3D, foto del restaurante o icono del corte.
 - **Do** partir los titulares en una línea angosta (50 %) y una ancha (150 %), en mayúsculas.
-- **Do** usar un solo campo de ingrediente por sección y volver a nori o arroz entre dos campos fuertes.
+- **Do** usar un solo campo por sección y volver a negro o crema entre coral y marino.
 - **Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.
 - **Do** respetar `prefers-reduced-motion` con imágenes fijas del mismo maki.
 - **Do** mantener los objetivos táctiles en 44px o más.
@@ -288,6 +275,7 @@ Pastilla chica que dice «Japón» (crema) o «Perú» (rocoto). Solo donde la h
 
 ### Don't:
 
+- **Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro.
 - **Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.
 - **Don't** usar rayos de sol naciente, dragones ni letras que imitan pinceladas asiáticas.
 - **Don't** escribir en gris ni bajar la opacidad de un texto que se tiene que leer.

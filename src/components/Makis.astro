@@ -5,7 +5,7 @@ import letras from '../data/letras.json';
 import Cut from './Cut.astro';
 import Icon from './Icon.astro';
 
-const dark = new Set(['morado', 'mar', 'culantro', 'nori']);
+const dark = new Set(['marino', 'nori']);
 const first = makis[0];
 const fit = letras as unknown as Record<string, { d: [number, number]; m: [number, number] }>;
 const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }));
@@ -67,7 +67,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
     grid-template: 1fr auto / 1fr auto; align-items: end; gap: 1rem 2rem; overflow: clip;
   }
   .nombre {
-    --alto: clamp(5.25rem, 11vh, 7rem);
+    --alto: max(clamp(5.25rem, 11vh, 7rem), calc(var(--logo) + 1rem));
     position: absolute; z-index: 1; left: 50%; top: var(--alto); width: calc(100% - 2 * var(--pad)); translate: -50% 0;
     font-family: var(--display); font-weight: 900; font-size: calc(var(--fd) * (100vw - 2 * var(--pad))); font-stretch: var(--wd);
     line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; text-align: center;

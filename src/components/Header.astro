@@ -1,33 +1,40 @@
 ---
-import Wordmark from './Wordmark.astro';
-const links = [['#makis', 'Makis'], ['#barra', 'La barra'], ['#barra-libre', 'Barra libre'], ['#en-casa', 'Rappi'], ['#barcos', 'Barcos'], ['#locales', 'Locales']];
+import { seccion } from '../lib/ruta';
+import Logo from './Logo.astro';
+
+const a = (id: string) => seccion(id, Astro.url.pathname);
+const links = [[a('makis'), 'Makis'], [a('barra'), 'La barra'], [a('barra-libre'), 'Barra libre'], [a('en-casa'), 'Rappi'], [a('barcos'), 'Barcos'], [a('locales'), 'Locales']];
 ---
 <header class="top" data-top>
-  <a class="logo" href="#inicio" aria-label="KAI-TO, ir al inicio"><Wordmark /></a>
+  <a class="logo" href={a('inicio')}><Logo alt="KAI-TO, ir al inicio" /></a>
   <nav aria-label="Principal">
     <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
   </nav>
-  <a class="btn aji" href="#reserva">Reservar</a>
+  <a class="btn coral" href={a('reserva')}>Reservar</a>
   <details class="menu" data-menu>
     <summary>Menú</summary>
-    <ul>{links.map(([h, t]) => <li><a class="wide" href={h}>{t}</a></li>)}<li><a class="wide" href="#reserva">Reservar</a></li></ul>
+    <ul>{links.map(([h, t]) => <li><a class="wide" href={h}>{t}</a></li>)}<li><a class="wide" href={a('reserva')}>Reservar</a></li></ul>
   </details>
 </header>
 
 <div class="dock" data-dock>
-  <a class="btn aji" href="#reserva">Reservar</a>
-  <a class="btn" href="#en-casa">Pedir por Rappi</a>
+  <a class="btn coral" href={a('reserva')}>Reservar</a>
+  <a class="btn" href={a('en-casa')}>Pedir por Rappi</a>
 </div>
 
 <style>
-  /* La cabecera es una cinta de nori que cuelga del borde: siempre negra, siempre legible */
+  /* La cabecera es una cinta negra que cuelga del borde, con el logo como medalla: siempre legible */
   .top {
     --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
     position: fixed; z-index: 20; top: 0; left: var(--edge); right: var(--edge);
     display: flex; align-items: center; gap: 2rem; padding: 0.6rem 0.6rem 0.6rem calc(var(--pad) - var(--edge)); border-radius: 0 0 1.75rem 1.75rem;
     background: var(--nori); color: var(--arroz);
   }
-  .logo { width: clamp(5.25rem, 7.6vw, 7rem); padding-block: 0.8rem; }
+  /* el logo es más alto que la cinta; el aro negro lo separa de lo que pase por debajo */
+  .logo {
+    position: relative; z-index: 1; flex: none; width: var(--logo); margin-block: -0.1rem calc(3.05rem - var(--logo));
+    border-radius: 50%; box-shadow: 0 0 0 0.35rem var(--nori);
+  }
   nav { margin-left: auto; }
   nav ul { display: flex; gap: clamp(1rem, 2vw, 1.9rem); }
   nav a {
@@ -57,7 +64,7 @@ const links = [['#makis', 'Makis'], ['#barra', 'La barra'], ['#barra-libre', 'Ba
     summary::-webkit-details-marker { display: none; }
     /* al abrirse, la misma cinta se sigue desenrollando */
     .top:has(.menu[open]) { border-radius: 0; }
-    .menu ul { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 0.5rem var(--pad) 1.25rem; border-radius: 0 0 1.75rem 1.75rem; background: var(--nori); max-height: calc(100svh - 5rem); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72); clip-path: inset(0 -100vmax -100vmax); }
+    .menu ul { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 1rem var(--pad) 1.25rem; border-radius: 0 0 1.75rem 1.75rem; background: var(--nori); max-height: calc(100svh - 5rem); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72); clip-path: inset(0 -100vmax -100vmax); }
     .menu li + li { border-top: 2px solid var(--nori-2); }
     .menu a { display: block; padding: 0.95rem 0; font-size: 1.5rem; text-decoration: none; }
   }
