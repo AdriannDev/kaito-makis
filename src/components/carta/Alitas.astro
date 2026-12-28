@@ -1,0 +1,96 @@
+---
+import { soles } from '../../lib/barra';
+import { carta, conSalsa, pocos } from '../../lib/carta';
+import { foto } from '../../lib/fotos';
+import Aji from './Aji.astro';
+import Foto from './Foto.astro';
+import Mas from './Mas.astro';
+
+const { tamanos, salsas } = carta.alitas;
+/** La primera va en grande. Las que todavía no tienen foto se dicen con letra y caen en diagonal. */
+const ORDEN = ['acevichadas', 'crispy', 'bbq', 'honey-mustard', 'teriyaki', 'pina', 'picantes-criollas', 'coreanas', 'baby-bufalo'];
+const mosaico = [...salsas]
+  .sort((a, b) => (ORDEN.indexOf(a.id) + 1 || 99) - (ORDEN.indexOf(b.id) + 1 || 99))
+  .map((s, i) => ({ ...s, grande: i === 0, foto: foto(`alitas-${s.id}`) }));
+---
+<section class="sec alitas" id="alitas" aria-labelledby="alitas-t">
+  <div class="cab">
+    <h2 id="alitas-t"><span class="tight">{pocos(salsas.length)} salsas para</span> <span class="wide">alitas</span></h2>
+    <p class="precios num">{tamanos.map((t) => <span>{t.n} por {soles(t.price)}</span>)}</p>
+    <fieldset class="con-js">
+      <legend>¿Cuántas alitas?</legend>
+      {tamanos.map((t, i) => (
+        <label><input type="radio" name="alitas" value={t.n} checked={i === 0} /><span class="num"><b>{t.n}</b> {soles(t.price)}</span></label>
+      ))}
+    </fieldset>
+  </div>
+
+  <ul class="salsas">
+    {mosaico.map((s) => (
+      <li class:list={['salsa', { grande: s.grande, letra: !s.foto }]} id={`alitas-${s.id}`} data-plato={s.foto && ''} data-cat="alitas" data-name={conSalsa(s.name)} data-w={s.foto?.width}>
+        {s.foto
+          ? <a class="foto" href={s.foto.src} data-ver={`alitas-${s.id}`}><Foto id={`alitas-${s.id}`} sizes={s.grande ? '(max-width: 46rem) 100vw, 63vw' : '(max-width: 46rem) 45vw, 31vw'} /><span class="sr">. Ver {conSalsa(s.name)} en grande</span></a>
+          : <h3 class="foto" style={`--n: ${Math.max(...s.name.split(' ').map((w) => w.length))}; --l: ${s.name.split(' ').length}`}>{s.name.split(' ').map((w) => <span>{w} </span>)}</h3>}
+        <div class="dato">
+          {s.foto ? <h3>{s.name} <Aji n={s.hot} /></h3> : <p class="pica"><Aji n={s.hot} /></p>}
+          {tamanos.map((t) => <span class="tam" data-n={t.n}><Mas id={`alitas-${t.n}-${s.id}`} name={`${t.n} ${conSalsa(s.name)}`} price={t.price} /></span>)}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .alitas { background: var(--marino); color: var(--arroz); }
+  .cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; }
+  h2 { --t: 8.4vw; --g: 16.3vw; --w: 5.62; --tm: 15vw; grid-column: 1 / -1; }
+  h2 .wide { line-height: 0.82; margin-left: -0.03em; }
+
+  .precios { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+  :global(html.js) .precios { display: none; }
+  fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0; border: 0; }
+  legend { float: left; font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  label span { display: flex; align-items: baseline; gap: 0.6rem; min-height: 3.25rem; padding: 0.7rem 1.35rem; border: 2px solid var(--arroz); border-radius: 99px; font: 800 1rem/1 var(--display); font-stretch: 76%; transition: font-stretch 0.4s var(--out); }
+  label b { font-size: 1.75rem; font-weight: 900; line-height: 0.9; }
+  input:checked + span { background: var(--arroz); color: var(--nori); font-stretch: 118%; }
+  input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 4px; }
+  label:has(input:focus-visible) span { outline-color: var(--arroz); }
+
+  /* el tamaño elegido decide qué precio se ve */
+  .alitas:has(label:nth-of-type(1) :checked) .tam:not(:nth-of-type(1)),
+  .alitas:has(label:nth-of-type(2) :checked) .tam:not(:nth-of-type(2)),
+  .alitas:has(label:nth-of-type(3) :checked) .tam:not(:nth-of-type(3)) { display: none; }
+
+  .salsas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 2.6vw, 2.75rem) clamp(0.75rem, 1.5vw, 1.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .salsa { display: grid; grid-template-rows: auto 1fr; min-width: 0; scroll-margin-top: 9rem; }
+  .foto { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--out); }
+  .foto:hover :global(img) { scale: 1.06; }
+  .dato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; align-content: start; padding-top: 0.85rem; }
+  .dato h3 { font: 900 clamp(1.375rem, 2.1vw, 2.1rem)/1 var(--display); font-stretch: 66%; text-transform: uppercase; transition: font-stretch 0.4s var(--out); }
+  .salsa:hover .dato h3 { font-stretch: 92%; }
+  .pica { font-size: clamp(1.375rem, 2.1vw, 2.1rem); line-height: 1; }
+
+  .grande { grid-column: span 2; grid-row: span 2; grid-template-rows: minmax(0, 1fr) auto; }
+  .grande .foto { aspect-ratio: auto; }
+  .grande .foto :global(img) { position: absolute; inset: 0; }
+  .grande .dato h3 { font-size: clamp(2.25rem, 5.4vw, 6rem); font-stretch: 60%; }
+  .grande:hover .dato h3 { font-stretch: 78%; }
+
+  /* sin foto todavía: el nombre ocupa su lugar y llena el ancho */
+  .letra .foto { display: grid; align-content: center; padding: 0 7%; background: var(--nori); container-type: inline-size; }
+  .letra .foto span { font: 900 min(calc(282cqi / var(--n)), calc(100cqi / var(--l)))/0.87 var(--display); font-stretch: 50%; text-transform: uppercase; }
+
+  @media (max-width: 70rem) { .salsa:not(.grande) .dato { display: grid; justify-items: start; } }
+  @media (max-width: 46rem) {
+    .cab { grid-template-columns: minmax(0, 1fr); }
+    legend { width: 100%; }
+    fieldset { gap: 0.5rem; }
+    .salsas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .salsa { scroll-margin-top: 5rem; }
+    .grande { grid-column: 1 / -1; grid-row: auto; }
+    .grande .foto { aspect-ratio: 1; margin-inline: calc(var(--pad) * -1); }
+  }
+</style>

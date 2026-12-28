@@ -1,0 +1,66 @@
+---
+import { carta } from '../../lib/carta';
+import { foto } from '../../lib/fotos';
+import Foto from './Foto.astro';
+import Mas from './Mas.astro';
+import Plato from './Plato.astro';
+
+const con = carta.postres.filter((p) => foto(p.id));
+const sin = carta.postres.filter((p) => !con.includes(p));
+const { kids } = carta;
+const fotoKids = foto('kids')!;
+---
+<section class="sec postres" id="postres" aria-labelledby="postres-t">
+  <h2 id="postres-t"><span class="tight">Y de</span> <span class="wide">postre</span></h2>
+  <div class="mesa">
+    <ul class="platos">{con.map((p) => <Plato {...p} forma="ancho" cat="postres" />)}</ul>
+    <ul class="letra">
+      {sin.map((p) => (
+        <li>
+          <h3>{p.name}</h3>
+          {p.text && <p>{p.text}</p>}
+          {p.price ? <Mas id={p.id} name={p.name} price={p.price} /> : <p class="donde">{p.donde}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="sec kids" id="kids" aria-labelledby="kids-t" data-plato data-cat="kids" data-name={kids.name} data-w={fotoKids.width}>
+  <a class="foto" href={fotoKids.src} data-ver="kids"><Foto id="kids" sizes="(max-width: 46rem) 100vw, 50vw" /><span class="sr">. Ver {kids.name} en grande</span></a>
+  <div class="dato">
+    <h2 id="kids-t"><span class="tight">Menú</span> <span class="wide">kids</span></h2>
+    <p class="lead texto">{kids.text}</p>
+    {kids.price ? <Mas id={kids.id} name={kids.name} price={kids.price} /> : <p class="donde">{kids.donde}</p>}
+  </div>
+</section>
+
+<style>
+  .postres, .kids { background: var(--arroz); color: var(--nori); }
+  .postres { padding-bottom: 0; }
+  .postres h2 { --t: 11.9vw; --g: 11.9vw; --w: 6.24; }
+  .mesa { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 2rem clamp(0.75rem, 1.5vw, 1.5rem); margin-top: clamp(2.5rem, 4.5vw, 4rem); }
+  .mesa :global(.plato.ancho .foto) { aspect-ratio: 1.36; }
+  .letra { display: grid; align-content: stretch; gap: clamp(0.75rem, 1.5vw, 1.5rem); }
+  .letra li { display: grid; align-content: end; gap: 0.6rem; padding: 1.25rem; background: var(--nori); color: var(--arroz); }
+  .letra h3 { max-width: 6em; font: 900 clamp(2rem, 4.1vw, 4.5rem)/0.88 var(--display); text-wrap: balance; font-stretch: 50%; text-transform: uppercase; }
+  .donde { font: 800 0.875rem/1.2 var(--display); font-stretch: 100%; }
+
+  .kids { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem clamp(1.5rem, 5vw, 5.5rem); align-items: center; }
+  .kids .foto { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0; }
+  .kids .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--out); }
+  .kids .foto:hover :global(img) { scale: 1.05; }
+  .kids h2 { --t: 11.4vw; --g: 9.6vw; --w: 3.68; }
+  .kids .lead { margin-top: 1.5rem; }
+  .kids .donde { margin-top: 1rem; font-size: 1rem; }
+  .letra :global(.mas) { justify-self: start; }
+  .kids :global(.mas) { margin-top: 1.25rem; }
+
+  @media (max-width: 46rem) {
+    .mesa { grid-template-columns: minmax(0, 1fr); }
+    .letra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .letra li { min-height: 9rem; padding: 1rem; }
+    .kids { grid-template-columns: minmax(0, 1fr); }
+    .kids .foto { margin-inline: calc(var(--pad) * -1); }
+  }
+</style>

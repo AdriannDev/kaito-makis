@@ -1,0 +1,21 @@
+---
+/** Cuánto pica, como en la carta impresa: de uno a tres ajíes. */
+interface Props { n: number }
+const { n } = Astro.props;
+---
+{n > 0 && (
+  <span class="ajies" role="img" aria-label={['', 'Pica poco', 'Pica', 'Pica mucho'][n]}>
+    {Array.from({ length: n }, () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="rabo" d="M16.8 6.4C16.7 4.5 17.6 2.900 19.400 2" />
+        <path d="M11.600 9.200c.5-2.800 2.900-4.500 5.700-4 2.900.5 4.600 2.900 4 6C20 18.400 12.600 22.600 2.600 21.300c-.8-.1-.8-1.200 0-1.400 5.300-1.300 8.200-5 9-10.700Z" />
+      </svg>
+    ))}
+  </span>
+)}
+
+<style>
+  .ajies { display: inline-flex; gap: 0.05em; vertical-align: -0.14em; }
+  svg { width: 1.2em; height: 1.2em; fill: currentColor; }
+  .rabo { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+</style>

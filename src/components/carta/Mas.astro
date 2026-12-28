@@ -1,0 +1,36 @@
+---
+import { soles } from '../../lib/barra';
+import Icon from '../Icon.astro';
+
+/** Precio que también es botón: suma el plato al pedido y se vuelve contador. */
+interface Props { id: string; name: string; price: number; label?: string }
+const { id, name, price, label } = Astro.props;
+---
+<span class="mas" data-item={id} data-name={name} data-price={price}>
+  <button class="uno" type="button" data-suma="1" aria-label={`Agregar ${label ?? name} a tu pedido, ${soles(price)}`}>
+    <span class="num">{soles(price)}</span><Icon name="plus" />
+  </button>
+</span>
+
+<style is:global>
+  .mas {
+    --b: currentColor;
+    position: relative; display: inline-flex; flex: none; align-items: stretch; min-height: 2.75rem; border-radius: 99px;
+    font: 800 1rem/1 var(--display); font-stretch: 100%; white-space: nowrap;
+  }
+  /* el borde va encima y no le quita alto al botón: los 44 px son para el dedo */
+  .mas::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--b); border-radius: inherit; pointer-events: none; }
+  .mas button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-width: 2.75rem; border-radius: 99px; }
+  .mas .uno { padding: 0 0.95rem 0 1.2rem; }
+  .mas svg { flex: none; width: 1.1em; height: 1.1em; stroke-width: 3; }
+  .mas .uno:hover { background: var(--coral); color: var(--nori); }
+  .mas:has(.uno:hover) { --b: var(--coral); }
+  .mas[data-n] { --b: var(--coral); background: var(--coral); color: var(--nori); }
+  .mas[data-n] .uno { display: none; }
+  .mas .n { min-width: 1.6em; align-self: center; text-align: center; font-size: 1.125rem; }
+  .mas:not([data-n]) :is(.n, .otro) { display: none; }
+  /* sin JavaScript queda el precio, no un botón que no hace nada */
+  html:not(.js) .mas::after { content: none; }
+  html:not(.js) .mas .uno { padding-left: 0; pointer-events: none; }
+  html:not(.js) .mas svg { display: none; }
+</style>
