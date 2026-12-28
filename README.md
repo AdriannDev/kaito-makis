@@ -40,10 +40,11 @@ Todo lo que cambia seguido está en `src/data`. Después de editar, `npm test` a
 | Quiero cambiar… | Archivo |
 |---|---|
 | Precio de la barra libre, duración, qué incluye y cobro por sobras | `barra.json` |
-| Precio de los 12 cortes y de los combos | `combos.json`. El de 12 también está en `barra.json` (`carta.cortes`), que alimenta la calculadora |
+| Precio de los 12 cortes y de los combos | `combos.json` |
 | Horarios, teléfonos, direcciones y enlaces de Rappi | `locales.json` |
 | Días con horario especial o cerrados | `fiestas.json` |
 | Alitas, gyozas, tragos y demás platos | `platos.json`, y su foto en `src/assets/fotos/<id>.jpg` |
+| Precios de la calculadora «¿Le ganas a la barra?» | `barra.json`, en `carta`. Son los mismos de la carta: `npm test` avisa si no coinciden |
 | Makis: nombre, ingredientes, familia y color | `makis.json` |
 
 **Fiestas.** `fiestas.json` llega hasta el 1 de enero de 2027: hay que agregar las fechas siguientes cuando el restaurante las anuncie. Cada una lleva `"closed": true` si no abren o `"close": "18:30"` si cierran antes:

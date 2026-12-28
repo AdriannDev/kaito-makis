@@ -1,6 +1,7 @@
 import { barraScore, dayPrices, soles, type Dish } from '../lib/barra';
 import { firstDay, locales } from '../lib/hours';
 import { addDays, dayName, limaNow } from '../lib/lima';
+import { seguirFoco } from './tira';
 
 const SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
@@ -50,6 +51,7 @@ export function barraLibre(reservar: (iso: string) => void) {
     link.textContent = `Reservar para ${iso === today ? 'hoy' : iso === addDays(today, 1) ? 'mañana' : `el ${dayName(iso)}`}`;
   };
 
+  seguirFoco(strip);
   strip.addEventListener('click', (e) => {
     const b = (e.target as Element).closest('button');
     if (!b) return;

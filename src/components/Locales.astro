@@ -16,7 +16,7 @@ const rango = ([a, b]: Local['hours']['sunday']) => `${time12(a)} a ${time12(b)}
     {locales.map((l) => (
       <article id={`local-${l.id}`}>
         <h3 class="wide">{l.name}</h3>
-        <p class="ahora" data-open={l.id} data-full>{`Lunes a sábado desde las ${time12(l.hours.weekdays[0])}`}</p>
+        <p class="ahora" data-open={l.id}>{`Lunes a sábado desde las ${time12(l.hours.weekdays[0])}`}</p>
         <p class="dir">{l.address}</p>
         <dl class="num">
           <div><dt>Lunes a sábado</dt><dd>{rango(l.hours.weekdays)}</dd></div>

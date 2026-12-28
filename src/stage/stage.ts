@@ -36,13 +36,18 @@ export class Stage {
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
     this.renderer = r;
-    this.scene.environment = studioEnvironment(r);
+    this.relight();
     this.scene.environmentIntensity = 0.62;
     this.lights = studioLights(small ? 1024 : 2048);
     this.ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: 0.3 }));
     this.ground.rotation.x = -Math.PI / 2;
     this.ground.receiveShadow = true;
     this.scene.add(this.lights.group, this.ground);
+  }
+
+  /** El entorno se calcula en la tarjeta gráfica: si el equipo la reinicia, hay que hacerlo otra vez. */
+  relight() {
+    this.scene.environment = studioEnvironment(this.renderer);
   }
 
   /** Ajusta el lienzo con un presupuesto de píxeles, no con el DPR del equipo. */

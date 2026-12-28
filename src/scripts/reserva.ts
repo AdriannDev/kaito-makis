@@ -3,6 +3,9 @@ import { dayHours, firstDay, holidays, locales, slots } from '../lib/hours';
 import { addDays, limaNow, longDate, time12 } from '../lib/lima';
 import { reservaMessage, waLink, type Reserva } from '../lib/whatsapp';
 
+/** Con cuántos días de anticipación se puede pedir mesa. */
+const AHEAD = 90;
+
 /** La comanda: valida, arma el mensaje y abre WhatsApp. Nada se guarda en la web. */
 export function reserva() {
   const form = document.querySelector<HTMLFormElement>('[data-reserva]')!;
@@ -33,6 +36,7 @@ export function reserva() {
   const dateError = () => {
     if (!date.value) return 'Elige el día de tu visita.';
     if (date.value < limaNow().iso) return 'Ese día ya pasó. Elige otro.';
+    if (date.value > date.max) return `Por ahora recibimos reservas hasta el ${longDate(date.max)}.`;
     if (!dayHours(local(), date.value)) return `Ese día no abrimos${holidays[date.value] ? ` (${holidays[date.value].label})` : ''}. Elige otro.`;
     if (!slots(local(), date.value).length) return 'Ya no quedan horarios para ese día. Elige otro.';
     return '';
@@ -74,7 +78,7 @@ export function reserva() {
 
   const today = limaNow().iso;
   date.min = today;
-  date.max = addDays(today, 90);
+  date.max = addDays(today, AHEAD);
   date.value = firstDay([local()]);
   paintHours();
   paint();
@@ -102,8 +106,11 @@ export function reserva() {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    // la página pudo quedar abierta un buen rato: se ofrecen solo las horas que siguen libres
+    const chosen = time();
+    paintHours();
     const badDate = fail('fecha', dateError());
-    const badHour = !badDate && fail('hora', time() ? '' : 'Elige una hora.');
+    const badHour = !badDate && fail('hora', time() ? '' : chosen ? 'Esa hora ya pasó. Elige otra.' : 'Elige una hora.');
     const badName = fail('nombre', name.value.trim() ? '' : 'Escribe tu nombre para la reserva.');
     if (badDate || badHour || badName) {
       (badDate ? date : badHour ? hours.querySelector('input')! : name).focus();

@@ -20,15 +20,15 @@ const out = (t: number) => 1 - Math.pow(1 - t, 4);
 /** Visible entre a y d, con entrada a-b y salida c-d. */
 const pulse = (p: number, a: number, b: number, c: number, d: number) => soft(p, a, b) * (1 - soft(p, c, d));
 
-/** Las secciones crecen al entrar la escena: quien ya bajó sigue viendo lo mismo. */
-function settle(grow: () => void) {
+/** La página crece con la escena y se acorta sin ella: quien ya bajó sigue viendo lo mismo. */
+function settle(on: boolean) {
   const here = [...document.querySelectorAll<HTMLElement>('main > section')].find((s) => s.getBoundingClientRect().bottom > innerHeight / 2);
   const before = here?.getBoundingClientRect().top ?? 0;
-  grow();
+  document.documentElement.classList.toggle('js-3d', on);
   if (!here || here.id === 'inicio') return;
   const now = here.getBoundingClientRect();
-  // en el rollo, el punto en que está abierto: lo mismo que mostraba la imagen fija
-  const to = here.id === 'rollo' ? now.top + 0.56 * (now.height - innerHeight) : now.top - before;
+  // en el rollo, el punto en que está abierto: lo mismo que muestra la imagen fija
+  const to = here.id === 'rollo' ? now.top + (on ? 0.56 * (now.height - innerHeight) : 0) : now.top - before;
   scrollBy({ top: to, behavior: 'instant' });
 }
 
@@ -42,7 +42,6 @@ export interface Escena {
  * se abre con el scroll, se corta en doce y uno de los cortes pasa al visor.
  */
 export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
-  const doc = document.documentElement;
   const $ = <E extends HTMLElement>(s: string) => document.querySelector<E>(s)!;
   const grip = $('[data-grip]');
   const roll = $('[data-rollo]');
@@ -86,6 +85,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   // --- Estado del visor -------------------------------------------------
   let worn = hero;
   let wanted = visor.current();
+  /** El último que se pidió: si falla la red no se insiste en cada cuadro. */
+  let asked = '';
   let swap = 1;
   let swapDir = 1;
   let next: Layer[] | null = null;
@@ -110,6 +111,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
   const change = async (m: Maki, dir: number) => {
     wanted = m;
+    asked = m.id;
     try {
       const layers = await cook(m);
       if (wanted !== m) return;
@@ -212,7 +214,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   };
 
   const draw = (now: number) => {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000 || 0.016);
     last = now;
     const h = H();
     const top = roll.getBoundingClientRect();
@@ -258,13 +260,16 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
     // Maki suelto
     const free = inVisor ? c : 0;
-    if (!inVisor && worn.id !== hero.id) {
-      solo.dress(heroLayers);
-      worn = hero;
-      swap = 1;
-      next = null;
-      relabel();
-    } else if (inVisor && worn.id !== wanted.id && !next && c > 0.4) void change(wanted, 1);
+    if (!inVisor) {
+      asked = '';
+      if (worn.id !== hero.id) {
+        solo.dress(heroLayers);
+        worn = hero;
+        swap = 1;
+        next = null;
+        relabel();
+      }
+    } else if (worn.id !== wanted.id && asked !== wanted.id && c > 0.4) void change(wanted, 1);
 
     let land = 1;
     let whirl = 0;
@@ -392,9 +397,10 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   let lost = false;
   const pace = new Pace();
   const covered = () => after.getBoundingClientRect().top <= 0;
+  const unseen = () => lost || document.hidden || covered();
   const loop = (now: number) => {
     raf = 0;
-    if (lost || document.hidden || covered()) return;
+    if (unseen()) return;
     if (pace.tick(now - last)) stage.resize(W(), H(), pace.scale);
     const { busy, alive } = draw(now);
     if (busy || alive) raf = requestAnimationFrame(loop);
@@ -406,24 +412,31 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const fit = () => {
     // incluye la barra del navegador del celular, que aparece y desaparece
     stage.resize(canvas.clientWidth, canvas.clientHeight, pace.scale);
+    // cambiar el tamaño borra el lienzo: se vuelve a dibujar ya, sin un cuadro en blanco
+    if (!unseen()) draw(performance.now());
     wake();
   };
   new ResizeObserver(fit).observe(canvas);
   addEventListener('scroll', wake, { passive: true });
   document.addEventListener('visibilitychange', wake);
+  addEventListener('online', () => {
+    asked = '';
+    wake();
+  });
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     lost = true;
-    doc.classList.remove('js-3d');
+    settle(false);
   });
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
-    doc.classList.add('js-3d');
+    stage.relight();
+    settle(true);
     wake();
   });
 
   stage.resize(canvas.clientWidth, canvas.clientHeight);
-  settle(() => doc.classList.add('js-3d'));
+  settle(true);
   draw(performance.now());
   wake();
 
@@ -438,7 +451,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
       const list = makis.slice(1);
       const feed = () => {
         const m = list.shift();
-        if (m && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) void cook(m).finally(() => idle(feed));
+        const more = () => idle(feed);
+        if (m && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) void cook(m).then(more, more);
       };
       new IntersectionObserver((e, o) => {
         if (!e.some((x) => x.isIntersecting)) return;

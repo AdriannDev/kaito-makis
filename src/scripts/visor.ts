@@ -1,5 +1,6 @@
 import type { Maki } from '../lib/makis';
 import { ruta } from '../lib/ruta';
+import { centrar, seguirFoco } from './tira';
 
 export interface MakiVista extends Maki {
   ink: boolean;
@@ -21,7 +22,6 @@ export function visor() {
   let at = 0;
 
   const setApart = (on: boolean) => {
-    apart.setAttribute('aria-pressed', String(on));
     apart.querySelector('span')!.textContent = on ? 'Armar' : 'Desarmar';
     root.toggleAttribute('data-abierto', on);
     root.dispatchEvent(new CustomEvent('desarmar', { detail: on }));
@@ -34,8 +34,7 @@ export function visor() {
     at = next;
     const m = list.find((x) => x.id === id)!;
     for (const [k, b] of chips) b.setAttribute('aria-pressed', String(k === id));
-    const b = chips.get(id)!;
-    rail.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
+    centrar(rail, chips.get(id)!);
     root.dataset.tone = m.ink ? 'ink' : 'rice';
     const s = root.style;
     s.setProperty('--c', `var(--${m.field})`);
@@ -50,7 +49,7 @@ export function visor() {
     field('inside').textContent = m.inside.join(', ');
     field('outside').textContent = m.outside.join(', ');
     still.src = ruta(`quietos/${id}.webp`);
-    if (apart.getAttribute('aria-pressed') === 'true') setApart(false);
+    if (root.hasAttribute('data-abierto')) setApart(false);
     root.dispatchEvent(new CustomEvent<Cambio>('maki', { detail: { maki: m, dir } }));
   };
 
@@ -62,10 +61,15 @@ export function visor() {
     const d = Number(b.dataset.paso);
     b.addEventListener('click', () => show(order[(at + d + order.length) % order.length], d));
   }
-  apart.addEventListener('click', () => setApart(apart.getAttribute('aria-pressed') !== 'true'));
+  apart.addEventListener('click', () => setApart(!root.hasAttribute('data-abierto')));
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLElement>('[data-ver]');
     if (a) show(a.dataset.ver!);
+  });
+  seguirFoco(rail);
+  // la carta sube y tapa el visor: al llegar con el teclado se muestra entero, después del scroll propio del foco
+  root.addEventListener('focusin', (e) => {
+    if ((e.target as Element).matches(':focus-visible')) requestAnimationFrame(() => root.scrollIntoView({ behavior: 'instant' }));
   });
   const linked = /^#maki-([\w-]+)$/.exec(location.hash)?.[1];
   if (linked && chips.has(linked)) {

@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
+import combos from '../src/data/combos.json';
 import letras from '../src/data/letras.json';
 import platos from '../src/data/platos.json';
+import { barra, soles } from '../src/lib/barra';
 import { cutArt } from '../src/lib/cut';
 import { enLetras, families, makis } from '../src/lib/makis';
 import { recipe } from '../src/stage/maki';
@@ -36,4 +38,12 @@ test.each(makis.map((m) => [m.name, m] as const))('%s tiene familia, color, letr
 
 test.each(platos.map((p) => [p.name, p] as const))('%s tiene su foto', (_, p) => {
   expect(fotos).toContain(`${p.id}.jpg`);
+});
+
+test('la calculadora de la barra libre usa los mismos precios que la carta', () => {
+  const { cortes, alitas, gyozas, sandwich } = barra.carta;
+  expect([cortes.per, cortes.price]).toEqual([combos[0].cortes, combos[0].price]);
+  for (const [id, plato] of [['alitas', alitas], ['gyozas', gyozas], ['sandwich-furai', sandwich]] as const) {
+    expect(platos.find((p) => p.id === id)!.price).toContain(soles(plato.price));
+  }
 });

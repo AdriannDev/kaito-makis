@@ -46,13 +46,12 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
       <h3 id="cuenta-t" class="wide">¿Le ganas a la barra?</h3>
       <p>Arma tu plato y compara con lo que pagarías a la carta.</p>
       <label class="rollo">
-        <span class="sr">Cortes de maki</span>
         <span class="cortes" aria-hidden="true">
           {Array.from({ length: filas }, (_, f) => (
             <span class="hilera">{Array.from({ length: 12 }, (_, i) => <i data-corte={f * 12 + i} class:list={{ on: f * 12 + i < cortes.start }}><Cut id={makis.find((m) => m.id === sabores[f])!.id} /></i>)}</span>
           ))}
         </span>
-        <input type="range" name="cortes" min="0" max={cortes.max} step={cortes.step} value={cortes.start} aria-valuetext={`${cortes.start} cortes`} />
+        <input type="range" name="cortes" aria-label="Cortes de maki" min="0" max={cortes.max} step={cortes.step} value={cortes.start} aria-valuetext={`${cortes.start} cortes`} />
         <span class="pie num"><output data-n="cortes">{cortes.start}</output> cortes de maki</span>
       </label>
     </div>

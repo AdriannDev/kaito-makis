@@ -284,6 +284,7 @@ Pastilla chica que dice «Japón» (crema) o «Perú» (rocoto). Solo donde la h
 - **Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.
 - **Do** respetar `prefers-reduced-motion` con imágenes fijas del mismo maki.
 - **Do** mantener los objetivos táctiles en 44px o más.
+- **Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan.
 
 ### Don't:
 

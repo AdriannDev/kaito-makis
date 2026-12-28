@@ -32,7 +32,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { background: var(--nori); -webkit-text-size-adjust: 100%; scroll-padding-top: 0; }
+html { background: var(--nori); -webkit-text-size-adjust: 100%; }
 body {
   font: 400 1.0625rem/1.55 var(--body);
   color: var(--arroz);
@@ -50,6 +50,8 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 0.
 ul, ol { list-style: none; padding: 0; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+/* el foco no queda debajo de la cabecera ni de la barra fija del celular */
+:where(a, button, input, summary) { scroll-margin-block: 6rem; }
 
 /* Letra que se enrolla (condensada) y se desenrolla (ultra ancha) */
 .wide, .tight {
@@ -106,7 +108,7 @@ p { text-wrap: pretty; }
 .cut { width: 100%; height: auto; overflow: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html, [data-cortes], [data-dias] { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

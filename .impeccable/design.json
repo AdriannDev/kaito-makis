@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T05:20:37Z",
+  "generatedAt": "2026-12-28T05:36:27Z",
   "title": "Design System: KAI-TO Barra Fusión",
   "extensions": {
     "colorMeta": {
@@ -390,7 +390,8 @@
       "**Do** usar un solo campo de ingrediente por sección y volver a nori o arroz entre dos campos fuertes.",
       "**Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.",
       "**Do** respetar `prefers-reduced-motion` con imágenes fijas del mismo maki.",
-      "**Do** mantener los objetivos táctiles en 44px o más."
+      "**Do** mantener los objetivos táctiles en 44px o más.",
+      "**Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan."
     ],
     "donts": [
       "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.",

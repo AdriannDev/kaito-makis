@@ -29,7 +29,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
 
   <div class="mandos" data-mandos>
     <button class="redondo" type="button" data-paso="-1" aria-label="Maki anterior"><Icon name="left" /></button>
-    <button class="btn dark desarmar" type="button" data-desarmar aria-pressed="false"><Icon name="layers" /><span>Desarmar</span></button>
+    <button class="btn dark desarmar" type="button" data-desarmar><Icon name="layers" /><span>Desarmar</span></button>
     <button class="redondo" type="button" data-paso="1" aria-label="Maki siguiente"><Icon name="right" /></button>
   </div>
 
@@ -55,6 +55,8 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   /* Se queda quieto mientras la carta sube y lo tapa */
   .visor { position: relative; height: 200svh; color: var(--nori); transition: color 0.4s var(--out); }
   .pin { position: sticky; top: 0; height: 100svh; min-height: 34rem; }
+  /* con el foco se acomoda el visor entero (scripts/visor.ts), no cada botón */
+  .visor button { scroll-margin-block: 0; }
   /* el canvas pasa entre el nombre y la ficha */
   .fondo { z-index: 1; background: var(--c); overflow: clip; transition: background 0.7s var(--out); }
   :global(.js-3d) .fondo { background: none; }
@@ -94,7 +96,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   .redondo:hover { background: var(--nori); color: var(--arroz); border-color: var(--nori); }
   .redondo :global(svg) { width: 1.4rem; }
   .desarmar { min-width: min(11.5rem, 47vw); }
-  .desarmar[aria-pressed='true'] { --b: var(--arroz); --t: var(--nori); }
+  .visor[data-abierto] .desarmar { --b: var(--arroz); --t: var(--nori); }
 
   .cortes {
     position: relative; z-index: 3; grid-column: 1 / -1; display: flex; gap: 1.5rem; margin-inline: calc(var(--pad) * -1); padding: 0.5rem var(--pad) 0.75rem;
