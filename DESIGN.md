@@ -252,11 +252,11 @@ Sólidos y de dedo grande: 3.25rem de alto, pastilla, borde de 2px del mismo col
 
 ### Selector de cortes
 
-Los 22 makis como iconos del corte, agrupados por familia y dibujados desde los mismos datos que el 3D. El elegido va sobre nori. En celular la fila se desliza y se centra sola.
+Los 22 makis como iconos del corte, agrupados por familia y dibujados desde los mismos datos que el 3D. El elegido va sobre nori, o sobre arroz si el campo es oscuro. En celular la fila se desliza y se centra sola.
 
 ### Visor
 
-El nombre gigante detrás, el maki 3D en medio y la ficha delante. Al desarmarlo, el nombre baja a 12 % de opacidad y cada capa recibe un rótulo nori con su línea. Los rótulos nunca tapan la pieza, la cabecera ni los botones.
+El nombre gigante detrás, el maki 3D en medio y la ficha delante. Al desarmarlo, el nombre baja a 12 % de opacidad y cada capa recibe un rótulo con su línea. Rótulos, botón y flechas llevan la tinta del campo: nori sobre los claros, arroz sobre los oscuros. «Desarmar» va lleno y «Armar» en línea. Los rótulos nunca tapan la pieza, la cabecera ni los botones.
 
 ### Fila de la carta
 

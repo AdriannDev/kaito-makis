@@ -23,6 +23,7 @@ export function visor() {
 
   const setApart = (on: boolean) => {
     apart.querySelector('span')!.textContent = on ? 'Armar' : 'Desarmar';
+    apart.classList.toggle('line', on);
     root.toggleAttribute('data-abierto', on);
     root.dispatchEvent(new CustomEvent('desarmar', { detail: on }));
   };
