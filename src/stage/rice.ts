@@ -63,6 +63,8 @@ function spread(h: number) {
 export interface RiceOptions {
   slices: number;
   perSlice: number;
+  /** Parte de los granos que va a las caras del corte. */
+  faces?: number;
   rings?: number;
   sides?: number;
   seed?: number;
@@ -78,7 +80,7 @@ export class Rice {
   private readonly z: Float32Array;
   private readonly m: Float32Array;
 
-  constructor(material: THREE.Material, { slices, perSlice, rings = 6, sides = 6, seed = 7 }: RiceOptions) {
+  constructor(material: THREE.Material, { slices, perSlice, faces = 0.44, rings = 6, sides = 6, seed = 7 }: RiceOptions) {
     this.perSlice = perSlice;
     const n = (this.n = slices * perSlice);
     this.mesh = new THREE.InstancedMesh(grainGeometry(rings, sides), material, n);
@@ -94,7 +96,7 @@ export class Rice {
     const color = new Float32Array(n * 3);
     const e = new THREE.Euler();
     const q = new THREE.Matrix4();
-    const face = Math.round(perSlice * 0.44);
+    const face = 2 * Math.round(perSlice * faces * 0.5);
     const onFace = spread(RICE * 0.6);
     const onBack = spread(RICE - 0.03);
     const phi = 0.61803398875;
@@ -108,7 +110,7 @@ export class Rice {
         const half = face / 2;
         const up = (j * phi + rnd() * 0.14) % 1;
         this.s[i] = onFace(((j + rnd() * 0.9) / half) % 1);
-        this.h[i] = NORI / 2 + 0.043 + up * (RICE - 0.085);
+        this.h[i] = NORI / 2 + 0.066 + up * (RICE - 0.126);
         this.z[i] = (k % 2 ? 1 : -1) * (T / 2 - 0.036 + (rnd() - 0.5) * 0.022);
         e.set((rnd() - 0.5) * 0.36, (rnd() - 0.5) * 0.3, spin, 'ZYX');
         depth = 0.84 + rnd() * 0.16 - 0.3 * Math.max(0, 1 - up / 0.16);
@@ -119,7 +121,7 @@ export class Rice {
         const up = rnd();
         this.s[i] = onBack(((j + rnd() * 0.9) / rest) % 1);
         this.z[i] = (((j * phi + rnd() * 0.12) % 1) - 0.5) * (T - 0.09);
-        this.h[i] = RICE - 0.052 + up * 0.022;
+        this.h[i] = RICE - 0.06 + up * 0.02;
         e.set((rnd() - 0.5) * 0.36, spin, (rnd() - 0.5) * 0.26, 'YXZ');
         depth = 0.8 + up * 0.2;
       }

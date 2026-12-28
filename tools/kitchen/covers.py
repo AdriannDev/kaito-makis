@@ -135,7 +135,7 @@ def carne(seed=5):
 
     def th(a, z, p):
         d = edge_in(a, z, -1.22, 1.28, 0.10, seed)
-        return rimmed(d, 0.095, 0.05) + 0.045 * smooth(0, 0.04, lap(a, z)) * smooth(0, 0.08, d) + 0.022 * fbm(p, 6, 4, seed)
+        return rimmed(d, 0.095, 0.05) + 0.045 * smooth(0, 0.04, lap(a, z)) * smooth(0, 0.08, d) + 0.022 * fbm(p, 6, 4, seed) * smooth(0, 0.06, d)
 
     def color(a, z, v, h):
         g = fbm(np.stack([a * 2.0, z * 7.0, 0 * a], 1), 1.5, 4, seed) * 0.5 + 0.5
