@@ -52,8 +52,11 @@ export function studioLights(shadow = 2048) {
   const rim = new THREE.DirectionalLight('#ffe3c4', 1.7);
   rim.position.set(5, 3.6, -5);
   const bounce = new THREE.HemisphereLight('#ffffff', '#7a6a5c', 0.35);
+  // el neón de la portada, a los lados y por detrás; fuera de ahí queda apagado
+  const neon = [new THREE.DirectionalLight('#1fb6ff', 0), new THREE.DirectionalLight('#ff3fb4', 0)] as const;
+  for (const n of neon) group.add(n, n.target);
   group.add(key, key.target, rim, rim.target, bounce);
-  return { group, key, rim, bounce };
+  return { group, key, rim, bounce, neon };
 }
 
 /** Ajusta la caja de sombras a lo que se está mostrando. */

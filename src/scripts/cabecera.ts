@@ -19,6 +19,12 @@ export function cabecera() {
   );
   for (const s of document.querySelectorAll('main > section')) line.observe(s);
 
+  const portada = document.getElementById('inicio');
+  if (portada) {
+    const cinta = document.querySelector('[data-top]')!;
+    new IntersectionObserver(([e]) => cinta.toggleAttribute('data-suelta', e.isIntersecting), { rootMargin: '-9% 0px -90% 0px' }).observe(portada);
+  }
+
   menu.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) menu.open = false;
   });

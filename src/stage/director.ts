@@ -11,6 +11,8 @@ import { Solo } from './solo';
 import { blend, mix, Stage, type Shot } from './stage';
 
 const BASE = ruta('cocina/');
+/** Milisegundos que el maki se sigue meciendo cuando ya nadie toca nada. */
+const REST = 3500;
 const RAD = Math.PI / 180;
 const TAU = 2 * Math.PI;
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
@@ -45,6 +47,7 @@ export interface Escena {
 export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const $ = <E extends HTMLElement>(s: string) => document.querySelector<E>(s)!;
   const grip = $('[data-grip]');
+  const wall = $('[data-muro]');
   const roll = $('[data-rollo]');
   const plate = $('[data-plato]');
   const front = $('[data-frente]');
@@ -161,12 +164,20 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     wake();
   });
 
-  // --- Puntero en la portada --------------------------------------------
+  // --- Puntero en la portada: gira el maki y, detrás, la pared se corre un poco ---
   let lean = 0;
   let leanTo = 0;
+  let inHero = true;
   if (matchMedia('(hover: hover)').matches) {
-    addEventListener('pointermove', (e) => { leanTo = (e.clientX / innerWidth - 0.5) * 0.5; }, { passive: true });
+    addEventListener('pointermove', (e) => {
+      leanTo = (e.clientX / innerWidth - 0.5) * 0.5;
+      if (inHero) wake();
+    }, { passive: true });
   }
+
+  // --- Se mece solo unos segundos después de cada gesto; luego queda quieto y no se dibuja más ---
+  let stir = performance.now();
+  let breath = 0;
 
   // --- Encuadres --------------------------------------------------------
   const N = small ? 8 : 12;
@@ -176,9 +187,10 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const tall = () => H() >= W();
 
   const shots = {
+    // parado sobre la barra: el centro de su base cae en el borde de abajo de la caja
     hero(): Shot {
       const r = grip.getBoundingClientRect();
-      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, s: r.height / 3.05, az: -26 * RAD, el: 9 * RAD, x: 0, y: TOP / 2, z: 0, tilt: -0.1 };
+      return { cx: r.left + r.width / 2, cy: r.bottom, s: Math.min(r.height / (TOP * 1.08), r.width / 3.2), az: -26 * RAD, el: 9 * RAD, x: 0, y: 0, z: 0, tilt: 0 };
     },
     face(): Shot {
       const s = Math.min(H() * 0.6, W() * 0.72) / 3;
@@ -232,7 +244,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     c += (rawC - c) * near;
     const moving = Math.abs(rawA - a) + Math.abs(rawP - p) + Math.abs(rawC - c) > 0.0004;
 
-    const inHero = a < 0.999 && p < 0.001;
+    inHero = a < 0.999 && p < 0.001;
     const inVisor = c > 0.001;
     const inRoll = !inVisor && p > 0.001;
 
@@ -293,14 +305,19 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     nod += (nodTo - nod) * (1 - Math.exp(-dt * 8));
     lean += (leanTo - lean) * (1 - Math.exp(-dt * 4));
 
-    const sway = inHero || free > 0.5 ? Math.sin(now / 1500) : 0;
+    const posing = inHero || free > 0.5;
+    const rested = now - stir > REST;
+    breath += ((rested ? 0 : 1) - breath) * (1 - Math.exp(-dt * 2.5));
+    const sway = posing ? Math.sin(now / 1500) * breath : 0;
     const still = 1 - ease(a);
     solo.pose(apart, land);
+    if (inHero) wall.style.transform = `translate3d(${(-36 * lean).toFixed(1)}px, 0, 0)`;
     solo.turn.rotation.y = whirl + spin * free + sway * (0.13 * still + 0.09 * free * (1 - apart)) + lean * still;
     solo.group.rotation.set(nod * free, 0, shot.tilt);
     solo.group.visible = !useLog || hideFirst;
-    // En los palitos no hay mesa; en el rollo y el visor sí.
-    stage.ground.material.opacity = 0.3 * Math.max(soft(p, 0.2, 0.3), free);
+    // Hace sombra sobre la barra, el rollo abierto y el campo del visor; entre uno y otro no hay mesa.
+    stage.ground.material.opacity = Math.max(0.42 * (1 - soft(a, 0, 0.3)), 0.3 * soft(p, 0.2, 0.3), 0.3 * free);
+    stage.night = still;
 
     if (useLog) {
       const l = makeLog();
@@ -341,8 +358,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     // Rótulos del maki desarmado
     if (apart > 0.02 || labels[0]?.li.classList.contains('on')) place(apart);
 
-    const busy = moving || swap < 1 || apart !== apartTo || Math.abs(spinTo - spin) + Math.abs(nodTo - nod) > 0.001;
-    return { busy, alive: inHero || free > 0.5 };
+    const busy = moving || swap < 1 || apart !== apartTo || Math.abs(spinTo - spin) + Math.abs(nodTo - nod) + Math.abs(leanTo - lean) * still > 0.001;
+    return { busy, alive: posing && (!rested || breath > 0.01) };
   };
 
   const box = new THREE.Box3();
@@ -411,6 +428,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     if (busy || alive) raf = requestAnimationFrame(loop);
   };
   const wake = () => {
+    stir = performance.now();
     if (!raf) raf = requestAnimationFrame(loop);
   };
 

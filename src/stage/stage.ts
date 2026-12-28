@@ -28,6 +28,8 @@ export class Stage {
   private readonly lights: ReturnType<typeof studioLights>;
   w = 1;
   h = 1;
+  /** Cuánto manda la luz de la pared de neón sobre la del estudio, de 0 a 1. */
+  night = 0;
   private ratio = 1;
 
   constructor(canvas: HTMLCanvasElement, private readonly small: boolean) {
@@ -37,7 +39,6 @@ export class Stage {
     r.shadowMap.type = THREE.PCFShadowMap;
     this.renderer = r;
     this.relight();
-    this.scene.environmentIntensity = 0.62;
     this.lights = studioLights(small ? 1024 : 2048);
     this.ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.ShadowMaterial({ opacity: 0.3 }));
     this.ground.rotation.x = -Math.PI / 2;
@@ -72,11 +73,25 @@ export class Stage {
     c.setViewOffset(w, h, w / 2 - o.cx, h / 2 - o.cy, w, h);
     // desde arriba el arroz recibe la luz de lleno: se cierra un poco el diafragma
     this.renderer.toneMappingExposure = 1.12 - 0.17 * Math.min(1, Math.max(0, (o.el - 0.4) / 0.8));
-    const { key, rim } = lights;
+    const { key, rim, neon } = lights;
+    const n = this.night;
+    this.scene.environmentIntensity = mix(0.62, 0.5, n);
+    key.intensity = mix(3.3, 3, n);
+    rim.intensity = mix(1.7, 0.5, n);
+    neon[0].intensity = 4.2 * n;
+    neon[1].intensity = 3.4 * n;
     key.target.position.set(o.x, o.y, o.z);
     key.position.set(o.x - 3.8 * 2, o.y + 6.6 * 2, o.z + 5.4 * 2);
     rim.target.position.copy(key.target.position);
     rim.position.set(o.x + 5, o.y + 3.6, o.z - 5);
+    // el celeste entra por la izquierda y el magenta por la derecha, algo detrás de la pieza
+    const back = (l: THREE.DirectionalLight, side: number) => {
+      const a = o.az + side;
+      l.target.position.copy(key.target.position);
+      l.position.set(o.x + Math.sin(a) * 6, o.y + 2.2, o.z + Math.cos(a) * 6);
+    };
+    back(neon[0], -2.1);
+    back(neon[1], 2.45);
     fitShadow(key, reach, 40);
   }
 

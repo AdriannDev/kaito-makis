@@ -1,39 +1,35 @@
 ---
-import { TABEHODAI } from '../brand/paths';
-import { barra, barraScore, dayPrices, soles, type Dish } from '../lib/barra';
+import { Image } from 'astro:assets';
+import { barra, dayPrices, soles } from '../lib/barra';
+import { anchos, foto } from '../lib/fotos';
 import { firstDay, locales } from '../lib/hours';
-import { limaNow } from '../lib/lima';
-import { makis } from '../lib/makis';
-import Cut from './Cut.astro';
-import Icon from './Icon.astro';
+import { limaNow, time12 } from '../lib/lima';
+import { hayCarta } from '../lib/paginas';
+import { ruta } from '../lib/ruta';
 
 const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const hoy = limaNow().iso;
 const dias = dayPrices(firstDay(locales));
 const abre = dias.findIndex((d) => !d.closed);
-const { cortes } = barra.carta;
-const platos = Object.entries(barra.carta) as [Dish, (typeof barra.carta)['alitas']][];
-const inicio = Object.fromEntries(platos.map(([k, v]) => [k, v.start])) as Record<Dish, number>;
-const s = barraScore(inicio, dias[abre].price);
-const filas = cortes.max / 12;
 const duracion = ['', 'Una hora', 'Dos horas', 'Tres horas', 'Cuatro horas'][barra.hours] ?? `${barra.hours} horas`;
-/** Cinco rollos de doce: cada fila es un sabor. */
-const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'];
+const mesa = foto('barra-libre');
+const { kids, lastEntry, leftovers } = barra;
+/** Lo que dice la carta impresa del local. */
+const reglas = [
+  ['Sin límite', 'Makis, alitas y gyozas.'],
+  ['Uno por persona', 'Geisha, onigiri y mochi.'],
+  ['Para tomar', 'Una gaseosa o un agua por persona, o una jarra de refresco.'],
+  ['Los chicos', `Hasta los ${kids.free} años no pagan. De ${kids.free + 1} a ${kids.until}, ${soles(kids.price)}.`],
+  ['Última entrada', `${time12(lastEntry.weekdays)} de lunes a sábado y ${time12(lastEntry.sunday)} los domingos.`],
+  ['Toda la mesa', 'Si uno pide barra libre, la piden todos.'],
+];
 ---
 <section class="libre solid" id="barra-libre" aria-labelledby="libre-t">
-  <svg class="kanji" viewBox={TABEHODAI.viewBox} role="img" aria-label="Tabehodai: todo lo que puedas comer"><path fill="currentColor" fill-rule="evenodd" d={TABEHODAI.d} /></svg>
-
-  <div class="intro">
-    <h2 id="libre-t" class="wide">Barra libre: come todo lo que quieras</h2>
-    <div>
-      <p class="lead">{duracion}, un solo precio y la barra abierta: {barra.includes.slice(0, -1).join(', ').toLowerCase()} y {barra.includes.at(-1)!.toLowerCase()}.</p>
-      <p class="regla">Pide lo que vas a comer. Lo que sobre se cobra: S/ {barra.leftovers.maki} por corte o alita y S/ {barra.leftovers.sandwich} por sándwich.</p>
-    </div>
-  </div>
+  <h2 id="libre-t"><span class="tight">Barra libre</span> <span class="wide">Come todo lo que quieras</span></h2>
 
   <div class="dias" role="group" aria-label="Precio por persona de los próximos siete días" data-dias>
     {dias.map((d, i) => (
-      <button type="button" data-dia={d.iso} data-precio={d.price} disabled={d.closed} aria-pressed={i === abre ? 'true' : 'false'}>
+      <button type="button" data-dia={d.iso} disabled={d.closed} aria-pressed={i === abre ? 'true' : 'false'}>
         <span class="d">{d.iso === hoy ? 'hoy' : DIA[d.dow]} <b class="num">{Number(d.iso.slice(8))}</b></span>
         <strong class="tight num">{d.closed ? 'Cerrado' : soles(d.price)}</strong>
         {d.holiday && !d.closed && <span class="f">Feriado</span>}
@@ -41,52 +37,29 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
     ))}
   </div>
 
-  <form class="cuenta" data-cuenta aria-labelledby="cuenta-t">
-    <div class="plato">
-      <h3 id="cuenta-t" class="wide">¿Le ganas a la barra?</h3>
-      <p>Arma tu plato y compara con lo que pagarías a la carta.</p>
-      <label class="rollo">
-        <span class="cortes" aria-hidden="true">
-          {Array.from({ length: filas }, (_, f) => (
-            <span class="hilera">{Array.from({ length: 12 }, (_, i) => <i data-corte={f * 12 + i} class:list={{ on: f * 12 + i < cortes.start }}><Cut id={makis.find((m) => m.id === sabores[f])!.id} /></i>)}</span>
-          ))}
-        </span>
-        <input type="range" name="cortes" aria-label="Cortes de maki" min="0" max={cortes.max} step={cortes.step} value={cortes.start} aria-valuetext={`${cortes.start} cortes`} />
-        <span class="pie num"><output data-n="cortes">{cortes.start}</output> cortes de maki</span>
-      </label>
-    </div>
-
-    <div class="lado">
-      <ul>
-        {platos.filter(([k]) => k !== 'cortes').map(([k, v]) => (
-          <li>
-            <span>{v.name}</span>
-            <span class="mas">
-              <button type="button" data-suma="-1" data-de={k} aria-label={`Quitar ${v.name.toLowerCase()}`}><Icon name="minus" /></button>
-              <output class="num" data-n={k} aria-live="off">{v.start}</output>
-              <button type="button" data-suma="1" data-de={k} data-max={v.max} aria-label={`Agregar ${v.name.toLowerCase()}`}><Icon name="plus" /></button>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div class="total" aria-live="polite">
-        <p>A la carta <strong class="num" data-t="carta">{soles(s.carta)}</strong></p>
-        <p>Barra libre <strong class="num" data-t="precio">{soles(dias[abre].price)}</strong></p>
-        <p class="tight veredicto" data-t="veredicto">{s.wins ? `Ganas ${soles(s.diff)}` : `Te faltan ${s.missing} cortes`}</p>
+  <div class="cuerpo">
+    <div class="texto">
+      <p class="lead">{duracion}, un solo precio por persona y {barra.flavors} sabores de maki. También entran alitas, gyozas, sándwich furai, onigiri, geisha, mochi y bebida.</p>
+      <div class="cta">
+        <a class="btn dark" href="#reserva" data-reserva-dia>Reservar barra libre</a>
+        {hayCarta && <a class="btn line" href={ruta('carta/#barra-libre')}>Ver los {barra.flavors} makis</a>}
       </div>
-      <a class="btn coral" href="#reserva" data-reserva-dia>Reservar barra libre</a>
+      <dl>{reglas.map(([t, d]) => <div><dt>{t}</dt><dd class="num">{d}</dd></div>)}</dl>
+      <p class="sobra num">Pide lo que vas a comer. Lo que sobre se cobra: {soles(leftovers.piece)} por maki, alita, gyoza o geisha y {soles(leftovers.large)} por sándwich furai u onigiri.</p>
     </div>
-  </form>
+    <div class="foto"><Image src={mesa} alt="Mesa con cuatro platos de makis de la barra libre, y al fondo la pared de neón del local" widths={anchos(mesa)} sizes="(max-width: 52rem) 100vw, 46vw" loading="lazy" /></div>
+  </div>
 </section>
 
 <style>
-  .libre { background: var(--coral); color: var(--nori); padding: clamp(5.75rem, 8vw, 8rem) var(--pad) var(--gap); overflow: hidden; }
-  .kanji { width: calc(100% + 1vw); height: auto; margin-left: -0.5vw; }
-  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  h2 { font-size: clamp(1.9rem, 4.3vw, 4.4rem); }
-  .regla { margin-top: 1rem; font-size: 0.9375rem; max-width: 42ch; }
+  .libre { background: var(--coral); color: var(--nori); padding-top: clamp(5rem, 8vw, 8rem); overflow: hidden; }
+  /* las dos líneas llenan el ancho: los números salen de medir cada texto en su letra */
+  h2 { margin-inline: var(--pad); container-type: inline-size; }
+  h2 span { display: block; white-space: nowrap; }
+  h2 .tight { font-size: 25vw; font-size: 27.8cqi; line-height: 0.8; }
+  h2 .wide { font-size: 3.9vw; font-size: 4.4cqi; margin-top: 0.62em; }
 
-  .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-block: 4px solid var(--nori); }
+  .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: clamp(2.25rem, 4vw, 3.5rem) var(--pad) 0; border-block: 4px solid var(--nori); }
   .dias button {
     position: relative; display: grid; gap: 0.55rem; justify-items: start; align-content: start; padding: 1rem clamp(0.5rem, 1.2vw, 1.25rem) 1.1rem; text-align: left;
     transition: background 0.3s var(--out), color 0.3s var(--out);
@@ -102,46 +75,28 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
   .dias button[aria-pressed='true'] { background: var(--nori); color: var(--arroz); }
   .dias button:focus-visible { outline-offset: -6px; }
 
-  .cuenta { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 4rem); border-radius: clamp(1.5rem, 3vw, 2.5rem); background: var(--nori); color: var(--arroz); }
-  h3 { font-size: clamp(1.4rem, 2.5vw, 2.4rem); }
-  .plato > p { margin-top: 0.75rem; }
-  .rollo { display: block; margin-top: 1.75rem; }
-  .cortes { display: grid; gap: 0.5rem; }
-  .hilera { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.3rem; }
-  .cortes i { display: block; opacity: 0.16; scale: 0.78; transition: opacity 0.35s var(--out), scale 0.5s var(--out); transform-origin: 50% 100%; }
-  .cortes i.on { opacity: 1; scale: 1; }
-  .pie { display: block; margin-top: 0.4rem; font-weight: 700; }
-
-  input[type='range'] { appearance: none; width: 100%; height: 3rem; margin-top: 1.5rem; background: none; cursor: grab; touch-action: pan-y; }
-  input[type='range']:active { cursor: grabbing; }
-  input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--coral) var(--v, 33.3%), #4a4138 0); }
-  input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--coral) var(--v, 33.3%), #4a4138 0); }
-  input::-webkit-slider-thumb { appearance: none; width: 2.1rem; height: 2.1rem; margin-top: calc(3px - 1.05rem); border-radius: 50%; border: 6px solid var(--nori); background: var(--coral); box-shadow: 0 0 0 3px var(--coral); }
-  input::-moz-range-thumb { width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 6px solid var(--nori); background: var(--coral); box-shadow: 0 0 0 3px var(--coral); }
-
-  .lado { display: flex; flex-direction: column; gap: 1.75rem; }
-  li { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; font-weight: 600; font-size: 1.125rem; }
-  li + li { border-top: 2px solid var(--nori-2); }
-  .mas { display: flex; align-items: center; gap: 0.35rem; }
-  .mas button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; border: 2px solid #5b5046; transition: background 0.25s, color 0.25s, border-color 0.25s; }
-  .mas button:hover { background: var(--arroz); color: var(--nori); border-color: var(--arroz); }
-  .mas button :global(svg) { width: 1.1rem; }
-  .mas output { min-width: 2ch; text-align: center; font: 900 1.5rem/1 var(--display); }
-  .total { display: grid; gap: 0.35rem; margin-top: auto; }
-  .total p { display: flex; justify-content: space-between; font-size: 1.125rem; }
-  .total strong { font-weight: 800; }
-  .total .veredicto { display: block; margin-top: 0.8rem; font-size: clamp(2.6rem, 4.6vw, 4.6rem); color: var(--coral); }
-
-  :global(html:not(.js)) .cuenta { display: none; }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 46vw; margin-top: clamp(2.5rem, 5vw, 4.5rem); align-items: end; }
+  .texto { padding: 0 clamp(2rem, 5vw, 5.5rem) clamp(3rem, 6vw, 6rem) var(--pad); }
+  .lead { max-width: 38ch; font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .cta .line { --b: var(--nori); }
+  .cta .line:hover { color: var(--arroz); }
+  :global(html:not(.js)) .dias button { cursor: default; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.5rem, 4.5vw, 4rem); }
+  dt { font: 900 clamp(1.25rem, 1.7vw, 1.6rem)/1 var(--display); font-stretch: 72%; text-transform: uppercase; }
+  dd { margin-top: 0.45rem; line-height: 1.45; }
+  .sobra { margin-top: 2rem; padding-top: 1.25rem; border-top: 4px solid var(--nori); max-width: 60ch; }
+  .foto :global(img) { width: 100%; }
 
   @media (max-width: 52rem) {
-    .intro, .cuenta { grid-template-columns: 1fr; }
-    .dias { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 7.1rem; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; scroll-snap-type: x proximity; }
+    h2 .wide { font-size: 7vw; font-size: 7.6cqi; white-space: normal; }
+    .dias { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 7.1rem; margin-inline: 0; padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
     .dias::-webkit-scrollbar { display: none; }
     .dias button { scroll-snap-align: start; scroll-margin-left: var(--pad); }
     .dias strong { font-size: 2.6rem; }
-    .cuenta { margin-inline: calc(var(--pad) * -0.5); padding: 1.75rem 1.25rem; }
-    .cortes { gap: 0.35rem; }
-    .hilera { gap: 0.15rem; }
+    .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .texto { padding-inline: var(--pad); }
+    .cta .btn { flex: 1 1 100%; }
   }
+  @media (max-width: 26rem) { dl { gap: 1.35rem 1.1rem; } dd { font-size: 1rem; } }
 </style>

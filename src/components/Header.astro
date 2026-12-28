@@ -1,14 +1,25 @@
 ---
-import { seccion } from '../lib/ruta';
+import { hayCarta } from '../lib/paginas';
+import { ruta, seccion } from '../lib/ruta';
 import Logo from './Logo.astro';
 
 const a = (id: string) => seccion(id, Astro.url.pathname);
-const links = [[a('makis'), 'Makis'], [a('barra'), 'La barra'], [a('barra-libre'), 'Barra libre'], [a('en-casa'), 'Rappi'], [a('barcos'), 'Barcos'], [a('locales'), 'Locales']];
+const enInicio = a('inicio').startsWith('#');
+const enCarta = Astro.url.pathname.replace(/\/$/, '') === ruta('carta');
+const links = [
+  ...(hayCarta ? [[ruta('carta/'), 'Carta']] : []),
+  [a('makis'), 'Makis'],
+  [a('barra'), 'Alitas y más'],
+  [a('barra-libre'), 'Barra libre'],
+  [a('delivery'), 'Delivery'],
+  [a('barcos'), 'Barcos'],
+  [a('locales'), 'Locales'],
+];
 ---
-<header class="top" data-top>
+<header class="top" data-top data-suelta={enInicio ? '' : undefined}>
   <a class="logo" href={a('inicio')}><Logo alt="KAI-TO, ir al inicio" /></a>
   <nav aria-label="Principal">
-    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <ul>{links.map(([h, t]) => <li><a href={h} aria-current={enCarta && t === 'Carta' ? 'page' : undefined}>{t}</a></li>)}</ul>
   </nav>
   <a class="btn coral" href={a('reserva')}>Reservar</a>
   <details class="menu" data-menu>
@@ -19,7 +30,7 @@ const links = [[a('makis'), 'Makis'], [a('barra'), 'La barra'], [a('barra-libre'
 
 <div class="dock" data-dock>
   <a class="btn coral" href={a('reserva')}>Reservar</a>
-  <a class="btn" href={a('en-casa')}>Pedir por Rappi</a>
+  <a class="btn" href={a('delivery')}>Pedir delivery</a>
 </div>
 
 <style>
@@ -46,7 +57,7 @@ const links = [[a('makis'), 'Makis'], [a('barra'), 'La barra'], [a('barra-libre'
   .menu { display: none; }
 
   .dock {
-    position: fixed; z-index: 21; inset: auto 0 0; display: none; grid-template-columns: 1fr 1.25fr; gap: 0.5rem;
+    position: fixed; z-index: 21; inset: auto 0 0; display: none; grid-template-columns: 1fr 1fr; gap: 0.5rem;
     padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom)); background: var(--nori);
     transition: transform 0.45s var(--out), visibility 0.45s;
   }
@@ -55,7 +66,9 @@ const links = [[a('makis'), 'Makis'], [a('barra'), 'La barra'], [a('barra-libre'
 
   @media (max-width: 60rem) {
     nav, .top > .btn { display: none; }
-    .top { --edge: 0px; justify-content: space-between; padding-right: var(--pad); }
+    .top { --edge: 0px; justify-content: space-between; padding-right: var(--pad); transition: background 0.3s var(--out); }
+    /* sobre la pared de neón no hace falta la cinta: el logo y el botón ya se leen solos */
+    :global(.js) .top[data-suelta]:not(:has(.menu[open])) { background: transparent; }
     .menu { display: block; }
     summary {
       display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; cursor: pointer; list-style: none;

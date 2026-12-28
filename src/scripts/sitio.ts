@@ -2,11 +2,13 @@ import { barraLibre } from './barra';
 import { cabecera } from './cabecera';
 import { horario } from './horario';
 import { reserva } from './reserva';
+import { videos } from './video';
 import { visor } from './visor';
 
 cabecera();
 horario();
 barraLibre(reserva());
+videos();
 const v = visor();
 
 /** La escena 3D es un extra: con ahorro de datos, movimiento reducido o sin tarjeta gráfica quedan las imágenes fijas. */

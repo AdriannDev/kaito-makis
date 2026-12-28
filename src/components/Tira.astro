@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import { anchos, foto } from '../lib/fotos';
+
+interface Plato { photo: string; alt: string; name?: string; text?: string; price?: string }
+interface Props {
+  items: Plato[];
+  /** Cuántas fotos entran por fila en una pantalla ancha. */
+  fila?: number;
+  /** Título de cada foto: h3 si es un plato, h4 si es una variedad. */
+  as?: 'h3' | 'h4';
+}
+const { items, fila = items.length, as: Nombre = 'h3' } = Astro.props;
+const fotos = items.map((p) => {
+  const src = foto(p.photo);
+  return { ...p, src, r: src.width / src.height };
+});
+// las fotos de una fila comparten alto: el ancho de cada una sale de su propia proporción
+const suma = (i: number) => {
+  const f = Math.floor(i / fila) * fila;
+  return fotos.slice(f, f + fila).reduce((s, p) => s + p.r, 0);
+};
+---
+{/* Fotos enteras, a sangre y sin recortes. En el celular la fila se vuelve una cinta que se pasa con el dedo. */}
+<ul class="tira" style={`--col: ${100 / fila}`}>
+  {fotos.map((p, i) => (
+    <li style={`--r: ${p.r.toFixed(4)}; --w: ${((100 * p.r) / suma(i)).toFixed(2)}`}>
+      <div class="marco">
+        <Image src={p.src} alt={p.alt} widths={anchos(p.src)} sizes={`(max-width: 52rem) 84vw, ${Math.ceil((100 * p.r) / suma(i))}vw`} loading="lazy" />
+      </div>
+      {p.name && <Nombre>{p.name}</Nombre>}
+      {p.text && <p>{p.text}</p>}
+      {p.price && <p class="precio num">{p.price}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tira { --junta: 6px; display: flex; flex-wrap: wrap; gap: clamp(2rem, 4vw, 3.5rem) var(--junta); }
+  li { flex: var(--r) 0 calc(var(--w) * 1% - var(--junta)); min-width: 0; }
+  .marco { aspect-ratio: var(--r); overflow: hidden; background: var(--nori-2); }
+  .marco :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  :is(h3, h4) {
+    margin-top: 1rem; font: 900 clamp(1.5rem, calc(var(--col) * 0.088vw), 5rem)/0.92 var(--display); font-stretch: 62%; text-transform: uppercase;
+    transition: font-stretch 0.5s var(--out); text-wrap: balance;
+  }
+  li > :not(.marco) { padding-inline: clamp(1rem, 1.6vw, 1.75rem); }
+  li > p { margin-top: 0.5rem; max-width: 40ch; line-height: 1.45; }
+  .precio { font-weight: 700; }
+
+  /* se empieza pegado a la comida y uno se aleja hasta ver el plato entero */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .marco { view-timeline: --plato block; }
+      .marco :global(img) { animation: alejar linear both; animation-timeline: --plato; animation-range: entry 0% cover 48%; }
+    }
+  }
+  @keyframes alejar { from { scale: 1.32; } to { scale: 1; } }
+
+  @media (max-width: 52rem) {
+    .tira {
+      --alto: min(98vw, 34rem);
+      flex-wrap: nowrap; gap: 0.5rem; padding-inline: var(--pad); overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+    }
+    .tira::-webkit-scrollbar { display: none; }
+    li { flex: 0 0 min(84vw, calc(var(--r) * var(--alto))); scroll-snap-align: start; }
+    .marco { height: var(--alto); aspect-ratio: auto; }
+    :is(h3, h4) { font-size: clamp(1.75rem, 8.4vw, 3rem); }
+    li > :not(.marco) { padding-inline: 0; }
+    li > p { font-size: 1rem; }
+  }
+</style>

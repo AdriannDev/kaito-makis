@@ -31,11 +31,14 @@ if (q === 'rollo') {
   solo.dress(await buildMaki('/cocina/', hero ? makis[0] : makis.find((m) => m.id === q)!));
   solo.pose(0);
   stage.scene.add(solo.group);
-  if (hero) stage.ground.visible = false;
+  // la portada, parada sobre la barra y con la luz del neón; el tamaño calza con .quieto en Hero.astro
+  if (hero) {
+    stage.night = 1;
+    stage.ground.material.opacity = 0.42;
+  }
   shot = hero
-    ? { cx: W / 2, cy: H / 2, s: (H * 640) / 900 / 3.05, az: -26 * RAD, el: 9 * RAD, x: 0, y: TOP / 2, z: 0, tilt: -0.1 }
+    ? { cx: W / 2, cy: (H * 790) / 900, s: (H * 227) / 900, az: -26 * RAD, el: 9 * RAD, x: 0, y: 0, z: 0, tilt: 0 }
     : { cx: W / 2, cy: H * 0.525, s: H / 3.75, az: -28 * RAD, el: 11 * RAD, x: 0, y: TOP / 2, z: 0, tilt: 0 };
-  solo.group.rotation.z = shot.tilt;
 }
 stage.frame(shot, reach);
 stage.render();
