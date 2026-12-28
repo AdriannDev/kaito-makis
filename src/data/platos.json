@@ -1,13 +1,23 @@
 [
-  { "id": "alitas", "name": "Alitas", "text": "Nueve salsas para elegir, de la honey mustard a la oriental.", "price": "6 por S/ 20.90 o 12 por S/ 30.90", "alt": "Alitas bañadas en salsa cremosa con cebolla china, en plato negro", "focus": "46% 50%" },
-  { "id": "gyozas", "name": "Gyozas", "text": "Rellenas de cerdo, zanahoria y cebolla china.", "price": "6 por S/ 20.90", "alt": "Seis gyozas en plato azul con palitos", "focus": "42% 50%" },
-  { "id": "sandwich-furai", "name": "Sándwich furai", "text": "Arroz, langostino, trucha, palta, kiuri y queso crema, todo empanizado y con salsa spicy.", "price": "S/ 29.90", "alt": "Sándwich furai cortado mientras le cae salsa oscura", "focus": "30% 50%" },
-  { "id": "ebi-furai", "name": "Ebi furai", "text": "Langostinos enteros al panko, dorados y largos.", "price": "6 por S/ 22.90", "alt": "Langostinos al panko con limón en plato gris", "focus": "50% 50%" },
-  { "id": "geishas", "name": "Geishas", "text": "Pescado que envuelve al arroz. Un bocado y ya fue.", "price": "Van en la barra libre", "alt": "Dos geishas de salmón con salsa y cebolla china", "focus": "50% 60%" },
-  { "id": "ramen", "name": "Ramen", "text": "Shoyu, picante, tonkotsu o miso, para cuando Lima se pone gris.", "price": "En carta y en barra libre", "alt": "Ramen con choclo, huevo, naruto y cerdo en tazón rojo", "focus": "50% 45%" },
-  { "id": "poke", "name": "Poke", "text": "Tartar, palta, mango, zanahoria y pepino sobre arroz.", "price": "En carta", "alt": "Poke de tartar con palta, mango, zanahoria y pepino", "focus": "52% 50%" },
-  { "id": "handroll", "name": "Handrolls", "text": "El maki sin cortar, para comer con la mano.", "price": "Nuevo en carta", "alt": "Tres handrolls envueltos en alga sobre platos negros", "focus": "52% 50%" },
-  { "id": "postres", "name": "Postres", "text": "Helado tempura, mochis, cheesecake de matcha y torta de chocolate.", "price": "En carta", "alt": "Helado tempura con salsa de caramelo en plato rojo", "focus": "50% 50%" },
-  { "id": "tragos", "name": "Tragos", "text": "Cócteles de autor, limonada, maracuyá y ice tea.", "price": "En carta", "alt": "Cóctel rojo con limón y sorbete sobre la mesa", "focus": "48% 50%" },
-  { "id": "kids", "name": "Menú kids", "text": "Para los que todavía no se animan con el alga.", "price": "Nuevo en carta", "alt": "Papas fritas y bocaditos de pollo con dos salsas", "focus": "50% 50%" }
+  [
+    { "id": "gyozas", "name": "Gyozas", "text": "Rellenas de cerdo, zanahoria y cebolla china.", "price": "6 por S/ 20.90", "photo": "gyozas", "alt": "Seis gyozas doradas en ronda sobre un plato negro" },
+    { "id": "sandwich-furai", "name": "Sándwich furai", "text": "Arroz, langostino, trucha, palta, kiuri y queso crema, todo empanizado y con salsa spicy.", "price": "S/ 29.90", "photo": "sandwich-furai", "alt": "Sándwich furai abierto en cuatro, con su relleno de trucha y palta a la vista" }
+  ],
+  [
+    { "id": "ramen", "name": "Ramen", "text": "Shoyu, picante, tonkotsu o miso, para cuando Lima se pone gris.", "price": "En carta", "photo": "ramen", "alt": "Tazón de ramen visto desde arriba, con cerdo, huevo, naruto, frejolito chino y nori" },
+    { "id": "ebi-furai", "name": "Ebi furai", "text": "Langostinos enteros al panko, dorados y largos.", "price": "6 por S/ 22.90", "photo": "ebi-furai", "alt": "Langostinos enteros al panko en una bandeja negra" },
+    { "id": "geishas", "name": "Geishas", "text": "Pescado que envuelve al arroz. Un bocado y ya fue.", "price": "Van en la barra libre", "photo": "geishas", "alt": "Dos geishas de salmón con salsa y cebolla china" }
+  ],
+  [
+    { "id": "poke", "name": "Poke", "text": "Tartar, palta, mango, zanahoria y pepino sobre arroz.", "price": "En carta", "photo": "poke", "alt": "Poke de tartar con palta, mango, zanahoria, pepino y col morada" },
+    { "id": "onigiri", "name": "Onigiri", "text": "El triángulo de arroz con su cinta de alga.", "price": "Va en la barra libre", "photo": "onigiri", "alt": "Onigiri con togarashi envuelto en alga, sobre un plato blanco" },
+    { "id": "handrolls", "name": "Handrolls", "text": "El maki sin cortar, para comer con la mano.", "price": "Nuevo en carta", "photo": "handrolls", "alt": "Tres handrolls envueltos en alga, cada uno en su plato" },
+    { "id": "kids", "name": "Menú kids", "text": "Para los que todavía no se animan con el alga.", "price": "Nuevo en carta", "photo": "kids", "alt": "Papas fritas y bocaditos de pollo con dos salsas" }
+  ],
+  [
+    { "id": "helado-tempura", "name": "Helado tempura", "text": "Caliente por fuera, helado por dentro. También hay cheesecake de matcha y torta de chocolate.", "price": "En carta", "photo": "helado-tempura", "alt": "Helado tempura cortado, con salsa de chocolate" },
+    { "id": "mochis", "name": "Mochis", "text": "De matcha, vainilla o maracumango.", "price": "Van en la barra libre", "photo": "mochis", "alt": "Tres mochis en sus capacillos sobre un plato blanco" },
+    { "id": "tragos", "name": "Tragos", "text": "Cócteles de autor, con fruta y mucho hielo.", "price": "En carta", "photo": "trago", "alt": "Trago rojo con hielo, limón y hierbabuena" },
+    { "id": "refrescos", "name": "Refrescos", "text": "Limonada, maracuyá, chicha y ice tea.", "price": "En carta y en barra libre", "photo": "refrescos", "alt": "Tres vasos de refresco: limonada, maracuyá y uno rojo" }
+  ]
 ]

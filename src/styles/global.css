@@ -19,9 +19,6 @@
   /* diámetro del logo que cuelga de la cabecera */
   --logo: clamp(4rem, 5.6vw, 5.25rem);
 
-  /* El arco del corte, usado como ventana y como borde de sección */
-  --arco: 50% 50% 14% 14% / 34% 34% 9% 9%;
-
   color-scheme: light;
   accent-color: var(--coral);
   scrollbar-color: var(--arroz) var(--nori);

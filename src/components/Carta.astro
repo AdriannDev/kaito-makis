@@ -2,22 +2,21 @@
 import { Image } from 'astro:assets';
 import combos from '../data/combos.json';
 import { soles } from '../lib/barra';
-import { enLetras, families, makis } from '../lib/makis';
+import { anchos, foto } from '../lib/fotos-inicio';
+import { enLetras, families, makis, type Family } from '../lib/makis';
 import { ruta } from '../lib/ruta';
-import crocante from '../assets/fotos/crocante.jpg';
-import hilos from '../assets/fotos/hilos.jpg';
-import fuego from '../assets/fotos/fuego.jpg';
-import kani from '../assets/fotos/kani.jpg';
-import oriental from '../assets/fotos/oriental.jpg';
 
 const cuantos = enLetras(makis.length);
-const fotos = {
-  cevichero: { src: crocante, alt: 'Makis con salsa cremosa y chicharrón crocante encima, en plato de piedra clara', at: '45% 40%' },
-  criollo: { src: hilos, alt: 'Makis con lomo y plátano, salsa verde e hilos de camote encima', at: '40% 50%' },
-  gratinado: { src: fuego, alt: 'Fuego sobre una fila de makis recién armados', at: '50% 45%' },
-  picante: { src: kani, alt: 'Makis cubiertos con pulpa de cangrejo picante', at: '50% 50%' },
-  fresco: { src: oriental, alt: 'Maki Oriental con hilos crocantes encima', at: '50% 50%' },
+/** Una foto entera por familia. Las que muestran un maki de la carta llevan su nombre. */
+const fotos: Record<Family, { photo: string; alt: string; maki?: string }> = {
+  cevichero: { photo: 'maki-ninja', maki: 'ninja', alt: 'Makis con salsa cremosa de rocoto y chicharrón de calamar, en plato de piedra clara' },
+  criollo: { photo: 'maki-a-lo-pobre', maki: 'a-lo-pobre', alt: 'Makis con lomo y plátano, mayo de culantro e hilos de camote encima' },
+  gratinado: { photo: 'fuego', alt: 'Fuego sobre una fila de makis recién armados' },
+  picante: { photo: 'maki-dragon-tartar', maki: 'dragon-tartar', alt: 'Makis cubiertos de palta y tartar de trucha' },
+  fresco: { photo: 'maki-mango-roll', maki: 'mango-roll', alt: 'Doce cortes con láminas de mango y ajonjolí negro, sobre coulis de maracuyá' },
 };
+const familias = families.map((f) => ({ ...f, foto: { ...fotos[f.id], src: foto(fotos[f.id].photo) } }));
+const nombre = (id?: string) => makis.find((m) => m.id === id)?.name;
 ---
 <section class="carta solid" id="carta" aria-labelledby="carta-t">
   <header>
@@ -28,9 +27,12 @@ const fotos = {
     </div>
   </header>
 
-  {families.map((f) => (
+  {familias.map((f) => (
     <article class="fam">
-      <div class="foto"><Image src={fotos[f.id].src} alt={fotos[f.id].alt} widths={[420, 640, 900]} sizes="(max-width: 52rem) 92vw, 36vw" style={`object-position: ${fotos[f.id].at}`} loading="lazy" /></div>
+      <figure>
+        <Image src={f.foto.src} alt={f.foto.alt} widths={anchos(f.foto.src)} sizes="(max-width: 52rem) 100vw, 34vw" loading="lazy" />
+        {f.foto.maki && <figcaption>{nombre(f.foto.maki)}</figcaption>}
+      </figure>
       <div class="lista">
         <h3 class="wide">{f.name}</h3>
         <p>{f.text}</p>
@@ -62,17 +64,18 @@ const fotos = {
   :global(html:not(.js-3d)) .pista span, :global(html:not(.js)) .pista { display: none; }
 
   .fam { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3.5rem, 8vw, 7rem); align-items: start; }
-  .foto { position: sticky; top: 6rem; height: min(34rem, calc(100svh - 8rem)); overflow: hidden; border-radius: var(--arco); background: var(--arroz-2); }
-  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  figure { position: sticky; top: 6rem; }
+  figure :global(img) { width: 100%; max-height: calc(100svh - 9.5rem); object-fit: cover; background: var(--arroz-2); }
+  figcaption { margin-top: 0.6rem; font: 900 1.125rem/1 var(--display); font-stretch: 75%; text-transform: uppercase; }
   h3 { font-size: clamp(1.5rem, 3vw, 2.75rem); }
   .lista > p { margin-top: 0.6rem; font-size: 1.125rem; }
 
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0.25rem 1rem; margin: 1.5rem -0.75rem 0; }
   a {
     display: grid; grid-template: auto auto 1fr / 6.25rem 1fr; column-gap: 1.1rem; align-content: start; height: 100%; padding: 0.75rem;
-    text-decoration: none; border-radius: 1.25rem; transition: background 0.3s var(--out);
+    text-decoration: none; transition: background 0.3s var(--out);
   }
-  .t { grid-row: 1 / 4; align-self: start; border-radius: 1.1rem; overflow: hidden; }
+  .t { grid-row: 1 / 4; align-self: start; overflow: hidden; }
   .t img { width: 100%; transition: scale 0.5s var(--out); transform-origin: 50% 90%; }
   .n { margin-top: 0.35rem; font: 900 1.375rem/1.05 var(--display); font-stretch: 75%; text-transform: uppercase; transition: font-stretch 0.45s var(--out); white-space: nowrap; }
   .n em {
@@ -91,7 +94,9 @@ const fotos = {
   @media (max-width: 52rem) {
     header { grid-template-columns: minmax(0, 1fr); }
     .fam { grid-template-columns: 1fr; gap: 1.5rem; }
-    .foto { position: static; height: 72vw; max-height: 26rem; }
+    figure { position: static; margin-inline: calc(var(--pad) * -1); }
+    figure :global(img) { max-height: none; }
+    figcaption { padding-inline: var(--pad); }
     .n { white-space: normal; }
   }
 </style>

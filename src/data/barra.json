@@ -1,12 +1,8 @@
 {
   "price": { "weekday": 65, "weekend": 69 },
   "hours": 3,
-  "includes": ["30 sabores de maki", "Alitas", "Gyozas", "Sándwich furai", "Onigiris", "Geishas", "Mochis", "Bebidas"],
-  "leftovers": { "maki": 2, "alita": 2, "sandwich": 5 },
-  "carta": {
-    "cortes": { "name": "Cortes de maki", "price": 28, "per": 12, "step": 4, "start": 20, "max": 60 },
-    "alitas": { "name": "Alitas", "price": 20.9, "per": 6, "step": 1, "start": 4, "max": 24 },
-    "gyozas": { "name": "Gyozas", "price": 20.9, "per": 6, "step": 1, "start": 3, "max": 24 },
-    "sandwich": { "name": "Sándwich furai", "price": 29.9, "per": 1, "step": 1, "start": 0, "max": 4 }
-  }
+  "flavors": 30,
+  "kids": { "free": 4, "until": 9, "price": 35 },
+  "lastEntry": { "weekdays": "21:30", "sunday": "20:30" },
+  "leftovers": { "piece": 2, "large": 5 }
 }

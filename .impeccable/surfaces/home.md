@@ -2,28 +2,28 @@
 
 - **Alcance:** `src/pages/index.astro` y sus componentes.
 - **Modo:** Persuade. La persona decide reservar o pedir.
-- **Trabajo de la página:** antojar, explicar la barra libre, reservar por WhatsApp, derivar a Rappi, ubicar los locales.
-- **Prueba:** 22 makis con sus ingredientes reales en 3D, fotos del restaurante, precios vigentes.
-- **Restricciones:** identidad negra y crema del restaurante; sin compra directa; móvil primero.
+- **Trabajo de la página:** antojar, explicar la barra libre, reservar por WhatsApp, pedir delivery por WhatsApp o Rappi, preguntar por un barco, ubicar los locales.
+- **Prueba:** 22 makis con sus ingredientes reales en 3D, fotos enteras y video del restaurante, precios vigentes.
+- **Restricciones:** logo oficial y sus colores más el negro; platos sin recortes; sin compra directa; móvil primero.
 - **Construcción:** code‑led (no hay generador de imágenes en la sesión).
 
 ## Direction contract
 
-- **THESIS:** La página es un maki. Cerrada es Japón: negro nori, crema arroz, la geisha del logo. Al abrirse es Perú: ají, rocoto, palta, maíz morado a pantalla completa. Rechaza el sitio de sushi oscuro y elegante con carrusel de fotos y carta en PDF.
-- **OWN-WORLD:** Tinta negra y crema en formas de xilografía gruesa y esquinas redondeadas; campos planos saturados de ingrediente que ocupan regiones enteras; letra ultra ancha y negra que se estira y se encoge como un rollo; el corte del maki como icono de sistema; comida 3D iluminada como en su mesa.
-- **STORY:** Entiende la fusión al ver un maki desenrollarse. Se antoja recorriendo sabores que se desarman. Cree en la barra libre cuando ve la cuenta. Reserva por WhatsApp o pide por Rappi.
-- **FIRST VIEWPORT:** Fondo negro. A la derecha, la geisha de la marca a escala gigante, recortada por el borde; su mano y sus palitos dibujados sostienen un maki 3D real, lo único con color. A la izquierda, titular ultra ancho en crema y debajo «Reservar barra libre» y «Pedir por Rappi». En móvil la cara ocupa la mitad superior, el maki queda al centro y los botones al alcance del pulgar.
-- **FORM:** El rollo: cerrado, abierto, cortado en doce. `seed: none (unavailable)`
+- **THESIS:** Una noche en la barra de Kaito. Te sientas y al frente está la pared de neón; sobre la tabla, un maki que después se abre delante de ti. Rechaza el sitio de sushi oscuro y elegante, la comida recortada en círculos y el carrusel de fotos con carta en PDF.
+- **OWN-WORLD:** La pared negra del local con sus letreros, redibujados tubo por tubo; crema, rojo coral y azul marino del logo en campos planos que ocupan secciones enteras; letra ultra negra que se estira y se encoge como un rollo; fotos enteras, a sangre y de esquinas rectas; el corte del maki como icono de sistema.
+- **STORY:** Reconoce el local por su pared. Entiende la fusión al ver un maki desenrollarse. Se antoja con platos enteros, uno tras otro. Sabe cuánto cuesta la barra libre hoy. Reserva o pide por WhatsApp, o pide por Rappi.
+- **FIRST VIEWPORT:** Fondo negro cubierto de neones a sangre. Al centro, arriba, KAI‑TO en tubos celestes; debajo, «Japón por fuera. Perú por dentro.», una línea de apoyo y los botones «Reservar barra libre» y «Pedir delivery». Abajo, la tabla crema con el estado de cada local y, parado encima, el maki 3D teñido por la luz de la pared. En celular los letreros se reparten arriba del nombre y a los lados del maki.
+- **FORM:** El rollo: cerrado, abierto, cortado en doce. `seed: none (pinned)`: el dueño pidió el mural, el logo, los colores y platos sin recorte.
 - **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 ## Motion thesis
 
-- **Focal moment:** el maki de la portada crece, se vuelve rollo, se desenrolla con el scroll y muestra sus capas; luego se enrolla y se corta en doce.
-- **Continuity:** el mismo maki viaja de la portada al desenrollado y a la carta; el campo de color cambia con el sabor.
-- **Feedback:** las letras se ensanchan en lo activo; los cortes se llenan al mover la calculadora.
-- **Budget:** un solo canvas, se detiene fuera de vista; hasta 3 millones de píxeles en computadora y 1.7 en celular; menos granos en móvil.
+- **Focal moment:** la pared se prende letrero por letrero y el maki de la tabla crece, se vuelve rollo, se desenrolla con el scroll y se corta en doce.
+- **Continuity:** el mismo maki viaja de la portada al desenrollado y al visor; el campo de color cambia con el sabor.
+- **Feedback:** las letras se ensanchan en lo activo; un letrero vuelve a jugar con el mouse encima; cada foto se aleja hasta mostrar el plato completo.
+- **Budget:** los neones quedan fijos antes de cinco segundos; el video se detiene fuera de vista y tiene botón de pausa; un solo canvas, hasta 3 millones de píxeles en computadora y 1.7 en celular.
 
 ## Open decisions
 
-- Originales del logo y de las fotos.
+- Originales de las fotos y del video del barco.
 - Dominio y hosting.

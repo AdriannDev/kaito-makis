@@ -1,94 +1,64 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import alitas from '../data/alitas.json';
 import platos from '../data/platos.json';
+import { soles } from '../lib/barra';
+import { anchos, foto } from '../lib/fotos-inicio';
+import { hayCarta } from '../lib/paginas';
+import { ruta } from '../lib/ruta';
+import Icon from './Icon.astro';
+import Tira from './Tira.astro';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
-const foto = (id: string) => files[`../assets/fotos/${id}.jpg`].default;
-/** Cada fila es una barra: [id, columnas, alto en % de la fila] */
-const barras: [string, number, number][][] = [
-  [['alitas', 6, 100], ['gyozas', 3, 74], ['ebi-furai', 3, 88]],
-  [['geishas', 3, 92], ['sandwich-furai', 6, 100], ['ramen', 3, 80]],
-  [['poke', 5, 100], ['handroll', 2, 70], ['postres', 3, 82], ['tragos', 2, 94]],
-];
-const kids = platos.find((p) => p.id === 'kids')!;
-const plato = (id: string) => platos.find((p) => p.id === id)!;
+const neon = foto('alitas-neon');
+const conFoto = alitas.sauces.filter((s): s is Required<(typeof alitas.sauces)[number]> => !!s.photo);
+const sinFoto = alitas.sauces.filter((s) => !s.photo).map((s) => s.name.toLowerCase());
+const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+const cuantas = (n: number) => NUMERO[n] ?? String(n);
+const total = cuantas(alitas.sauces.length);
+const lista = new Intl.ListFormat('es', { type: 'conjunction' }).format(sinFoto);
 ---
 <section class="barra solid" id="barra" aria-labelledby="barra-t">
-  <header>
-    <h2 id="barra-t"><span class="tight">No solo de makis</span> <span class="wide">vive la barra</span></h2>
-  </header>
+  <h2 id="barra-t"><span class="tight">No solo de makis</span> <span class="wide">vive la barra</span></h2>
 
-  {barras.map((fila) => (
-    <ul class="fila">
-      {fila.map(([id, cols, alto]) => {
-        const p = plato(id);
-        return (
-          <li style={`--c: ${cols}; --h: ${alto}%`} class:list={{ ancho: cols > 4 }}>
-            <div class="hueco"><div class="ventana"><Image src={foto(id)} alt={p.alt} widths={[360, 540, 800, 1080]} sizes={`(max-width: 52rem) ${cols > 4 ? 92 : 45}vw, ${cols * 8}vw`} style={`object-position: ${p.focus}`} loading="lazy" /></div></div>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-            <p class="precio num">{p.price}</p>
-          </li>
-        );
-      })}
-    </ul>
-  ))}
-
-  <div class="cierre">
-    <div class="ventana"><Image src={foto('kids')} alt={kids.alt} widths={[360, 420]} sizes="(max-width: 52rem) 45vw, 18vw" loading="lazy" /></div>
-    <p class="lead"><strong>Menú kids</strong> para los que todavía no se animan con el alga. Y si te quedó un hueco: onigiris, mochis de matcha, vainilla o maracumango.</p>
+  <div class="alitas" id="alitas">
+    <div class="foto"><Image src={neon} alt="Un bol negro lleno de alitas delante de la pared de neón del local" widths={anchos(neon)} sizes="(max-width: 52rem) 100vw, 46vw" loading="lazy" /></div>
+    <div class="texto">
+      <h3 class="tight">Alitas</h3>
+      <p class="lead">{total[0].toUpperCase() + total.slice(1)} salsas para pedir otra ronda. Estas {cuantas(conFoto.length)} ya posaron; también hay {lista}.</p>
+      <ul class="precios num">{alitas.prices.map((p) => <li><strong class="tight">{p.units}</strong> {soles(p.price)}</li>)}</ul>
+      {hayCarta && <a class="btn" href={ruta('carta/#alitas')}>Ver las {total} salsas <Icon name="arrow" /></a>}
+    </div>
   </div>
+  <Tira items={conFoto} fila={3} as="h4" />
+
+  {platos.map((fila) => <div class="fila"><Tira items={fila} /></div>)}
+  {hayCarta && <a class="btn" href={ruta('carta/')}>Ver toda la carta <Icon name="arrow" /></a>}
 </section>
 
 <style>
-  .barra { background: var(--nori); color: var(--arroz); padding: var(--gap) var(--pad); }
+  .barra { background: var(--nori); color: var(--arroz); padding: var(--gap) 0; }
+  h2 { padding-inline: var(--pad); }
   h2 span { display: block; }
   h2 .tight { font-size: clamp(3.25rem, 10.4vw, 11rem); }
   h2 .wide { font-size: clamp(1.7rem, 5.4vw, 5.7rem); margin-top: 0.12em; }
 
-  .fila { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.4vw, 2.5rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
-  li { grid-column: span var(--c); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; }
-  .hueco { height: clamp(17rem, 33vw, 33rem); display: flex; align-items: flex-end; border-bottom: 10px solid var(--arroz); margin-inline: calc(clamp(1rem, 2.4vw, 2.5rem) / -2); padding-inline: calc(clamp(1rem, 2.4vw, 2.5rem) / 2); }
-  li:first-child .hueco { margin-left: calc(var(--pad) * -1); padding-left: var(--pad); }
-  li:last-child .hueco { margin-right: calc(var(--pad) * -1); padding-right: var(--pad); }
-  .ventana { width: 100%; height: var(--h); overflow: hidden; border-radius: 50% 50% 0 0 / 38% 38% 0 0; background: var(--nori-2); }
-  .ancho .ventana { border-radius: 32% 32% 0 0 / 46% 46% 0 0; }
-  .ventana :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--out); }
-  li:hover .ventana :global(img) { scale: 1.05; }
-  h3 {
-    margin-top: 1.1rem; font: 900 clamp(1.5rem, 2.5vw, 2.4rem)/0.95 var(--display); font-stretch: 62%; text-transform: uppercase;
-    transition: font-stretch 0.5s var(--out); white-space: nowrap;
-  }
-  .ancho h3 { font-stretch: 125%; }
-  li > p { margin-top: 0.5rem; max-width: 34ch; font-size: 1rem; line-height: 1.45; }
-  .precio { font-weight: 700; color: var(--coral); }
-
-  /* cada plato sube desde detrás de la barra cuando llegas a ella */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hueco { overflow: hidden; view-timeline: --plato block; }
-      .hueco .ventana { animation: servir linear both; animation-timeline: --plato; animation-range: entry 15% cover 42%; }
-      .hueco .ventana :global(img) { height: 112%; animation: mirar linear both; animation-timeline: --plato; animation-range: cover; }
-    }
-  }
-  @keyframes servir { from { translate: 0 62%; } to { translate: 0 0; } }
-  @keyframes mirar { from { translate: 0 0; } to { translate: 0 -10%; } }
-
-  .cierre { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 5rem); }
-  .cierre .ventana { flex: none; width: clamp(8.5rem, 17vw, 15rem); height: auto; aspect-ratio: 1 / 1.12; border-radius: var(--arco); }
-  .cierre .lead { max-width: 40ch; }
+  .alitas { display: grid; grid-template-columns: 46vw minmax(0, 1fr); align-items: end; margin-top: clamp(2.5rem, 5vw, 4.5rem); scroll-margin-top: 5rem; }
+  .foto :global(img) { width: 100%; }
+  .texto { padding: 0 var(--pad) clamp(1rem, 3vw, 3rem) clamp(1.5rem, 4vw, 4.5rem); }
+  h3 { font-size: 23vw; line-height: 0.8; margin-left: -0.03em; }
+  .lead { margin-top: clamp(1.5rem, 3vw, 2.75rem); max-width: 36ch; }
+  .precios { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-top: 1.75rem; font-weight: 700; font-size: 1.125rem; }
+  .precios li { display: flex; align-items: baseline; gap: 0.5rem; }
+  .precios strong { font-size: clamp(2.75rem, 5vw, 5rem); color: var(--coral); }
+  .texto .btn { margin-top: 1.75rem; }
+  .alitas + :global(.tira) { margin-top: 6px; }
+  .fila { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+  .barra > .btn { margin: clamp(2.5rem, 5vw, 4.5rem) var(--pad) 0; }
 
   @media (max-width: 52rem) {
-    .fila { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; margin-top: 2.5rem; }
-    li { grid-column: span 1; }
-    li.ancho { grid-column: 1 / -1; margin-bottom: 2.5rem; order: -1; }
-    /* cada tramo de barra se pasa hasta el borde: se tocan entre sí y la barra queda entera */
-    .hueco, li:first-child .hueco, li:last-child .hueco { height: 52vw; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
-    li.ancho .hueco { height: 74vw; }
-    li:last-child:nth-child(4) { grid-column: 1 / -1; margin-top: 2.5rem; }
-    li:last-child:nth-child(4) .hueco { height: 78vw; }
-    li:last-child:nth-child(4) .ventana { width: 62%; height: 100%; }
-    li p { font-size: 0.9375rem; }
+    .alitas { grid-template-columns: minmax(0, 1fr); }
+    .texto { padding: 0 var(--pad); margin-top: -0.16em; }
+    h3 { margin-top: -9vw; font-size: 45vw; }
+    .alitas + :global(.tira) { margin-top: 2.5rem; }
   }
 </style>

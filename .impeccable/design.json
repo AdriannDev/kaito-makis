@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T06:50:56Z",
+  "generatedAt": "2026-12-28T09:53:11Z",
   "title": "Design System: KAI-TO Barra Fusión",
   "extensions": {
     "colorMeta": {
@@ -93,12 +93,162 @@
           "#b8c7f8",
           "#e8eeff"
         ]
+      },
+      "neon-blanco": {
+        "role": "tertiary",
+        "displayName": "Neón blanco",
+        "canonical": "#c4e6ff",
+        "tonalRamp": [
+          "#010d16",
+          "#122736",
+          "#2b4558",
+          "#47657b",
+          "#68879d",
+          "#8ca9bf",
+          "#b3cde0",
+          "#e0f1ff"
+        ]
+      },
+      "neon-celeste": {
+        "role": "tertiary",
+        "displayName": "Neón celeste",
+        "canonical": "#12b4ff",
+        "tonalRamp": [
+          "#000d18",
+          "#01283d",
+          "#034768",
+          "#006997",
+          "#038cc8",
+          "#2fb0f5",
+          "#8ed2ff",
+          "#dff2ff"
+        ]
+      },
+      "neon-azul": {
+        "role": "tertiary",
+        "displayName": "Neón azul",
+        "canonical": "#3f5cff",
+        "tonalRamp": [
+          "#030034",
+          "#0e0177",
+          "#1d1eb5",
+          "#3045e6",
+          "#5072ff",
+          "#81a0fe",
+          "#b4c8fe",
+          "#e8eefe"
+        ]
+      },
+      "neon-amarillo": {
+        "role": "tertiary",
+        "displayName": "Neón amarillo",
+        "canonical": "#ffd91a",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d2400",
+          "#4e4103",
+          "#726003",
+          "#998107",
+          "#c1a310",
+          "#e4c851",
+          "#ffefaf"
+        ]
+      },
+      "neon-ambar": {
+        "role": "tertiary",
+        "displayName": "Neón ámbar",
+        "canonical": "#ff9d12",
+        "tonalRamp": [
+          "#150800",
+          "#381e00",
+          "#5f3805",
+          "#8a5205",
+          "#b76f0c",
+          "#e68e15",
+          "#fdb973",
+          "#ffebd8"
+        ]
+      },
+      "neon-naranja": {
+        "role": "tertiary",
+        "displayName": "Neón naranja",
+        "canonical": "#ff5a12",
+        "tonalRamp": [
+          "#1b0300",
+          "#441201",
+          "#732302",
+          "#a73500",
+          "#dd4a02",
+          "#fc784c",
+          "#ffb59c",
+          "#ffe9e2"
+        ]
+      },
+      "neon-rojo": {
+        "role": "tertiary",
+        "displayName": "Neón rojo",
+        "canonical": "#ff2a22",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0101",
+          "#810102",
+          "#b70c0b",
+          "#f11613",
+          "#fd7666",
+          "#ffb3a7",
+          "#ffe9e5"
+        ]
+      },
+      "neon-magenta": {
+        "role": "tertiary",
+        "displayName": "Neón magenta",
+        "canonical": "#ff35c4",
+        "tonalRamp": [
+          "#1b0012",
+          "#460133",
+          "#760158",
+          "#a80c7f",
+          "#de16a8",
+          "#fe5dc9",
+          "#feaadd",
+          "#ffe7f4"
+        ]
+      },
+      "neon-violeta": {
+        "role": "tertiary",
+        "displayName": "Neón violeta",
+        "canonical": "#9a3bff",
+        "tonalRamp": [
+          "#120027",
+          "#32025c",
+          "#560498",
+          "#7c13d7",
+          "#9c4dfa",
+          "#b689fe",
+          "#d2bbff",
+          "#f1ebff"
+        ]
+      },
+      "neon-verde": {
+        "role": "tertiary",
+        "displayName": "Neón verde",
+        "canonical": "#12d968",
+        "tonalRamp": [
+          "#001003",
+          "#002e11",
+          "#065023",
+          "#077535",
+          "#109c4a",
+          "#1ac55f",
+          "#70e68f",
+          "#c8ffd2"
+        ]
       }
     },
     "typographyMeta": {
       "angosta": {
         "displayName": "Angosta",
-        "purpose": "Primera línea de los titulares, precios y totales."
+        "purpose": "Primera línea de los titulares, precios y nombre de cada plato."
       },
       "ancha": {
         "displayName": "Ancha",
@@ -127,11 +277,6 @@
         "name": "telon-del-menu",
         "value": "0 0 0 100vmax rgb(11 10 9 / 0.72)",
         "purpose": "Oscurece la página con el menú abierto."
-      },
-      {
-        "name": "anillo-del-control",
-        "value": "0 0 0 3px #e35956",
-        "purpose": "Aro del botón deslizante de la calculadora."
       }
     ],
     "motion": [
@@ -159,6 +304,16 @@
         "name": "nombre",
         "value": "0.8s",
         "purpose": "El nombre gigante cambia de ancho y tamaño."
+      },
+      {
+        "name": "encendido",
+        "value": "0.62s steps(1)",
+        "purpose": "Un letrero de neón que se prende al entrar."
+      },
+      {
+        "name": "alejar",
+        "value": "scale 1.32 a 1, con el scroll",
+        "purpose": "Cada foto empieza cerca y se aleja hasta mostrar el plato entero."
       }
     ],
     "breakpoints": [
@@ -173,6 +328,10 @@
       {
         "name": "vertical",
         "value": "(max-aspect-ratio: 1)"
+      },
+      {
+        "name": "laptop-baja",
+        "value": "(max-height: 46rem) and (min-aspect-ratio: 1)"
       },
       {
         "name": "celular-echado",
@@ -260,22 +419,43 @@
       "description": "Una línea angosta y una ancha de la misma familia.",
       "html": "<h2 class=\"ds-titular\"><span>No solo de makis</span><span>vive la barra</span></h2>",
       "css": ".ds-titular { margin: 0; color: #0b0a09; font-family: 'Anybody Variable', 'Arial Narrow', sans-serif; font-weight: 900; text-transform: uppercase; } .ds-titular span { display: block; } .ds-titular span:first-child { font-size: 3.25rem; line-height: 0.88; letter-spacing: 0.014em; font-stretch: 50%; } .ds-titular span:last-child { margin-top: 0.12em; font-size: 1.9rem; line-height: 0.94; letter-spacing: -0.012em; font-stretch: 150%; }"
+    },
+    {
+      "name": "Letrero de neón",
+      "kind": "custom",
+      "refersTo": "neon-amarillo",
+      "description": "Tres trazos iguales, cada vez más finos y más claros. Solo en la pared de la portada.",
+      "html": "<svg class=\"ds-neon\" viewBox=\"-40 -40 80 80\" role=\"img\" aria-label=\"Estrella de neón\"><path d=\"M0 -29 L8.2 -9.6 L29 -8 L13.2 5.6 L18.2 26 L0 15 L-18.2 26 L-13.2 5.6 L-29 -8 L-8.2 -9.6 Z\"/><path class=\"claro\" d=\"M0 -29 L8.2 -9.6 L29 -8 L13.2 5.6 L18.2 26 L0 15 L-18.2 26 L-13.2 5.6 L-29 -8 L-8.2 -9.6 Z\"/><path class=\"nucleo\" d=\"M0 -29 L8.2 -9.6 L29 -8 L13.2 5.6 L18.2 26 L0 15 L-18.2 26 L-13.2 5.6 L-29 -8 L-8.2 -9.6 Z\"/></svg>",
+      "css": ".ds-neon { width: 9rem; padding: 1.5rem; background: #0b0a09; fill: none; stroke: #ffd91a; stroke-width: 6.4; stroke-linejoin: round; filter: drop-shadow(0 0 0.5rem rgb(255 217 26 / 0.55)); } .ds-neon .claro { stroke: #fff06a; stroke-width: 3.4; } .ds-neon .nucleo { stroke: #fff; stroke-width: 1.3; opacity: 0.8; }"
+    },
+    {
+      "name": "Plato",
+      "kind": "custom",
+      "refersTo": "foto",
+      "description": "Foto entera de esquinas rectas, nombre angosto, texto y precio.",
+      "html": "<figure class=\"ds-plato\"><div role=\"img\" aria-label=\"Foto del plato, entera\"></div><figcaption><strong>Gyozas</strong><span>Rellenas de cerdo, zanahoria y cebolla china.</span><b>6 por S/ 20.90</b></figcaption></figure>",
+      "css": ".ds-plato { margin: 0; max-width: 20rem; background: #0b0a09; color: #f1f1e7; font: 400 1.0625rem/1.45 'Onest Variable', system-ui, sans-serif; } .ds-plato div { aspect-ratio: 4 / 5; background: #1d1b19; } .ds-plato figcaption { display: grid; gap: 0.5rem; padding: 1rem 1.25rem 1.5rem; } .ds-plato strong { font: 900 2rem/0.92 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 62%; text-transform: uppercase; }"
     }
   ],
   "narrative": {
-    "northStar": "El rollo",
-    "overview": "La página es un maki que se abre con el scroll, contado con los cuatro colores de Kaito: el negro de la pared de sus locales, y la crema, el rojo coral y el azul marino de su logo. Cada uno ocupa una pantalla entera. Los demás colores los pone la comida.\n\nLa comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
+    "northStar": "Una noche en la barra de Kaito",
+    "overview": "La página empieza sentada en el local: al frente, la pared negra con sus letreros de neón; sobre la tabla, un maki de verdad. Al bajar, ese maki se vuelve rollo, se abre capa por capa y se corta en doce. Después vienen los platos, uno tras otro, enteros y del tamaño del apetito.\n\nLos colores de la interfaz son los cuatro de Kaito: el negro de sus paredes, y la crema, el rojo coral y el azul marino de su logo. Los demás los ponen la comida y los neones. La letra se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, la comida recortada en círculos, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
     "keyCharacteristics": [
+      "La pared de neón de los locales como portada: 30 letreros redibujados a partir de la pared real.",
+      "Fotos enteras, a sangre y de esquinas rectas. Lo redondo es solo lo que se toca.",
       "Campos planos de coral y marino que ocupan secciones enteras, siempre separados por negro o crema.",
       "Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.",
-      "El arco del corte de Kaito (lomo redondo, base plana) como ventana de foto, borde de sección e icono.",
-      "Comida con volumen, interfaz sin sombras.",
-      "Un solo maki que acompaña el recorrido, desde los palitos de la geisha hasta el visor."
+      "Un solo maki 3D que acompaña el recorrido, desde la tabla de la portada hasta el visor."
     ],
     "rules": [
       {
         "name": "Regla del campo",
         "body": "Coral y marino llenan un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca son degradado ni borde decorativo. En el visor, dos makis seguidos no comparten campo.",
+        "section": "colors"
+      },
+      {
+        "name": "Regla del neón",
+        "body": "Los colores de neón viven en la pared de la portada y en la luz que deja sobre el maki y la tabla. No pintan botones, textos ni fondos de otra sección. Si hacen falta en otra parte, se muestra una foto del local.",
         "section": "colors"
       },
       {
@@ -290,12 +470,13 @@
       },
       {
         "name": "Regla del volumen",
-        "body": "Si no se come, no tiene sombra.",
+        "body": "Si no se come, no tiene sombra. Y si no es un neón, no brilla.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** mostrar el producto en cada sección: maki 3D, foto del restaurante o icono del corte.",
+      "**Do** mostrar el producto en cada sección: maki 3D, foto entera del restaurante o icono del corte.",
+      "**Do** dejar que el plato se vea completo, con su borde y su mesa. Si una foto no alcanza para el tamaño, se pide el original.",
       "**Do** partir los titulares en una línea angosta (50 %) y una ancha (150 %), en mayúsculas.",
       "**Do** usar un solo campo por sección y volver a negro o crema entre coral y marino.",
       "**Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.",
@@ -304,8 +485,10 @@
       "**Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan."
     ],
     "donts": [
-      "**Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro.",
-      "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.",
+      "**Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro. El KAI-TO celeste de la portada es el letrero de la pared, no el logo.",
+      "**Don't** recortar un plato en círculo, en arco ni con esquinas redondeadas, y no taparlo con textos.",
+      "**Don't** usar los colores ni el brillo del neón fuera de la portada.",
+      "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz. El único degradado es el reflejo de la pared en la tabla de la portada.",
       "**Don't** usar rayos de sol naciente, dragones ni letras que imitan pinceladas asiáticas.",
       "**Don't** escribir en gris ni bajar la opacidad de un texto que se tiene que leer.",
       "**Don't** agregar una tercera familia tipográfica: el contraste sale del ancho de Anybody.",

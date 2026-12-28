@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, isHoliday, limaNow, longDate, time12 } from '../src/lib/lima';
+import { addDays, isHoliday, limaNow, longDate, time12, toMin } from '../src/lib/lima';
 import { dayHours, firstDay, locales, openState, slots } from '../src/lib/hours';
-import { barraMinutes, barraPrice, barraScore, dayPrices, lasts } from '../src/lib/barra';
-import { reservaMessage, waLink } from '../src/lib/whatsapp';
+import { barra, barraMinutes, barraPrice, dayPrices, lasts } from '../src/lib/barra';
+import { barcoMessage, pedidoMessage, reservaMessage, waLink } from '../src/lib/whatsapp';
 
 const [miraflores, surco] = locales;
 /** Lima es UTC-5 todo el año. */
@@ -82,11 +82,11 @@ describe('barra libre', () => {
     expect(barraPrice('2027-07-28')).toBe(69);
     expect(barraPrice('2027-12-08')).toBe(69);
   });
-  it('compara contra la carta', () => {
-    expect(barraScore({ cortes: 28 }, 65)).toMatchObject({ carta: 65.33, diff: 0.33, wins: true });
-    expect(barraScore({ cortes: 24, alitas: 6 }, 69)).toMatchObject({ carta: 76.9, wins: true });
-    expect(barraScore({ cortes: 12 }, 65)).toMatchObject({ carta: 28, wins: false, missing: 16 });
-    expect(barraScore({}, 65)).toMatchObject({ carta: 0, missing: 28 });
+  it('deja entrar por última vez antes de que cierre cualquier local', () => {
+    for (const l of locales) {
+      expect(toMin(barra.lastEntry.weekdays), l.name).toBeLessThan(toMin(l.hours.weekdays[1]));
+      expect(toMin(barra.lastEntry.sunday), l.name).toBeLessThan(toMin(l.hours.sunday[1]));
+    }
   });
   it('arma la semana con el precio de cada día', () => {
     const w = dayPrices('2027-01-06');
@@ -125,5 +125,12 @@ describe('reserva por WhatsApp', () => {
   });
   it('arma el enlace con el teléfono limpio y el texto escapado', () => {
     expect(waLink(miraflores.phone, 'Hola & chau')).toBe('https://wa.me/51971198719?text=Hola%20%26%20chau');
+  });
+});
+
+describe('pedidos y barcos por WhatsApp', () => {
+  it('nombra el local y deja los datos listos para completar', () => {
+    expect(pedidoMessage(surco)).toBe('Hola, Kaito Surco. Quiero pedir delivery.\nPedido: \nDirección: \nNombre: ');
+    expect(barcoMessage(miraflores)).toBe('Hola, Kaito Miraflores. Quiero un barco de makis.\nFecha: \nCuántos somos: \n¿Qué tamaños y precios tienen?');
   });
 });

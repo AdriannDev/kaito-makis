@@ -1,0 +1,52 @@
+---
+import { PARED } from '../brand/muro';
+import Neon from './Neon.astro';
+
+const lugar = ({ h, v, g, e }: (typeof PARED)[number]) =>
+  [h && `--x:${h[0]};--y:${h[1]}`, v && `--vx:${v[0]};--vy:${v[1]}`, g && `rotate:${g}deg`, e && `scale:${e}`].filter(Boolean).join(';');
+---
+{/* La pared de neón de los locales. Es ambiente: no se anuncia, y sus atajos repiten el menú. */}
+<div class="muro" data-muro aria-hidden="true">
+  {PARED.map((l, i) => {
+    const Caja = l.a ? 'a' : 'span';
+    return (
+      <Caja class:list={['letrero', l.id, { echada: !l.v, parada: !l.h }]} style={`${lugar(l)};--i:${(i * 7) % 13}`} href={l.a && `#${l.a}`} tabindex={l.a ? -1 : undefined}>
+        <Neon id={l.id} n={i} tono={l.c} />
+      </Caja>
+    );
+  })}
+</div>
+
+<style>
+  /* un poco más ancha que la portada: se corre con el puntero */
+  .muro { position: absolute; inset: 0 -0.75rem; z-index: 1; overflow: hidden; }
+  @media (hover: hover) { :global(.js-3d) .muro { will-change: transform; } }
+  .letrero { position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(var(--y) * 0.1%); translate: -50% -50%; }
+  .parada { display: none; }
+  @media (max-aspect-ratio: 1) {
+    .letrero { left: calc(50% + var(--vx) * var(--u)); top: calc(var(--vy) * 0.1%); }
+    .parada { display: block; }
+    .echada { display: none; }
+  }
+
+  /* Al entrar se prende el nombre letra por letra y detrás la pared, letrero por letrero.
+     Unos pocos se quedan jugando, como los de la calle, y antes de cinco segundos todo queda fijo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .letrero { animation: prende 0.62s steps(1) calc(0.7s + var(--i) * 0.085s) backwards; }
+    /* los tres makis entran a la boca; «ALL you can EAT» se lee por partes; una sombra recorre MAKIS */
+    .letrero :global(:is(.s1, .s2, .s3, .s4, .s5)) { animation: turno 0.99s steps(1) calc(2s + var(--k) * 0.33s) 2; }
+    .letrero :global(.s1) { --k: 0; } .letrero :global(.s2) { --k: 1; } .letrero :global(.s3) { --k: 2; } .letrero :global(.s4) { --k: 3; } .letrero :global(.s5) { --k: 4; }
+    .makis :global(:is(.s1, .s2, .s3, .s4, .s5)) { animation: apaga 1s steps(1) calc(1.9s + var(--k) * 0.2s) 2; }
+    .letrero :global(:is(.b1, .b2)), .flecha :global(svg) { animation: titila 0.84s steps(1) 2s 3; }
+    .letrero :global(.b2) { animation-delay: 2.42s; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .letrero:hover :global(:is(.s1, .s2, .s3, .s4, .s5, .b1, .b2)), .flecha:hover :global(svg) { animation-iteration-count: infinite; }
+    .letrero:hover :global(.neon) { animation: chispazo 0.5s steps(1); }
+  }
+  @keyframes prende { 0% { opacity: 0.14; } 22% { opacity: 0.95; } 34% { opacity: 0.3; } 62%, 100% { opacity: 1; } }
+  @keyframes turno { 0% { opacity: 1; } 33.4%, 99% { opacity: 0.16; } 100% { opacity: 1; } }
+  @keyframes apaga { 0% { opacity: 0.2; } 20%, 100% { opacity: 1; } }
+  @keyframes titila { 0% { opacity: 1; } 50% { opacity: 0.25; } 100% { opacity: 1; } }
+  @keyframes chispazo { 0% { opacity: 0.45; } 30% { opacity: 1; } 48% { opacity: 0.6; } 64%, 100% { opacity: 1; } }
+</style>

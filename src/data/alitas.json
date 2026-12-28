@@ -1,0 +1,14 @@
+{
+  "prices": [{ "units": 6, "price": 20.9 }, { "units": 12, "price": 30.9 }],
+  "sauces": [
+    { "name": "Acevichadas", "photo": "alitas-acevichadas", "alt": "Cuatro alitas bañadas en salsa acevichada cremosa, en plato negro" },
+    { "name": "Coreanas", "photo": "alitas-coreanas", "alt": "Cuatro alitas coreanas glaseadas, con ajonjolí y cebolla china" },
+    { "name": "BBQ", "photo": "alitas-bbq", "alt": "Cuatro alitas cubiertas de salsa BBQ con ajonjolí" },
+    { "name": "Honey mustard", "photo": "alitas-honey-mustard", "alt": "Una mano toma una alita bañada en honey mustard" },
+    { "name": "Salsa de piña", "photo": "alitas-pina", "alt": "Cuatro alitas en salsa de piña con ajonjolí negro y ají" },
+    { "name": "Crispy", "photo": "alitas-crispy", "alt": "Una mano levanta una alita crispy, empanizada y dorada" },
+    { "name": "Teriyaki" },
+    { "name": "Picantes criollas" },
+    { "name": "Baby búfalo criollo" }
+  ]
+}

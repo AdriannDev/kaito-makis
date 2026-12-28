@@ -1,6 +1,6 @@
 ---
 name: KAI-TO Barra Fusión
-description: Una página que es un maki, en los cuatro colores de Kaito (negro, crema, rojo coral y azul marino).
+description: La pared de neón de Kaito, un maki que se abre con el scroll y platos enteros, en sus cuatro colores (negro, crema, rojo coral y azul marino).
 colors:
   nori: "#0b0a09"
   nori-2: "#1d1b19"
@@ -8,6 +8,16 @@ colors:
   arroz-2: "#e1e1d2"
   coral: "#e35956"
   marino: "#303d71"
+  neon-blanco: "#c4e6ff"
+  neon-celeste: "#12b4ff"
+  neon-azul: "#3f5cff"
+  neon-amarillo: "#ffd91a"
+  neon-ambar: "#ff9d12"
+  neon-naranja: "#ff5a12"
+  neon-rojo: "#ff2a22"
+  neon-magenta: "#ff35c4"
+  neon-violeta: "#9a3bff"
+  neon-verde: "#12d968"
 typography:
   angosta:
     fontFamily: "'Anybody Variable', 'Arial Narrow', sans-serif"
@@ -41,12 +51,10 @@ typography:
     lineHeight: 1.55
 rounded:
   pastilla: "999px"
+  foto: "0"
   campo: "0.9rem"
-  mini: "1.1rem"
-  fila: "1.25rem"
   cinta: "1.75rem"
-  tarjeta: "clamp(1.5rem, 3vw, 2.5rem)"
-  arco: "50% 50% 14% 14% / 34% 34% 9% 9%"
+  tarjeta: "clamp(1.5rem, 2.5vw, 2.25rem)"
 spacing:
   pad: "clamp(1.25rem, 4vw, 4rem)"
   gap: "clamp(5rem, 11vw, 10rem)"
@@ -92,6 +100,13 @@ components:
     textColor: "{colors.arroz}"
     rounded: "0 0 1.75rem 1.75rem"
     padding: "0.6rem"
+  tabla-portada:
+    backgroundColor: "{colors.arroz}"
+    textColor: "{colors.nori}"
+    height: "clamp(3.75rem, 8.5svh, 5rem)"
+  foto:
+    backgroundColor: "{colors.nori-2}"
+    rounded: "{rounded.foto}"
   opcion:
     backgroundColor: "transparent"
     textColor: "{colors.nori}"
@@ -128,44 +143,50 @@ components:
 
 ## Overview
 
-**Creative North Star: "El rollo"**
+**Creative North Star: "Una noche en la barra de Kaito"**
 
-La página es un maki que se abre con el scroll, contado con los cuatro colores de Kaito: el negro de la pared de sus locales, y la crema, el rojo coral y el azul marino de su logo. Cada uno ocupa una pantalla entera. Los demás colores los pone la comida.
+La página empieza sentada en el local: al frente, la pared negra con sus letreros de neón; sobre la tabla, un maki de verdad. Al bajar, ese maki se vuelve rollo, se abre capa por capa y se corta en doce. Después vienen los platos, uno tras otro, enteros y del tamaño del apetito.
 
-La comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.
+Los colores de la interfaz son los cuatro de Kaito: el negro de sus paredes, y la crema, el rojo coral y el azul marino de su logo. Los demás los ponen la comida y los neones. La letra se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.
 
-Rechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.
+Rechaza el sitio de sushi oscuro y elegante, la comida recortada en círculos, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.
 
 **Key Characteristics:**
 
+- La pared de neón de los locales como portada: 30 letreros redibujados a partir de la pared real.
+- Fotos enteras, a sangre y de esquinas rectas. Lo redondo es solo lo que se toca.
 - Campos planos de coral y marino que ocupan secciones enteras, siempre separados por negro o crema.
 - Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.
-- El arco del corte de Kaito (lomo redondo, base plana) como ventana de foto, borde de sección e icono.
-- Comida con volumen, interfaz sin sombras.
-- Un solo maki que acompaña el recorrido, desde los palitos de la geisha hasta el visor.
+- Un solo maki 3D que acompaña el recorrido, desde la tabla de la portada hasta el visor.
 
 ## Colors
 
-Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. No se agrega ninguno; el resto lo pone la comida.
+Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. A la interfaz no se le agrega ninguno; el resto lo ponen la comida y la pared de neón.
 
 ### Primary
 
-- **Nori** (#0b0a09): el negro. Fondo general, cabecera, barra de platos, reserva, locales y texto sobre crema o coral.
-- **Arroz** (#f1f1e7): la crema del logo. Texto sobre negro y marino, fondo de la carta, del delivery, de la comanda y del pie.
+- **Nori** (#0b0a09): el negro. La pared de la portada, la cabecera, los platos, la reserva, los locales y el texto sobre crema o coral.
+- **Arroz** (#f1f1e7): la crema del logo. La tabla de la portada, el texto sobre negro y marino, y el fondo de los makis, del delivery, de la comanda y del pie.
 
 ### Secondary
 
 - **Coral** (#e35956): la acción principal y la barra libre. Botón «Reservar», precios sobre negro, lo que viene de Perú y lo nuevo.
 - **Marino** (#303d71): el mar del logo. Sección de barcos y campo de los makis.
 
+### Tertiary
+
+- **Neones** (`neon-*`): los tubos de la pared, en diez colores tomados de las fotos del local. Cada tubo son tres trazos: el color, uno más claro encima y un núcleo casi blanco.
+
 ### Neutral
 
-- **Nori 2** (#1d1b19): tarjetas y separadores sobre negro.
+- **Nori 2** (#1d1b19): etiquetas sobre negro y fondo de una foto mientras carga.
 - **Arroz 2** (#e1e1d2): paso del mouse y fondo de foto sobre crema.
 
 ### Named Rules
 
 **Regla del campo.** Coral y marino llenan un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca son degradado ni borde decorativo. En el visor, dos makis seguidos no comparten campo.
+
+**Regla del neón.** Los colores de neón viven en la pared de la portada y en la luz que deja sobre el maki y la tabla. No pintan botones, textos ni fondos de otra sección. Si hacen falta en otra parte, se muestra una foto del local.
 
 **Regla de la tinta.** Sobre crema y coral se escribe en negro. Sobre negro y marino se escribe en crema. El coral solo es letra sobre negro (5.5:1); sobre crema queda para la marca y sobre marino no se usa. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#5f5e55).
 
@@ -178,7 +199,7 @@ Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. 
 
 ### Hierarchy
 
-- **Angosta** (900, clamp(3.25rem, 10.4vw, 11rem), 0.88, ancho 50 %): primera línea de los titulares, precios y totales. Siempre en mayúsculas.
+- **Angosta** (900, clamp(3.25rem, 10.4vw, 11rem), 0.88, ancho 50 %): primera línea de los titulares, precios y nombre de cada plato (al 62 %). Siempre en mayúsculas.
 - **Ancha** (900, clamp(1.9rem, 4.3vw, 4.4rem), 0.94, ancho 150 %): segunda línea de los titulares y nombres de familia. Siempre en mayúsculas.
 - **Nombre del maki** (900, 13 % a 25 % del ancho de la pantalla, ancho 50 % a 150 %): cada nombre se estira hasta llenar la pantalla. Los valores salen de `tools/type/fit.py` y viven en `src/data/letras.json`.
 - **Entrada** (400, clamp(1.125rem, 1.5vw, 1.375rem), 1.45, máximo 34 caracteres por línea): el párrafo que acompaña a cada titular.
@@ -193,33 +214,39 @@ Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. 
 
 Página única de secciones a sangre. El contenido respira con `pad` a los lados y `gap` arriba y abajo; no hay un ancho máximo global, los titulares y las fotos crecen con la pantalla y los párrafos se limitan por caracteres.
 
-- **Rejillas:** dos columnas 4/7 en la carta, 7/4 en la barra libre, 6/5 en la reserva; doce columnas en la barra de platos.
-- **Cortes:** 60rem (la navegación pasa a menú), 52rem (una columna y barra fija de acciones), proporción vertical (portada y visor apilados) y alto menor a 34rem (celular echado).
-- **Capas en 3D:** campo de color 0, nombre 1, maki 2, texto y botones 3, secciones opacas 4, cabecera 20, barra fija 21.
+- **Portada:** el muro se dibuja en su propia unidad (`--u`), que sale del alto y del ancho de la pantalla. Cada letrero tiene un lugar para pantalla echada y otro para celular, en `src/brand/muro.ts`. En una pantalla ancha aparecen más letreros a los costados.
+- **Filas de fotos:** todas las fotos de una fila comparten alto y cada una ocupa el ancho que pide su proporción, con 6px entre una y otra. Nada se recorta. En celular la fila pasa a ser una cinta que se desliza con el dedo y deja ver el borde de la siguiente; su foto más ancha decide el alto, para que entre completa.
+- **Rejillas:** dos columnas 4/7 en los makis, 44vw y el resto en el delivery, 6/5 en la reserva. En los barcos, el video toma el alto de la pantalla en 9:16 y el texto se queda con el resto.
+- **Tabletas:** si el texto obligaría a estirar una foto o un video, el título cruza las dos columnas (barcos, desde 60rem) o los locales bajan a su propia fila (delivery, desde 76rem).
+- **Cortes:** 60rem (la navegación pasa a menú), 52rem (una columna y barra fija de acciones), proporción vertical (portada y visor apilados), alto menor a 46rem (laptop baja) y alto menor a 34rem (celular echado).
+- **Capas en 3D:** campo de color 0, pared de neón y nombre 1, maki 2, texto y botones 3, secciones opacas 4, cabecera 20, barra fija 21.
 - **Muesca:** `pad` crece con `env(safe-area-inset-*)` cuando el celular está echado.
 
 ## Elevation & Depth
 
-La interfaz es plana. No hay sombras de tarjeta: la profundidad sale del cambio de campo, de los bordes gruesos y de lo que tapa a qué. La única luz es la de la escena 3D, que proyecta la sombra del maki sobre el color.
+La interfaz es plana. No hay sombras de tarjeta: la profundidad sale del cambio de campo, de los bordes gruesos y de lo que tapa a qué. Solo hay dos luces: la de la escena 3D, que proyecta la sombra del maki, y la de los neones, que brillan sobre la pared, tiñen el arroz y se reflejan en la tabla.
 
 ### Shadow Vocabulary
 
 - **Halo de lectura** (`text-shadow: 0 0 0.6em rgb(11 10 9 / 0.75), 0 0 0.12em rgb(11 10 9 / 0.65)`): solo en los nombres que se escriben encima del rollo abierto.
 - **Telón del menú** (`box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72)`): oscurece la página cuando el menú está abierto.
-- **Anillo del control** (`box-shadow: 0 0 0 3px #e35956`): rodea el botón deslizante de la calculadora. Es un aro, no una sombra.
+- **Resplandor de neón** (una lámina AVIF, `resplandor.avif`): el halo de todos los letreros en una sola imagen, que se genera al compilar con los mismos trazos del dibujo.
 
 ### Named Rules
 
-**Regla del volumen.** Si no se come, no tiene sombra.
+**Regla del volumen.** Si no se come, no tiene sombra. Y si no es un neón, no brilla.
 
 ## Shapes
 
-El corte de Kaito manda: lomo redondo y base plana. Aparece como ventana de foto (`50% 50% 14% 14% / 34% 34% 9% 9%`), como plato que asoma tras la barra (la misma curva sin esquinas abajo), como borde superior de la carta y como icono de cada maki.
+Lo que se mira es recto y lo que se toca es redondo. Las fotos van de borde a borde, sin esquinas curvas ni recortes con forma; los botones, las opciones y las etiquetas son redondos. Así un plato nunca se confunde con un botón y siempre se ve completo.
 
+- **Fotos y video:** sin radio y en su proporción original.
 - **Botones y etiquetas:** pastilla completa.
 - **Campos y opciones:** 0.9rem, con borde de 2px en nori.
-- **Tarjetas (comanda, calculadora):** de 1.5rem a 2.5rem según la pantalla.
-- **Líneas:** gruesas y a la vista. 10px y 12px para la barra y los cierres de sección, 4px y 2px dentro de una tabla.
+- **Comanda:** de 1.5rem a 2.25rem según la pantalla.
+- **Borde superior de los makis:** la hoja crema entra con las esquinas redondeadas, como un mantel que sube.
+- **Olas:** las tres del logo, en crema sobre marino. Solo en la sección de barcos.
+- **Líneas:** gruesas y a la vista. 10px para abrir cada local, 4px y 2px dentro de una tabla.
 
 ## Components
 
@@ -234,8 +261,20 @@ Sólidos y de dedo grande: 3.25rem de alto, pastilla, borde de 2px del mismo col
 
 ### Navigation
 
-- **Cabecera:** una cinta de nori que cuelga del borde superior, con esquinas de 1.75rem abajo. El logo redondo cuelga de ella como una medalla, más alto que la cinta y con un aro negro que lo separa de lo que pase por debajo. En escritorio el enlace activo se subraya con 3px; en celular el menú continúa la misma cinta hacia abajo y oscurece el resto.
-- **Barra fija:** en celular, «Reservar» y «Pedir por Rappi» siempre al alcance del pulgar. Se esconde en la portada, en el rollo y en la reserva.
+- **Cabecera:** una cinta de nori que cuelga del borde superior, con esquinas de 1.75rem abajo. Sobre la portada no se nota, porque la pared también es negra; en celular se vuelve transparente ahí para no tapar los letreros. El logo redondo cuelga de ella como una medalla, más alto que la cinta y con un aro negro que lo separa de lo que pase por debajo. En escritorio el enlace activo se subraya con 3px; en celular el menú continúa la misma cinta hacia abajo y oscurece el resto.
+- **Barra fija:** en celular, «Reservar» y «Pedir delivery» siempre al alcance del pulgar. Se esconde en la portada, en el rollo y en la reserva.
+
+### Letrero de neón
+
+Un componente (`Neon.astro`) dibuja cualquier letrero a partir de sus trazos en `src/brand/neon.ts`: color, tono claro y núcleo, sobre su resplandor. Al entrar se prende el nombre letra por letra y luego la pared, letrero por letrero. Unos pocos juegan un momento, como los de la calle, y antes de cinco segundos todo queda fijo. Con el mouse encima, el letrero vuelve a jugar. Tres de ellos son atajos y repiten enlaces del menú: «ALL you can EAT» lleva a la barra libre, «MAKIS» a los makis y «POKES» a los demás platos.
+
+### Fila de fotos
+
+El componente `Tira.astro`: fotos enteras a sangre, con el nombre angosto debajo y, si es un plato, su texto y su precio. Al bajar, cada foto empieza cerca de la comida (132 %) y se aleja hasta mostrar el plato completo. Sin soporte del navegador o con movimiento reducido, se ve completo desde el inicio.
+
+### Video
+
+Mudo, corto y en bucle, con su imagen fija mientras carga. Se descarga solo cuando está por verse y se detiene al salir de la pantalla. Un botón redondo lo pausa. Con movimiento reducido o ahorro de datos espera a que alguien toque ese botón.
 
 ### Selector de cortes
 
@@ -247,11 +286,7 @@ El nombre gigante detrás, el maki 3D en medio y la ficha delante. Al desarmarlo
 
 ### Fila de la carta
 
-Miniatura del maki sobre su campo, nombre angosto e ingredientes por dentro y por fuera. Al pasar o enfocar, el fondo pasa a arroz 2, el nombre se ensancha de 75 % a 100 % y el maki crece 12 %. Al tocarla, abre ese maki en el visor.
-
-### Barra de platos
-
-Una línea crema de 10px de borde a borde. Los platos asoman detrás con el arco del corte y suben con el scroll, donde el navegador lo permite.
+Miniatura recta del maki sobre su campo, nombre angosto e ingredientes por dentro y por fuera. Cada familia abre con una foto entera; si muestra un maki de la carta, lleva su nombre. Al pasar o enfocar, el fondo pasa a arroz 2, el nombre se ensancha de 75 % a 100 % y el maki crece 12 %. Al tocarla, abre ese maki en el visor.
 
 ### Inputs / Fields
 
@@ -277,7 +312,8 @@ Es la pared negra de los locales cubierta de platos: primero se elige con los oj
 
 ### Do:
 
-- **Do** mostrar el producto en cada sección: maki 3D, foto del restaurante o icono del corte.
+- **Do** mostrar el producto en cada sección: maki 3D, foto entera del restaurante o icono del corte.
+- **Do** dejar que el plato se vea completo, con su borde y su mesa. Si una foto no alcanza para el tamaño, se pide el original.
 - **Do** partir los titulares en una línea angosta (50 %) y una ancha (150 %), en mayúsculas.
 - **Do** usar un solo campo por sección y volver a negro o crema entre coral y marino.
 - **Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.
@@ -287,8 +323,10 @@ Es la pared negra de los locales cubierta de platos: primero se elige con los oj
 
 ### Don't:
 
-- **Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro.
-- **Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.
+- **Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro. El KAI-TO celeste de la portada es el letrero de la pared, no el logo.
+- **Don't** recortar un plato en círculo, en arco ni con esquinas redondeadas, y no taparlo con textos.
+- **Don't** usar los colores ni el brillo del neón fuera de la portada.
+- **Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz. El único degradado es el reflejo de la pared en la tabla de la portada.
 - **Don't** usar rayos de sol naciente, dragones ni letras que imitan pinceladas asiáticas.
 - **Don't** escribir en gris ni bajar la opacidad de un texto que se tiene que leer.
 - **Don't** agregar una tercera familia tipográfica: el contraste sale del ancho de Anybody.

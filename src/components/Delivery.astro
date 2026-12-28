@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import { anchos, foto } from '../lib/fotos-inicio';
+import { locales } from '../lib/hours';
+import { time12 } from '../lib/lima';
+import { pedidoMessage, waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import Tira from './Tira.astro';
+
+const caja = foto('caja-abierta');
+const cajas = [
+  { photo: 'caja-mesa', alt: 'Dos cajas abiertas en una mesa, con makis, alitas, gaseosas y dos salsas' },
+  { photo: 'caja-cerrada', alt: 'Una mano sostiene la caja cerrada con el nombre KAI-TO' },
+  { photo: 'caja-triple', alt: 'Caja abierta con tres sabores de maki, cada uno en su compartimiento' },
+];
+---
+<section class="delivery solid" id="delivery" aria-labelledby="delivery-t">
+  <div class="cab">
+    <div class="foto"><Image src={caja} alt="Caja de delivery recién abierta: tres filas de makis de distinto sabor" widths={anchos(caja)} sizes="(max-width: 52rem) 100vw, 44vw" loading="lazy" /></div>
+    <div class="texto">
+      <h2 id="delivery-t"><span class="tight">¿Hoy no sales?</span> <span class="wide">Kaito va</span></h2>
+      <p class="lead">Escríbele al local que te quede más cerca y pide directo por WhatsApp. ¿Prefieres pagar desde la app? También estamos en Rappi.</p>
+      <ul>
+        {locales.map((l) => (
+          <li>
+            <h3 class="wide">{l.name}</h3>
+            <p data-open={l.id}>{`Lunes a sábado desde las ${time12(l.hours.weekdays[0])}`}</p>
+            <a class="btn dark" href={waLink(l.phone, pedidoMessage(l))} target="_blank" rel="noopener"><Icon name="whatsapp" /> Pedir por WhatsApp</a>
+            <a class="btn line" href={l.rappi} target="_blank" rel="noopener">Pedir por Rappi <Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <Tira items={cajas} />
+</section>
+
+<style>
+  .delivery { background: var(--arroz); color: var(--nori); }
+  .cab { display: grid; grid-template-columns: 44vw minmax(0, 1fr); }
+  .foto { min-height: 55vw; position: relative; }
+  .foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .texto { align-self: center; padding: 5.75rem var(--pad) 3rem clamp(2rem, 5vw, 5.5rem); }
+  h2 span { display: block; }
+  h2 .tight { font-size: clamp(3.4rem, 9.6vw, 10rem); }
+  h2 .wide { font-size: clamp(2.2rem, 5.6vw, 5.9rem); margin-top: 0.12em; }
+  .lead { margin-top: 1.5rem; max-width: 36ch; font-weight: 500; }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.25rem, 2.5vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  li { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.25rem; border-top: 10px solid var(--nori); }
+  h3 { font-size: clamp(1.25rem, 1.9vw, 2rem); }
+  li p { margin-bottom: 0.5rem; }
+  .btn { padding-inline: 1rem; font-stretch: 100%; }
+  .btn.line { --b: var(--nori); }
+  .btn.line:hover { color: var(--arroz); }
+  .cab + :global(.tira) { margin-top: 6px; }
+
+  /* tableta: la foto entera junto al título y, debajo, los dos locales a todo el ancho */
+  @media (min-width: 52.01rem) and (max-width: 76rem) {
+    .cab { grid-template-rows: 1fr auto auto; }
+    .foto { grid-row: 1 / 3; min-height: 0; aspect-ratio: 4 / 5; }
+    .texto { display: contents; }
+    h2, .lead { grid-column: 2; margin-inline: clamp(2rem, 5vw, 5.5rem) var(--pad); }
+    h2 { align-self: end; padding-top: 6rem; }
+    .lead { margin-bottom: 3.5rem; }
+    ul { grid-column: 1 / -1; margin: 2.5rem var(--pad) 4rem; }
+  }
+  @media (max-width: 52rem) {
+    .cab { grid-template-columns: minmax(0, 1fr); }
+    .foto { min-height: 0; aspect-ratio: 4 / 5; }
+    .texto { padding: 3rem var(--pad) 3.5rem; }
+    ul { grid-template-columns: minmax(0, 1fr); }
+    .cab + :global(.tira) { margin-top: 0; padding-bottom: 3.5rem; }
+  }
+</style>

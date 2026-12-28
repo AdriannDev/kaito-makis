@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import alitas from '../src/data/alitas.json';
 import combos from '../src/data/combos.json';
 import fotos from '../src/data/carta-fotos.json';
 import platos from '../src/data/platos.json';
@@ -70,8 +71,8 @@ test('la carta impresa cierra: 21 makis de la carta y 9 propios suman los 30 sab
 
 // Los mismos precios aparecen en la página principal: si uno cambia, el otro también
 test('los precios coinciden con los de la página principal', () => {
-  const texto = (id: string) => platos.find((p) => p.id === id)?.price ?? '';
-  for (const t of carta.alitas.tamanos) expect(texto('alitas')).toContain(`${t.n} por ${soles(t.price)}`);
+  const texto = (id: string) => platos.flat().find((p) => p.id === id)?.price ?? '';
+  expect(carta.alitas.tamanos.map((t) => ({ units: t.n, price: t.price }))).toEqual(alitas.prices);
   for (const id of ['gyozas', 'ebi-furai', 'sandwich-furai']) expect(texto(id)).toContain(soles(carta.piqueos.find((p) => p.id === id)!.price!));
   expect(precioMaki).toBe(combos[0].price);
 });

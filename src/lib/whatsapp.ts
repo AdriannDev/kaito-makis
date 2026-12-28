@@ -24,4 +24,12 @@ export function reservaMessage({ local, date, time, people, name, plan, note }: 
   ].join('\n');
 }
 
+/** Pedido de delivery con los datos que el local va a preguntar, listos para completar. */
+export const pedidoMessage = (local: Local) =>
+  [`Hola, Kaito ${local.name}. Quiero pedir delivery.`, 'Pedido: ', 'Dirección: ', 'Nombre: '].join('\n');
+
+/** Consulta por un barco, con lo que hace falta para cotizarlo. */
+export const barcoMessage = (local: Local) =>
+  [`Hola, Kaito ${local.name}. Quiero un barco de makis.`, 'Fecha: ', 'Cuántos somos: ', '¿Qué tamaños y precios tienen?'].join('\n');
+
 export const waLink = (phone: string, text: string) => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;

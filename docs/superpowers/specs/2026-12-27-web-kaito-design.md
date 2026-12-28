@@ -2,6 +2,8 @@
 
 Fecha: 27 de diciembre de 2026. Acompaña a [PRODUCT.md](../../../PRODUCT.md) (qué y para quién) y al [brief de la portada](../../../.impeccable/surfaces/home.md) (dirección visual).
 
+> La portada, los platos, la barra libre, el delivery y los barcos cambiaron en la [primera revisión](2026-12-28-mural-platos-delivery-design.md), del 28 de diciembre.
+
 ## Intención
 
 Una web de una sola página que antoje. Quien entra ve un maki real en 3D, entiende la fusión cuando ese maki se desenrolla, recorre todos los sabores y termina reservando la barra libre por WhatsApp o pidiendo por Rappi.

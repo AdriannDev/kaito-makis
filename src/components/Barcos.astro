@@ -1,41 +1,106 @@
 ---
 import { Image } from 'astro:assets';
+import { anchos, foto } from '../lib/fotos-inicio';
 import { locales } from '../lib/hours';
-import { waLink } from '../lib/whatsapp';
-import barco from '../assets/fotos/barco.jpg';
-import catering from '../assets/fotos/catering.jpg';
+import { ruta } from '../lib/ruta';
+import { barcoMessage, waLink } from '../lib/whatsapp';
 import Icon from './Icon.astro';
+import Tira from './Tira.astro';
+
+const quieto = foto('barco-video');
+const barcos = [
+  { photo: 'barco', alt: 'Barco de madera con el nombre KAI-TO, cargado de makis de seis sabores, sobre una mesa del local' },
+  { photo: 'barco-vela', alt: 'Barco con el logo de Kaito grabado en la vela y makis a los dos lados' },
+  { photo: 'barco-costado', alt: 'Costado del barco con el logo grabado y una hilera de makis cubiertos de pescado' },
+];
 ---
 <section class="barcos solid" id="barcos" aria-labelledby="barcos-t">
-  <div class="foto"><Image src={barco} alt="Barco de madera con el nombre KAI-TO, cargado de makis de varios sabores" widths={[540, 800, 1080]} sizes="(max-width: 52rem) 100vw, 50vw" loading="lazy" /></div>
-  <div class="texto">
-    <h2 id="barcos-t"><span class="tight">Un barco</span> <span class="wide">para toda la mesa</span></h2>
-    <p class="lead">Para cumpleaños, oficinas y familias que no se ponen de acuerdo: un barco de madera lleno de makis. Y si la fiesta es en tu casa, llevamos la barra con catering.</p>
-    <div class="cta">
-      {locales.map((l) => (
-        <a class="btn" href={waLink(l.phone, `Hola, Kaito ${l.name}. Quiero información sobre barcos y catering.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Preguntar en {l.name}</a>
-      ))}
+  <div class="cab">
+    <div class="texto">
+      <h2 id="barcos-t"><span class="tight">Un barco</span> <span class="wide">para toda la mesa</span></h2>
+      <p class="lead">Para cumpleaños, oficinas y familias que no se ponen de acuerdo: un barco de madera lleno de makis, con varios sabores a la vez.</p>
+      <p>Escríbenos con la fecha y cuántos son. El local te cuenta los tamaños, los sabores y el precio. Si la fiesta es en tu casa, pregunta también por el catering.</p>
+      <div class="cta">
+        {locales.map((l) => <a class="btn" href={waLink(l.phone, barcoMessage(l))} target="_blank" rel="noopener"><Icon name="whatsapp" /> Preguntar en {l.name}</a>)}
+      </div>
     </div>
-    <div class="chica"><Image src={catering} alt="Bandejas de makis y gyozas servidas en un evento" widths={[360, 540]} sizes="(max-width: 52rem) 45vw, 20vw" loading="lazy" /></div>
+    <div class="video" data-video>
+      <Image src={quieto} alt="Barco de madera visto desde arriba, lleno de makis de distintos sabores, limón, zanahoria y jengibre" widths={anchos(quieto)} sizes="(max-width: 44rem) 100vw, 46vw" loading="lazy" />
+      <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true">
+        <source src={ruta('video/barco-av1.mp4')} type={'video/mp4; codecs="av01.0.05M.08"'} />
+        <source src={ruta('video/barco.mp4')} type="video/mp4" />
+      </video>
+      <button type="button" data-video-boton aria-label="Reproducir el video del barco"><Icon name="play" /><Icon name="pause" /></button>
+    </div>
   </div>
+  {/* las tres olas del logo: avanzan con el scroll y tapan el pie del video, como si el barco navegara */}
+  <div class="mar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <Tira items={barcos} />
 </section>
 
 <style>
-  .barcos { background: var(--marino); color: var(--arroz); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .foto { min-height: min(100svh, 60rem); }
-  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-  .texto { padding: var(--gap) var(--pad); align-self: center; }
+  .barcos { background: var(--marino); color: var(--arroz); overflow: clip; }
+  /* el video ocupa el alto de la pantalla, pero le deja al texto más de la mitad del ancho */
+  .cab { --alto: clamp(40rem, 100svh, 64rem); display: grid; grid-template-columns: minmax(0, 1fr) min(46vw, calc(var(--alto) * 9 / 16)); }
+  .texto { align-self: center; padding: 6.5rem clamp(2rem, 5vw, 5.5rem) clamp(6rem, 9vw, 10rem) var(--pad); }
   h2 span { display: block; }
-  h2 .tight { font-size: clamp(4rem, 10vw, 10.5rem); }
-  h2 .wide { font-size: clamp(1.45rem, 3.1vw, 3.2rem); margin-top: 0.2em; }
+  h2 .tight { font-size: clamp(4rem, 14vw, 15rem); }
+  h2 .wide { font-size: clamp(1.45rem, 3.7vw, 4rem); margin-top: 0.2em; }
   .lead { margin-top: 1.5rem; max-width: 38ch; }
+  .lead + p { margin-top: 1rem; max-width: 48ch; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .chica { width: clamp(9rem, 17vw, 15rem); aspect-ratio: 1 / 1.12; margin-top: 2.5rem; overflow: hidden; border-radius: var(--arco); }
-  .chica :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 52rem) {
-    .barcos { grid-template-columns: minmax(0, 1fr); }
-    .foto { min-height: 0; height: 110vw; }
-    .texto { padding-top: 3rem; }
+
+  .video { position: relative; min-height: min(81.8vw, var(--alto)); }
+  .video > :global(:is(img, video)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; transition: opacity 0.4s; }
+  .video[data-listo] video { opacity: 1; }
+  button {
+    position: absolute; z-index: 2; top: 5.5rem; right: var(--pad); display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+    border-radius: 50%; background: var(--nori); color: var(--arroz); transition: background 0.25s var(--out), color 0.25s var(--out);
+  }
+  button:hover { background: var(--arroz); color: var(--nori); }
+  button :global(svg) { grid-area: 1 / 1; width: 1.4rem; }
+  .video[data-corre] button :global(svg:first-child), .video:not([data-corre]) button :global(svg:last-child) { display: none; }
+  :global(html:not(.js)) button { display: none; }
+
+  .mar { --t: clamp(18rem, 34vw, 38rem); position: relative; z-index: 1; height: calc(var(--t) * 0.46); margin-top: calc(var(--t) * -0.2); overflow: hidden; pointer-events: none; }
+  .mar i {
+    position: absolute; left: 0; width: calc(100% + var(--t)); height: calc(var(--t) * 0.3625); top: calc(var(--n) * var(--t) * 0.115);
+    background: url('../brand/ola.svg') 0 0 / var(--t) auto repeat-x;
+  }
+  .mar i:nth-child(1) { --n: 0; } .mar i:nth-child(2) { --n: 1; } .mar i:nth-child(3) { --n: 2; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mar { view-timeline: --mar block; }
+      .mar i { animation: marea linear both; animation-timeline: --mar; }
+    }
+  }
+  @keyframes marea { from { translate: 0 0; } to { translate: calc(var(--t) * (-0.86 - var(--n) * 0.05)) 0; } }
+
+  /* laptops bajas y celulares echados: el texto se junta para no estirar el video */
+  @media (max-height: 49rem) and (min-aspect-ratio: 1) {
+    .texto { padding-block: clamp(5rem, 13.4svh, 6.5rem) 5.25rem; }
+    h2 .tight { font-size: clamp(4rem, min(14vw, 26svh), 15rem); }
+  }
+  /* tabletas y celulares: el título cruza las dos columnas y el video entra completo debajo */
+  @media (max-width: 60rem) {
+    .cab { grid-template-rows: repeat(4, auto) 1fr; }
+    .texto { display: contents; }
+    h2 { grid-column: 1 / -1; padding: clamp(5.75rem, 12svh, 6.5rem) var(--pad) 2rem; }
+    h2 .tight { font-size: clamp(4.5rem, min(20vw, 30svh), 12rem); }
+    h2 .wide { font-size: clamp(1.45rem, min(5.2vw, 8svh), 3.2rem); }
+    .lead, .lead + p, .cta { grid-column: 1; margin-inline: var(--pad) 2rem; }
+    .lead { margin-top: 0; }
+    .cta { margin-bottom: 5.5rem; }
+    .video { grid-area: 2 / 2 / -1 / 3; }
+    button { top: 1.25rem; }
+  }
+  @media (max-width: 44rem) and (max-aspect-ratio: 1) {
+    .cab { grid-template: none / minmax(0, 1fr); }
+    h2 { padding: 5.75rem var(--pad) 1.5rem; }
+    .video { grid-area: 2 / 1; min-height: 0; aspect-ratio: 9 / 16; }
+    .lead { margin-top: 2rem; }
+    .lead, .lead + p, .cta { margin-right: var(--pad); }
     .cta .btn { flex: 1 1 100%; }
   }
 </style>

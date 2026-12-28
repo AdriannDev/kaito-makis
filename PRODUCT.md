@@ -7,7 +7,7 @@ web
 
 ## Stack
 
-Delegado al desarrollo. Sitio estático con Astro 7 + TypeScript y una escena 3D propia en three.js. Sin backend: las reservas salen por WhatsApp y los pedidos por Rappi.
+Delegado al desarrollo. Sitio estático con Astro 7 + TypeScript y una escena 3D propia en three.js. Sin backend: las reservas, los pedidos y las consultas por barcos salen por el WhatsApp de cada local, y el delivery también por Rappi.
 
 ## Users
 
@@ -19,7 +19,7 @@ Delegado al desarrollo. Sitio estático con Astro 7 + TypeScript y una escena 3D
 
 ## Product Purpose
 
-Mostrar lo que se come en Kaito de una forma que abra el apetito y convertir esas ganas en una reserva de barra libre o en un pedido por Rappi. La web no vende directamente por ahora.
+Mostrar lo que se come en Kaito de una forma que abra el apetito y convertir esas ganas en una reserva de barra libre o en un pedido por WhatsApp o Rappi. La web no vende directamente por ahora.
 
 ## Positioning
 
@@ -32,8 +32,9 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 
 ## Capabilities and Constraints
 
-- Debe mostrar todas las categorías: makis (lo principal), alitas, gyozas, sándwich furai, ebi furai, geishas, ramen, poke, handroll, onigiri, postres, tragos, barcos.
-- Debe incluir los detalles para reservar barra libre y la salida hacia Rappi.
+- Debe mostrar todas las categorías: makis (lo principal), alitas (otro de sus fuertes), gyozas, sándwich furai, ebi furai, geishas, ramen, poke, handrolls, onigiri, menú kids, postres, tragos, refrescos y barcos.
+- Cada plato se ve completo y grande, con foto del restaurante. Nada de recortes circulares ni redondeados.
+- Debe incluir los detalles para reservar barra libre y dos salidas para el delivery: el WhatsApp de cada local y Rappi.
 - La carta completa vive en su propia página, `/carta/`, con una foto por producto siempre que exista una real.
 - Sin compra directa en la web, al menos por ahora. En la carta se arma un pedido que sale como mensaje de WhatsApp al local elegido; Kaito confirma el total.
 - El 3D acompaña y no bloquea: la carta, los precios y los botones funcionan sin WebGL y con `prefers-reduced-motion`.
@@ -44,19 +45,21 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 - Logo oficial: el círculo crema con el kanji 海 (mar), las montañas, tres olas y el nombre en azul y coral. Es el que Kaito usa siempre; la geisha de noviembre de 2026 no se usa.
 - Colores: azul marino #303D71, rojo coral #E35956, crema #F1F1E7 y negro.
 - Voz: cercana, juguetona, de tú, con humor de redes. Nunca solemne.
-- Los locales tienen un muro negro con neones de colores. Es la esencia de Kaito y le da color al local.
+- Los locales tienen un muro negro con neones de colores. Es la esencia de Kaito y le da color al local: por eso es la portada de la web.
 
 ## Evidence on Hand
 
 - Instagram [@kaitosushipe](https://www.instagram.com/kaitosushipe/): identidad nueva, precios de barra libre 2026, fotos de producto, horarios de fiestas.
+- Carta impresa de septiembre de 2026, leída en [un reel de la cuenta](https://www.instagram.com/reel/DdDKG9cxZgB/): de ahí salen las reglas de la barra libre, las nueve salsas de alitas y los precios de niños.
 - Cartas publicadas en Rappi: [Miraflores](https://www.rappi.com.pe/restaurantes/55753-kai-to-barra-fusion) y [Surco](https://www.rappi.com.pe/restaurantes/27445-kai-to-barra-fusion).
 - No hay testimonios, premios ni cifras autorizadas por el restaurante: no se inventan.
 
 ### Por confirmar con el restaurante
 
-- Uso de las fotos y del logo en la web, y los originales de las fotos.
+- Uso de las fotos, el video y el logo en la web, y los originales. El video del barco se armó con los tramos que no tienen texto encima.
 - Horario de Surco (solo aparece en un directorio).
-- Precio de la barra libre, cobro por sobras y última hora de ingreso.
+- Reglas de la barra libre: precio, niños, qué va sin límite, bebida, cobro por sobras y última hora de ingreso.
+- Precios y tamaños de los barcos: la web solo invita a preguntar.
 - Los 30 sabores de la barra libre: la carta impresa de setiembre de 2026 suma 21 de la carta y 9 que solo salen ahí.
 - El nombre de cinco makis de la barra libre en su foto: Ceviche roll, Tartar fry, Crispy onions roll, Avocado imperial y Seiji se reconocieron por sus ingredientes.
 - Precio de geishas, onigiri, ramen, poke, handrolls, postres, menú kids y cócteles, y si se piden por delivery.

@@ -1,0 +1,57 @@
+---
+import { AURA, clave, RESPLANDOR } from '../brand/muro';
+import { LETREROS, type Nombre, type Tono, type Tubo } from '../brand/neon';
+import { ruta } from '../lib/ruta';
+
+interface Props {
+  id: Nombre;
+  /** Distingue dos copias del mismo letrero. */
+  n?: string | number;
+  tono?: Tono;
+  /** Si dice algo que hay que anunciar. */
+  alt?: string;
+  class?: string;
+}
+const { id, n = '', tono, alt, class: clase } = Astro.props;
+const { w, h, t } = LETREROS[id];
+const luz = RESPLANDOR.piezas.get(clave(id, tono))!;
+const grupos = new Map<string, Tubo[]>();
+for (const tubo of t as readonly Tubo[]) grupos.set(tubo[2] ?? '', [...(grupos.get(tubo[2] ?? '') ?? []), tubo]);
+const u = (v: number) => `calc(${v} * var(--u))`;
+const vars = [
+  `--w:${w}`, `--h:${h}`, `--luz:url(${ruta('resplandor.avif')})`,
+  `--sitio:${u(-luz.x)} ${u(-luz.y)}`, `--hoja:${u(RESPLANDOR.w)} ${u(RESPLANDOR.h)}`, `--aura:${u(-AURA)}`,
+].join(';');
+---
+<span class:list={['neon', clase]} style={vars} role={alt ? 'img' : undefined} aria-label={alt}>
+  <svg viewBox={`${-w / 2} ${-h / 2} ${w} ${h}`} aria-hidden="true">
+    {[...grupos].map(([grupo, tubos], i) => (
+      <g class={grupo || undefined}>
+        {tubos.map(([c, d], k) => {
+          const color = tono && c === 'blanco' ? tono : c;
+          const trazo = `n-${id}${n}-${i}${k}`;
+          return <Fragment><g class={color}><path id={trazo} d={d} /></g><use class={`${color} claro`} href={`#${trazo}`} /><use class="nucleo" href={`#${trazo}`} /></Fragment>;
+        })}
+      </g>
+    ))}
+  </svg>
+</span>
+
+<style is:global>
+  /* Un tubo son tres trazos iguales, cada vez más finos y más claros, sobre el resplandor que deja en la pared */
+  .neon { position: relative; display: block; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+  .neon::before { content: ''; position: absolute; inset: var(--aura); background: var(--luz) var(--sitio) / var(--hoja) no-repeat; }
+  .neon svg { position: relative; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 6.4; stroke-linecap: round; stroke-linejoin: round; }
+  .neon .claro { stroke-width: 3.4; }
+  .neon .nucleo { stroke: #fff; stroke-width: 1.3; opacity: 0.8; }
+  .neon .blanco { stroke: #c4e6ff; } .neon .blanco.claro { stroke: #f4fbff; }
+  .neon .celeste { stroke: #12b4ff; } .neon .celeste.claro { stroke: #55d8ff; }
+  .neon .azul { stroke: #3f5cff; } .neon .azul.claro { stroke: #7f95ff; }
+  .neon .amarillo { stroke: #ffd91a; } .neon .amarillo.claro { stroke: #fff06a; }
+  .neon .ambar { stroke: #ff9d12; } .neon .ambar.claro { stroke: #ffc65a; }
+  .neon .naranja { stroke: #ff5a12; } .neon .naranja.claro { stroke: #ff9a5c; }
+  .neon .rojo { stroke: #ff2a22; } .neon .rojo.claro { stroke: #ff7a6e; }
+  .neon .magenta { stroke: #ff35c4; } .neon .magenta.claro { stroke: #ff8be4; }
+  .neon .violeta { stroke: #9a3bff; } .neon .violeta.claro { stroke: #c78bff; }
+  .neon .verde { stroke: #12d968; } .neon .verde.claro { stroke: #7dffb0; }
+</style>
