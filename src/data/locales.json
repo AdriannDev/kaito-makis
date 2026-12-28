@@ -1,0 +1,24 @@
+[
+  {
+    "id": "miraflores",
+    "name": "Miraflores",
+    "address": "Calle Bolognesi 143, Miraflores",
+    "phone": "+51971198719",
+    "phoneText": "971 198 719",
+    "rappi": "https://www.rappi.com.pe/restaurantes/55753-kai-to-barra-fusion",
+    "maps": "https://www.google.com/maps/search/?api=1&query=KAI-TO%20Barra%20Fusi%C3%B3n%20Calle%20Bolognesi%20143%20Miraflores",
+    "geo": { "street": "Calle Bolognesi 143", "district": "Miraflores" },
+    "hours": { "weekdays": ["12:30", "22:30"], "sunday": ["12:30", "21:30"] }
+  },
+  {
+    "id": "surco",
+    "name": "Surco",
+    "address": "Av. Caminos del Inca 3252, Surco",
+    "phone": "+51951770377",
+    "phoneText": "951 770 377",
+    "rappi": "https://www.rappi.com.pe/restaurantes/27445-kai-to-barra-fusion",
+    "maps": "https://www.google.com/maps/search/?api=1&query=KAI-TO%20Barra%20Fusi%C3%B3n%20Av.%20Caminos%20del%20Inca%203252%20Surco",
+    "geo": { "street": "Av. Caminos del Inca 3252", "district": "Santiago de Surco" },
+    "hours": { "weekdays": ["12:30", "22:00"], "sunday": ["12:30", "21:00"] }
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "cortes": 12, "price": 28, "plus": [] },
+  { "cortes": 24, "price": 56, "plus": [{ "with": "1 bebida", "price": 59.9 }, { "with": "alitas o gyozas", "price": 65.9 }, { "with": "alitas o gyozas y 1 bebida", "price": 69.9 }] },
+  { "cortes": 36, "price": 84, "plus": [{ "with": "2 bebidas", "price": 91.9 }] },
+  { "cortes": 48, "price": 109.9, "plus": [{ "with": "3 bebidas", "price": 119.9 }] },
+  { "cortes": 72, "price": 134.9, "plus": [{ "with": "4 bebidas", "price": 138.5 }] }
+]
