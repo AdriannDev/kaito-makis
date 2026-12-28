@@ -24,7 +24,7 @@ export const PARED: readonly Lugar[] = [
   { id: 'langostino', h: [-734, 196], v: [-520, 900] },
   { id: 'flecha', h: [-372, 262], g: 180 },
   { id: 'all', h: [-684, 444], v: [-262, 196], a: 'barra-libre' },
-  { id: 'boca', h: [-438, 448], v: [-8, 186] },
+  { id: 'boca', h: [-443, 472], v: [-8, 186] },
   { id: 'estrella', h: [-548, 338], v: [-132, 268], g: 8, e: 0.85, c: 'naranja' },
   { id: 'flama', h: [-738, 735], v: [-312, 738] },
   { id: 'sello', h: [-578, 706], v: [-520, 400] },

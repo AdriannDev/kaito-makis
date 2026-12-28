@@ -1,6 +1,6 @@
 # KAI-TO | Barra Fusión
 
-Web de [KAI-TO](https://www.instagram.com/kaitosushipe/), barra de sushi japo-peruana en Miraflores y Surco. Una sola página que muestra los 22 makis en 3D, el resto de la carta con fotos del restaurante, la barra libre con su calculadora, la reserva por WhatsApp y la salida a Rappi. No vende en la web.
+Web de [KAI-TO](https://www.instagram.com/kaitosushipe/), barra de sushi japo-peruana en Miraflores y Surco. Abre con la pared de neón de sus locales, muestra los 22 makis en 3D y los demás platos con fotos del restaurante, explica la barra libre y arma la reserva, el pedido o la consulta por un barco para enviarlos al WhatsApp de cada local. El delivery también sale por Rappi. No vende en la web.
 
 ![Portada de la web](public/og.jpg)
 
@@ -11,7 +11,7 @@ Necesita Node 22.23 o más nuevo.
 ```bash
 npm install
 npm run dev       # http://localhost:4321
-npm test          # horarios, precios, reserva y que la carta esté completa
+npm test          # horarios, precios, mensajes de WhatsApp y que la carta esté completa
 npm run build     # revisa tipos y deja la web en dist/
 npm run preview   # sirve dist/ tal como se publicará
 ```
@@ -39,13 +39,26 @@ Todo lo que cambia seguido está en `src/data`. Después de editar, `npm test` a
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Precio de la barra libre, duración, qué incluye y cobro por sobras | `barra.json` |
+| Precio de la barra libre, duración, precio de niños, última entrada y cobro por sobras | `barra.json` |
 | Precio de los 12 cortes y de los combos | `combos.json` |
 | Horarios, teléfonos, direcciones y enlaces de Rappi | `locales.json` |
 | Días con horario especial o cerrados | `fiestas.json` |
-| Alitas, gyozas, tragos y demás platos | `platos.json`, y su foto en `src/assets/fotos/<id>.jpg` |
-| Precios de la calculadora «¿Le ganas a la barra?» | `barra.json`, en `carta`. Son los mismos de la carta: `npm test` avisa si no coinciden |
+| Salsas y precios de las alitas | `alitas.json` |
+| Gyozas, ramen, postres, tragos y demás platos | `platos.json`. Cada grupo es una fila de la página |
 | Makis: nombre, ingredientes, familia y color | `makis.json` |
+| Lo que dicen los mensajes de WhatsApp | `src/lib/whatsapp.ts` |
+| Lugar de cada letrero en la pared de neón | `src/brand/muro.ts` |
+
+**Fotos.** Van en `src/assets/fotos` y se nombran sin `.jpg` en el campo `photo`; en `alt` se describe lo que se ve. Se muestran enteras, en su propia proporción, y la fila se acomoda sola: no hace falta recortarlas. Lo ideal es que midan 1400 px de ancho o más. Si el nombre no existe, la web no compila y dice cuál falta.
+
+**Video de los barcos.** Son dos archivos del mismo video en `public/video`: `barco-av1.mp4`, más liviano, y `barco.mp4` para los equipos que no lo leen. Va sin sonido, vertical y de menos de diez segundos. Para cambiarlo:
+
+```bash
+ffmpeg -i original.mp4 -an -vf "scale=720:-2,fps=30,format=yuv420p" -c:v libsvtav1 -crf 38 -movflags +faststart public/video/barco-av1.mp4
+ffmpeg -i original.mp4 -an -vf "scale=720:-2,fps=30,format=yuv420p" -c:v libx264 -crf 25 -preset slow -movflags +faststart public/video/barco.mp4
+```
+
+Su primer cuadro va en `src/assets/fotos/barco-video.jpg`: es lo que se ve mientras carga.
 
 **Fiestas.** `fiestas.json` llega hasta el 1 de enero de 2027: hay que agregar las fechas siguientes cuando el restaurante las anuncie. Cada una lleva `"closed": true` si no abren o `"close": "18:30"` si cierran antes:
 
@@ -67,10 +80,12 @@ Si el maki lleva un ingrediente que todavía no existe en 3D, se modela en `tool
 ## Cómo está hecha
 
 - **[Astro](https://astro.build)** genera el HTML con todo el contenido. La carta, los precios y los botones funcionan sin 3D; sin JavaScript, la reserva pasa a ser un enlace directo a WhatsApp.
+- **La pared de neón** es dibujo vectorial: los trazos de cada letrero están en `src/brand/neon.ts` y su resplandor se genera al compilar.
 - **[three.js](https://threejs.org)** dibuja un solo maki que acompaña el scroll. Se carga después de la página, baja la calidad si el equipo no llega y no arranca con ahorro de datos, movimiento reducido o sin tarjeta gráfica.
 - **Sin cookies, sin analítica y sin servicios de terceros.** Lo que se escribe en la reserva solo viaja dentro del mensaje de WhatsApp.
 
 ```
+src/brand       logo, olas y letreros de neón
 src/data        carta, precios, locales y fechas
 src/lib         reglas del negocio, sin pantalla: horarios, barra libre, WhatsApp
 src/components  una sección por archivo
@@ -85,5 +100,5 @@ tests           pruebas de src/lib, de los datos y del 3D
 
 - [PRODUCT.md](PRODUCT.md): para quién es, qué debe lograr y qué falta confirmar con el restaurante.
 - [DESIGN.md](DESIGN.md): colores, letra, formas, componentes y reglas de diseño.
-- [Diseño de la web](docs/superpowers/specs/2026-12-27-web-kaito-design.md) y [plan de trabajo](docs/superpowers/plans/2026-12-27-web-kaito.md).
+- [Diseño de la web](docs/superpowers/specs/2026-12-27-web-kaito-design.md), con su [plan de trabajo](docs/superpowers/plans/2026-12-27-web-kaito.md), y los [cambios de la primera revisión](docs/superpowers/specs/2026-12-28-mural-platos-delivery-design.md).
 - [Origen de fotos y recursos](src/assets/fotos/FUENTES.md).
