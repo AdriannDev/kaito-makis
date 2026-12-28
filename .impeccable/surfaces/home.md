@@ -21,7 +21,7 @@
 - **Focal moment:** el maki de la portada crece, se vuelve rollo, se desenrolla con el scroll y muestra sus capas; luego se enrolla y se corta en doce.
 - **Continuity:** el mismo maki viaja de la portada al desenrollado y a la carta; el campo de color cambia con el sabor.
 - **Feedback:** las letras se ensanchan en lo activo; los cortes se llenan al mover la calculadora.
-- **Budget:** un solo canvas, se detiene fuera de vista; DPR máximo 1.5; menos granos en móvil.
+- **Budget:** un solo canvas, se detiene fuera de vista; hasta 3 millones de píxeles en computadora y 1.7 en celular; menos granos en móvil.
 
 ## Open decisions
 

@@ -1,0 +1,88 @@
+# KAI-TO | Barra Fusión
+
+Web de [KAI-TO](https://www.instagram.com/kaitosushipe/), barra de sushi japo-peruana en Miraflores y Surco. Una sola página que muestra los 22 makis en 3D, el resto de la carta con fotos del restaurante, la barra libre con su calculadora, la reserva por WhatsApp y la salida a Rappi. No vende en la web.
+
+![Portada de la web](public/og.jpg)
+
+## Correrla
+
+Necesita Node 22.23 o más nuevo.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm test          # horarios, precios, reserva y que la carta esté completa
+npm run build     # revisa tipos y deja la web en dist/
+npm run preview   # sirve dist/ tal como se publicará
+```
+
+En una computadora sin tarjeta gráfica la web muestra imágenes fijas en vez de la escena 3D. Para verla igual, agrega `?3d` a la dirección (en `npm run dev` ya viene activada).
+
+## Publicarla
+
+`dist/` son archivos estáticos: funciona en cualquier hosting, sin servidor ni base de datos. Al compilar se le pasan dos datos:
+
+| Variable | Para qué | Ejemplo |
+|---|---|---|
+| `SITE_URL` | Dirección pública. Sin ella, WhatsApp y Facebook no muestran la imagen al compartir el enlace | `https://midominio.pe` |
+| `BASE_PATH` | Solo si la web vive en una carpeta | `/kaito-makis` |
+
+```bash
+SITE_URL=https://midominio.pe npm run build
+```
+
+La franja de precios y el «abierto ahora» se calculan en el navegador con la hora de Lima, así que no hace falta volver a publicar cada día.
+
+## Cambiar el contenido
+
+Todo lo que cambia seguido está en `src/data`. Después de editar, `npm test` avisa si algo quedó incompleto.
+
+| Quiero cambiar… | Archivo |
+|---|---|
+| Precio de la barra libre, duración, qué incluye y cobro por sobras | `barra.json` |
+| Precio de los 12 cortes y de los combos | `combos.json`. El de 12 también está en `barra.json` (`carta.cortes`), que alimenta la calculadora |
+| Horarios, teléfonos, direcciones y enlaces de Rappi | `locales.json` |
+| Días con horario especial o cerrados | `fiestas.json` |
+| Alitas, gyozas, tragos y demás platos | `platos.json`, y su foto en `src/assets/fotos/<id>.jpg` |
+| Makis: nombre, ingredientes, familia y color | `makis.json` |
+
+**Fiestas.** `fiestas.json` llega hasta el 1 de enero de 2027: hay que agregar las fechas siguientes cuando el restaurante las anuncie. Cada una lleva `"closed": true` si no abren o `"close": "18:30"` si cierran antes:
+
+```json
+"2027-12-24": { "close": "18:30", "label": "Nochebuena" }
+```
+
+Los feriados nacionales, que cobran precio de fin de semana, no van ahí: se calculan solos en `src/lib/lima.ts`, Semana Santa incluida.
+
+### Agregar un maki
+
+1. Copia uno parecido en `src/data/makis.json`. `inside` y `outside` son los textos de la carta; `fill`, `cover`, `sauce`, `toppers` y `skin` eligen las piezas 3D de `public/cocina`.
+2. `python tools/type/fit.py` calcula el ancho de letra para que el nombre llene la pantalla.
+3. Con `npm run lab` abierto en otra terminal, `node tools/lab/fijas.mjs <id>` genera sus imágenes fijas. Si falta Playwright, el mismo comando dice cómo instalarlo.
+4. `npm test` confirma que no falta nada.
+
+Si el maki lleva un ingrediente que todavía no existe en 3D, se modela en `tools/kitchen` y se empaqueta con `npm run cocina`. Los pasos 2 y este usan Python 3.13 con `pip install -r tools/requirements.txt`.
+
+## Cómo está hecha
+
+- **[Astro](https://astro.build)** genera el HTML con todo el contenido. La carta, los precios y los botones funcionan sin 3D; sin JavaScript, la reserva pasa a ser un enlace directo a WhatsApp.
+- **[three.js](https://threejs.org)** dibuja un solo maki que acompaña el scroll. Se carga después de la página, baja la calidad si el equipo no llega y no arranca con ahorro de datos, movimiento reducido o sin tarjeta gráfica.
+- **Sin cookies, sin analítica y sin servicios de terceros.** Lo que se escribe en la reserva solo viaja dentro del mensaje de WhatsApp.
+
+```
+src/data        carta, precios, locales y fechas
+src/lib         reglas del negocio, sin pantalla: horarios, barra libre, WhatsApp
+src/components  una sección por archivo
+src/scripts     interacción de cada sección
+src/stage       escena 3D: arroz, alga, rollo, luces y cámara
+tools/kitchen   modelado de ingredientes en Python
+tools/lab       banco de pruebas 3D, imágenes fijas e imagen para compartir
+tests           pruebas de src/lib, de los datos y del 3D
+```
+
+## Documentos
+
+- [PRODUCT.md](PRODUCT.md): para quién es, qué debe lograr y qué falta confirmar con el restaurante.
+- [DESIGN.md](DESIGN.md): colores, letra, formas, componentes y reglas de diseño.
+- [Diseño de la web](docs/superpowers/specs/2026-12-27-web-kaito-design.md) y [plan de trabajo](docs/superpowers/plans/2026-12-27-web-kaito.md).
+- [Origen de fotos y recursos](src/assets/fotos/FUENTES.md).
