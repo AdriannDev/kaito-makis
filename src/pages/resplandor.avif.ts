@@ -20,7 +20,7 @@ async function halo(radio: number, fuerza: number) {
   });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * ESCALA}" height="${h * ESCALA}" viewBox="0 0 ${w} ${h}">
     <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="${fuerza}">${tubos.join('')}</g></svg>`;
-  return sharp(Buffer.from(svg)).blur(radio * ESCALA).png().toBuffer();
+  return sharp(new TextEncoder().encode(svg)).blur(radio * ESCALA).png().toBuffer();
 }
 
 /** Los resplandores de todos los letreros en una lámina: la imagen sale de los mismos trazos que el dibujo. */
