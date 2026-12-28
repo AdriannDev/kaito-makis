@@ -139,7 +139,7 @@
     "field": "morado",
     "fill": "ebi-palta",
     "cover": null,
-    "sauce": { "shape": "cap", "color": "#f58a45", "second": "#3a1408" },
+    "sauce": { "shape": "cap", "color": "#f58a45", "second": "#5a2410" },
     "toppers": ["parmesano", "togarashi"]
   },
   {
@@ -165,7 +165,7 @@
     "field": "palta",
     "fill": "ebi-palta",
     "cover": "trucha",
-    "sauce": { "shape": "drizzle", "color": "#ffb36b", "second": "#3a1408" },
+    "sauce": { "shape": "drizzle", "color": "#ffb36b", "second": "#5a2410" },
     "toppers": []
   },
   {
@@ -178,7 +178,7 @@
     "field": "maracuya",
     "fill": "ebi-palta",
     "cover": null,
-    "sauce": { "shape": "ribbon", "color": "#3a1408" },
+    "sauce": { "shape": "ribbon", "color": "#5a2410" },
     "toppers": ["kani", "togarashi"]
   },
   {
@@ -191,7 +191,7 @@
     "field": "trucha",
     "fill": "ebi-trucha-queso-palta",
     "cover": null,
-    "sauce": { "shape": "cap", "color": "#ffc79a", "second": "#3a1408" },
+    "sauce": { "shape": "cap", "color": "#ffc79a", "second": "#5a2410" },
     "toppers": ["jalapeno"]
   },
   {
@@ -204,7 +204,7 @@
     "field": "nori",
     "fill": "ebi-queso-palta",
     "cover": null,
-    "sauce": { "shape": "ribbon", "color": "#3a1408" },
+    "sauce": { "shape": "ribbon", "color": "#5a2410" },
     "toppers": ["tartar", "negi"]
   },
   {
