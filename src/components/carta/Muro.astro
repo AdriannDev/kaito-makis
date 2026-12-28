@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import { soles } from '../../lib/barra';
+import { carta, conSalsa, mayuscula, mesa, pocos, precioMaki, type Plato } from '../../lib/carta';
+import { foto, sobre } from '../../lib/fotos';
+import { enLetras, makis } from '../../lib/makis';
+
+/** Lo que dice el letrero cuando pasas por cada plato. */
+const [seis] = carta.alitas.tamanos;
+const salsas = `${pocos(carta.alitas.salsas.length)} salsas`;
+const mayor = mesa.at(-1)!;
+const enCarta = (cat: string) => (p: Plato) => [p.id, { cat, name: p.name, dato: p.price ? soles(p.price) : p.donde! }] as const;
+const ficha = new Map<string, { cat: string; name: string; dato: string }>([
+  ...makis.map((m) => [m.id, { cat: 'makis', name: m.name, dato: `${soles(precioMaki)} los 12 cortes` }] as const),
+  ...carta.barraLibre.map((m) => [m.id, { cat: 'barra-libre', name: m.name, dato: 'Solo en la barra libre' }] as const),
+  ...carta.alitas.salsas.map((s) => [`alitas-${s.id}`, { cat: 'alitas', name: conSalsa(s.name), dato: `${seis.n} por ${soles(seis.price)}` }] as const),
+  ...[...carta.piqueos, ...carta.tazones].map(enCarta('piqueos')),
+  ...carta.postres.map(enCarta('postres')),
+  enCarta('kids')(carta.kids),
+  ['refrescos', { cat: 'bebidas', name: 'Limonada y maracuyá', dato: 'En el local' }],
+  ['coctel-azul', { cat: 'bebidas', name: 'Cócteles de autor', dato: 'En el local' }],
+  ['coctel-rojo', { cat: 'bebidas', name: 'Cócteles de autor', dato: 'En el local' }],
+  ['combo-72', { cat: 'combos', name: `${mayor.cortes} cortes`, dato: `${mayuscula(mayor.sabores)}, ${soles(mayor.price)}` }],
+  ['alitas-mural', { cat: 'alitas', name: 'Alitas', dato: mayuscula(salsas) }],
+]);
+
+/**
+ * La pared: cada foto con su sitio en computadora [fila, columna] y, si entra, en el celular.
+ * Las dos piezas dobles se marcan con 2. El letrero ocupa el centro.
+ */
+const pared: [string, [number, number], [number, number]?, 2?][] = [
+  ['gyozas', [1, 1], [5, 1]], ['sandwich-furai', [1, 2], [1, 3]], ['coctel-rojo', [1, 3], [5, 2]], ['charapa', [1, 4]], ['alitas-bbq', [1, 5], [2, 4]], ['tiradito', [1, 6]],
+  ['ramen', [1, 7], [6, 2]], ['a-lo-pobre', [1, 8]], ['onigiri', [1, 9]], ['mango-roll', [1, 10], [2, 3]], ['salmon-passion', [1, 11]], ['poke', [1, 12], [1, 4]],
+  ['avocado', [2, 1]], ['alitas-crispy', [2, 2]], ['ceviche-roll', [2, 3], [6, 1]], ['geishas', [2, 10]], ['ninja', [2, 11], [1, 1], 2],
+  ['alitas-mural', [3, 1], [5, 3], 2], ['kani', [3, 3]], ['ebi-furai', [3, 10]],
+  ['refrescos', [4, 3]], ['oriental', [4, 10]], ['coctel-azul', [4, 11]], ['alitas-acevichadas', [4, 12]],
+  ['dragon-tartar', [5, 1]], ['kids', [5, 2]], ['haru', [5, 3]], ['tartar-fry', [5, 4]], ['pulpo-al-olivo', [5, 5]], ['handroll', [5, 6]],
+  ['mochis', [5, 7]], ['acevichado', [5, 8]], ['alitas-coreanas', [5, 9]], ['crispy-onions-roll', [5, 10]], ['helado-tempura', [5, 11]], ['combo-72', [5, 12]],
+];
+const DORSOS = ['coral', 'arroz', 'marino', 'coral', 'marino', 'arroz', 'marino'];
+const destino: Record<string, string> = { refrescos: 'bebidas', 'coctel-azul': 'bebidas', 'coctel-rojo': 'bebidas', 'alitas-mural': 'alitas' };
+
+const piezas = pared.map(([id, [f, c], movil, doble], i) => {
+  const m = doble ? 0.5 : 0;
+  return {
+    id, doble, movil, ...ficha.get(id)!,
+    href: `#${destino[id] ?? id}`,
+    style: [
+      `--a: ${f} / ${c}${doble ? ' / span 2 / span 2' : ''}`,
+      movil && `--m: ${movil.join(' / ')}${doble ? ' / span 2 / span 2' : ''}`,
+      // la ola sale del letrero: más lejos, más tarde
+      `--d: ${Math.round(Math.hypot(f + m - 3, (c + m - 6.5) * 0.8) * 10) / 10}`,
+      `--c: var(--${DORSOS[(f * 3 + c * 2 + i) % DORSOS.length]})`,
+    ].filter(Boolean).join('; '),
+  };
+});
+---
+<section class="muro" id="inicio" data-muro aria-labelledby="carta-t">
+  <div class="pared">
+    <div class="letrero" data-letrero>
+      <div class="fijo">
+        <h1 id="carta-t"><span class="tight">La carta entra</span> <span class="wide">por los ojos</span></h1>
+        <p class="lead">{mayuscula(enLetras(makis.length))} makis, {salsas} de alitas, ramen, poke y más. Toca lo que se te antoje.</p>
+      </div>
+      <div class="vivo" aria-hidden="true"><p class="wide" data-nombre></p><p class="dato" data-dato></p></div>
+    </div>
+    {piezas.map((p) => (
+      <a class:list={['pieza', { movil: p.movil, doble: p.doble }]} href={p.href} style={p.style} data-cat={p.cat} data-ver={p.id} data-name={p.name} data-dato={p.dato} tabindex="-1" aria-hidden="true">
+        <Image
+          src={foto(p.id)!} alt="" quality={74}
+          widths={p.doble ? [240, 360, 540, 720] : [160, 240, 320, 480]} sizes={p.doble ? '(min-width: 60rem) 17vw, 50vw' : '(min-width: 60rem) 9vw, 25vw'}
+          loading={p.movil ? 'eager' : 'lazy'} style={sobre(p.id).focus && `object-position: ${sobre(p.id).focus}`}
+        />
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* las piezas del borde crecen al pasar el mouse: el recorte evita que la página se ensanche */
+  .muro { background: var(--nori); color: var(--arroz); padding: var(--cab) 0 0; overflow-x: clip; }
+  .pared {
+    display: grid; gap: 4px; padding-inline: 4px;
+    height: calc(100svh - var(--cab) - var(--riel)); min-height: 34rem;
+    grid-template: repeat(6, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  }
+  .letrero { position: relative; grid-area: 3 / 1 / span 2 / span 4; display: grid; align-content: center; padding: 0 max(1rem, calc(var(--pad) - 4px)); container-type: inline-size; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 .tight { font-size: 19.5vw; font-size: 21.4cqi; }
+  h1 .wide { font-size: 7.9vw; font-size: 8.68cqi; margin-top: 0.14em; }
+  .lead { margin-top: 0.75rem; font-size: 1rem; line-height: 1.35; max-width: 38ch; }
+
+  /* el letrero vivo: el nombre del plato que tocas, estirado hasta llenar la línea */
+  .fijo, .vivo { transition: opacity 0.2s; }
+  .vivo { position: absolute; inset: 0; display: grid; align-content: center; padding: inherit; opacity: 0; pointer-events: none; }
+  .vivo .wide { container-type: inline-size; }
+  .vivo :global(span) { display: block; white-space: nowrap; transition: font-stretch 0.45s var(--out); }
+  .dato { margin-top: 0.75rem; font: 800 clamp(1rem, 1.5vw, 1.375rem)/1.2 var(--display); font-stretch: 100%; }
+  .letrero[data-on] .fijo { opacity: 0; }
+  .letrero[data-on] .vivo { opacity: 1; }
+
+  /* Cada pieza tiene dos caras: la foto y un color de Kaito */
+  .pieza {
+    --giro: 0deg; --cerca: 0px;
+    position: relative; display: none; grid-area: var(--m); border-radius: 0; transform-style: preserve-3d;
+    transform: perspective(60rem) translateZ(var(--cerca)) rotateY(var(--giro));
+    transition: transform 0.75s var(--out) calc(var(--d) * 32ms);
+  }
+  .pieza.movil { display: block; }
+  .pieza :global(img), .pieza::after { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .pieza :global(img) { object-fit: cover; }
+  .pieza::after { content: ''; background: var(--dorso, var(--c)); transform: rotateY(180deg); }
+  .pieza:focus-visible { outline-offset: -3px; }
+
+  @media (min-width: 60rem), (max-height: 34rem) and (min-aspect-ratio: 1) {
+    .pared { grid-template: repeat(5, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); min-height: 24rem; }
+    .letrero { grid-area: 2 / 4 / span 3 / span 6; padding-inline: clamp(1rem, 2.4vw, 2.75rem); }
+    .pieza { display: block; grid-area: var(--a); }
+    .lead { margin-top: clamp(0.5rem, 1.6vw, 1.75rem); font-size: clamp(0.9375rem, 1.45vw, 1.5rem); }
+  }
+  @media (hover: hover) {
+    .pieza:hover { --cerca: 5.5rem; z-index: 2; transition-delay: 0s; transition-duration: 0.35s; }
+  }
+  .muro :global(.pieza[data-off]) { --giro: 180deg; }
+
+  /* Al abrir, la pared entera se voltea del color a la comida */
+  @media (prefers-reduced-motion: no-preference) {
+    .pieza { animation: voltea 0.9s var(--out) calc(var(--d) * 85ms + 0.25s) backwards; }
+  }
+  @keyframes voltea { from { --giro: 180deg; transform: perspective(60rem) translateZ(0) rotateY(180deg); } }
+</style>

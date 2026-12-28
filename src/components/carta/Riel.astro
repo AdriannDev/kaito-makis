@@ -1,0 +1,56 @@
+---
+import { barra, soles } from '../../lib/barra';
+import { carta, mayuscula, mesa, pocos, precioMaki } from '../../lib/carta';
+
+/** Las secciones de la carta. La que tienes delante se desenrolla. El color y el dato son para el letrero de la pared. */
+const [seis] = carta.alitas.tamanos;
+const secciones = [
+  ['makis', 'Makis', 'coral', `${soles(precioMaki)} los 12 cortes de un sabor`],
+  ['combos', 'Combos', 'arroz', `De ${mesa[0].cortes} a ${mesa.at(-1)!.cortes} cortes`],
+  ['alitas', 'Alitas', 'marino', `${mayuscula(pocos(carta.alitas.salsas.length))} salsas, ${seis.n} por ${soles(seis.price)}`],
+  ['piqueos', 'Piqueos', 'arroz', 'Gyozas, sándwich furai, ramen y poke'],
+  ['bebidas', 'Bebidas', 'marino', 'Refrescos, cervezas y cócteles de autor'],
+  ['postres', 'Postres', 'coral', 'Mochis, helado tempura, cheesecake y torta'],
+  ['kids', 'Kids', 'arroz', carta.kids.text!.split(',')[0]],
+  ['barra-libre', 'Barra libre', 'coral', `${soles(barra.price.weekday)} o ${soles(barra.price.weekend)}, ${pocos(barra.hours)} horas`],
+];
+---
+<div class="riel" data-riel>
+  <nav aria-label="Secciones de la carta" data-tira>
+    <ul>{secciones.map(([id, t, color, dato]) => <li><a href={`#${id}`} data-cat={id} data-color={color} data-dato={dato}>{t}</a></li>)}</ul>
+  </nav>
+  <a class="btn coral pedir" href="#pedir" data-abre><span data-cuenta>Pedir</span></a>
+</div>
+
+<style>
+  .riel {
+    --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
+    position: sticky; z-index: 19; top: calc(var(--cab) - 1px); height: var(--riel);
+    display: flex; align-items: center; gap: 1.5rem; margin-inline: var(--edge);
+    /* a la izquierda cuelga el logo de la cabecera */
+    padding: 0 0.6rem 0.25rem calc(var(--pad) - var(--edge) + var(--logo) + 1.75rem);
+    background: var(--nori); color: var(--arroz); border-radius: 0 0 1.75rem 1.75rem;
+  }
+  nav { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  @media (prefers-reduced-motion: no-preference) { nav { scroll-behavior: smooth; } }
+  nav::-webkit-scrollbar { display: none; }
+  ul { display: flex; gap: clamp(1rem, 1.9vw, 2rem); width: max-content; }
+  li a {
+    display: flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; font: 900 1.125rem/1 var(--display); font-stretch: 62%; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: font-stretch 0.5s var(--out);
+  }
+  li a[aria-current] { font-stretch: 132%; }
+  li a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+  li a:focus-visible { outline-offset: -3px; }
+  .pedir { flex: none; min-height: 2.75rem; padding: 0.5rem 1.25rem; font-size: 0.9375rem; }
+
+  @media (max-width: 60rem) {
+    .riel { --edge: 0px; top: 0; gap: 0; padding: 0; border-radius: 0 0 1.25rem 1.25rem; }
+    nav { scroll-padding-inline: var(--pad); }
+    ul { gap: 1.5rem; padding-inline: var(--pad); }
+    li a { font-size: 1.1875rem; }
+    .pedir { display: none; }
+  }
+  /* celular echado: no hay alto para una barra abajo, el botón vuelve al riel */
+  @media (max-height: 34rem) and (min-aspect-ratio: 1) { .pedir { display: inline-flex; margin-right: var(--pad); } }
+</style>

@@ -1,0 +1,79 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Alitas from '../components/carta/Alitas.astro';
+import Bebidas from '../components/carta/Bebidas.astro';
+import Combos from '../components/carta/Combos.astro';
+import Makis from '../components/carta/Makis.astro';
+import Muro from '../components/carta/Muro.astro';
+import Pedido from '../components/carta/Pedido.astro';
+import Pedir from '../components/carta/Pedir.astro';
+import Piqueos from '../components/carta/Piqueos.astro';
+import Postres from '../components/carta/Postres.astro';
+import Riel from '../components/carta/Riel.astro';
+import SoloBarra from '../components/carta/SoloBarra.astro';
+import Vitrina from '../components/carta/Vitrina.astro';
+import Base from '../layouts/Base.astro';
+import { carta, precioMaki } from '../lib/carta';
+import { soles } from '../lib/barra';
+import { makis } from '../lib/makis';
+---
+<Base
+  title="Carta de KAI-TO | Makis, alitas, ramen y más, con foto y precio"
+  description={`La carta completa de Kaito en Miraflores y Surco: ${makis.length} makis a ${soles(precioMaki)}, alitas en ${carta.alitas.salsas.length} salsas, gyozas, ramen, poke, postres y bebidas. Pide por WhatsApp o Rappi.`}
+>
+  <Header />
+  <main id="contenido" class="carta">
+    <Muro />
+    <Riel />
+    <Makis />
+    <Combos />
+    <Alitas />
+    <Piqueos />
+    <Bebidas />
+    <Postres />
+    <SoloBarra />
+    <Pedir />
+  </main>
+  <Footer />
+  <Vitrina />
+  <Pedido />
+  <script src="../scripts/carta.ts"></script>
+</Base>
+
+<style is:global>
+  :root {
+    /* alto de la cabecera y del riel de categorías */
+    --cab: 4.15rem;
+    --riel: 3.5rem;
+    --cinta: calc(var(--cab) + var(--riel));
+  }
+  /* al saltar a una sección, su color pasa por detrás de la cinta y el título queda justo debajo */
+  .sec { position: relative; padding: max(var(--gap), calc(var(--cinta) + 2.25rem)) var(--pad) var(--gap); }
+  /* lo que recibe el foco queda debajo de la cinta, no detrás */
+  .carta :is(a, button, input) { scroll-margin-top: calc(var(--cinta) + 1rem); }
+  /* Cada título trae sus medidas: --t y --g son el tamaño de la línea angosta y de la ancha. Si caben, van en una sola línea */
+  .sec h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(var(--t) * 0.22); }
+  .sec h2 .tight { font-size: var(--t); }
+  .sec h2 .wide { font-size: var(--g); }
+  .sec h2 .wide:not(:first-child) { padding-top: 0.08em; }
+  @media (max-width: 46rem) {
+    /* en el celular, la palabra ancha llena su línea: --w es lo que mide en em */
+    .sec h2 { display: grid; justify-items: start; gap: 0.35rem; }
+    .sec h2 .tight { font-size: var(--tm, min(27vw, 14rem)); }
+    .sec h2 .wide { font-size: calc((100vw - 2 * var(--pad)) / var(--w) * 0.985); }
+  }
+  /* celular echado: ningún plato es más alto que la pantalla */
+  @media (max-width: 46rem) and (max-height: 34rem) { .carta .foto { max-height: calc(100svh - var(--riel) - 1rem); } }
+  .sec h2 + .lead { margin-top: 1.5rem; max-width: 40ch; }
+  html:not(.js) .con-js { display: none; }
+
+  /* En la carta, la cabecera y el riel forman una sola cinta; en el celular queda solo el riel */
+  body:has(.carta) .top { border-radius: 0; }
+  body:has(.carta) .dock { display: none; }
+  @media (max-width: 60rem) {
+    :root { --cinta: var(--riel); }
+    body:has(.carta) .top { position: absolute; }
+    body:has(.carta) .top:has(.menu[open]) { z-index: 22; }
+  }
+</style>

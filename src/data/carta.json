@@ -1,0 +1,66 @@
+{
+  "alitas": {
+    "tamanos": [
+      { "n": 6, "price": 20.9 },
+      { "n": 12, "price": 30.9 }
+    ],
+    "salsas": [
+      { "id": "acevichadas", "name": "Acevichadas", "hot": 0 },
+      { "id": "bbq", "name": "BBQ", "hot": 0 },
+      { "id": "teriyaki", "name": "Teriyaki", "hot": 0 },
+      { "id": "coreanas", "name": "Coreanas", "hot": 1 },
+      { "id": "picantes-criollas", "name": "Picantes criollas", "hot": 3 },
+      { "id": "honey-mustard", "name": "Honey mustard", "hot": 0 },
+      { "id": "baby-bufalo", "name": "Baby búfalo criollo", "hot": 1 },
+      { "id": "crispy", "name": "Crispy", "hot": 0 },
+      { "id": "pina", "name": "Salsa de piña", "hot": 1 }
+    ]
+  },
+  "piqueos": [
+    { "id": "sandwich-furai", "name": "Sándwich furai", "text": "Trucha, langostino, palta, kiuri y queso crema entre arroz, todo empanizado al panko.", "price": 29.9 },
+    { "id": "gyozas", "name": "Gyozas", "text": "Seis empanaditas fritas, rellenas de cerdo, zanahoria y cebolla china.", "price": 20.9 },
+    { "id": "ebi-furai", "name": "Ebi furai", "text": "Seis langostinos enteros al panko, con cebolla china.", "price": 22.9 },
+    { "id": "geishas", "name": "Geishas", "text": "Arroz envuelto en salmón, con queso crema y batayaki. Sopleteado, con gotas de limón y tare.", "donde": "En el local y en la barra libre" },
+    { "id": "onigiri", "name": "Onigiri", "text": "De pescado blanco ahumado con salsa acevichada, o de pollo teriyaki.", "donde": "En el local y en la barra libre" }
+  ],
+  "tazones": [
+    { "id": "ramen", "name": "Ramen", "text": "Shoyu, picante, tonkotsu o miso, para cuando Lima se pone gris.", "donde": "En el local" },
+    { "id": "poke", "name": "Poke", "text": "Tartar, palta, mango, zanahoria y pepino sobre arroz.", "donde": "En el local" },
+    { "id": "handroll", "name": "Handrolls", "text": "El maki sin cortar, para comer con la mano.", "donde": "En el local", "isNew": true }
+  ],
+  "extras": [
+    { "id": "salsa-acevichada", "name": "Salsa acevichada", "price": 2 },
+    { "id": "salsa-tare", "name": "Salsa tare", "price": 2 },
+    { "id": "salsa-soyu", "name": "Soyu", "price": 2 },
+    { "id": "wasabi", "name": "Wasabi", "price": 2 },
+    { "id": "coulis-maracuya", "name": "Coulis de maracuyá", "price": 2 },
+    { "id": "palitos", "name": "Palitos", "price": 1.5 }
+  ],
+  "bebidas": {
+    "delivery": { "id": "gaseosa", "name": "Gaseosa", "price": 5.9 },
+    "local": [
+      { "name": "Bebidas frías", "items": [["Ice tea", 10], ["Maracuyá", 10], ["Chicha", 10], ["Limonada de hierba buena", 10], ["Aloe vera", 12], ["Agua San Mateo", 8], ["Sake o soju", 20]] },
+      { "name": "Cervezas", "items": [["Pilsen", 12], ["Cusqueña", 12], ["Corona", 12], ["Stella", 12]] },
+      { "name": "Gaseosas", "items": [["Coca Cola", 8], ["Inka Kola", 8], ["Fanta", 8], ["Sprite", 8]] },
+      { "name": "Infusiones", "items": [["Manzanilla", 8], ["Anís", 8], ["Frutos rojos", 10], ["Emoliente", 10]] }
+    ]
+  },
+  "postres": [
+    { "id": "mochis", "name": "Mochis", "text": "De matcha, vainilla o maracumango.", "donde": "En el local y en la barra libre" },
+    { "id": "helado-tempura", "name": "Helado tempura", "text": "Frito por fuera, helado por dentro.", "donde": "En el local" },
+    { "id": "cheesecake-matcha", "name": "Cheesecake de matcha", "donde": "En el local" },
+    { "id": "torta-chocolate", "name": "Torta de chocolate", "donde": "En el local" }
+  ],
+  "kids": { "id": "kids", "name": "Menú kids", "text": "Papas fritas y bocaditos de pollo con dos salsas, para los que todavía no se animan con el alga.", "donde": "En el local", "isNew": true },
+  "barraLibre": [
+    { "id": "ceviche-roll", "name": "Ceviche roll", "inside": ["Langostino empanizado", "Palta"], "outside": ["Hilos de camote", "Cevichito de pesca del día", "Togarashi"] },
+    { "id": "tartar-fry", "name": "Tartar fry", "inside": ["Palta", "Queso crema"], "outside": ["Tempura y panko", "Tartar spicy passion"] },
+    { "id": "seiji", "name": "Seiji", "inside": ["Pescado empanizado", "Palta"], "outside": ["Alga en tempura", "Mayo ahumada"] },
+    { "id": "avocado-imperial", "name": "Avocado imperial", "inside": ["Langostino empanizado", "Trucha ahumada", "Pepino japonés"], "outside": ["Palta", "Salsa imperial", "Tare"] },
+    { "id": "crispy-onions-roll", "name": "Crispy onions roll", "inside": ["Langostino empanizado", "Palta"], "outside": ["Salsa imperial", "Tare", "Cebolla crocante"] },
+    { "id": "maki-trufado", "name": "Maki trufado", "inside": ["Langostino empanizado", "Queso crema", "Palta"], "outside": ["Trucha salmonada", "Salsa trufada", "Shiso"], "isNew": true },
+    { "id": "perla-negra", "name": "Perla negra", "inside": ["Langostino empanizado", "Palta"], "outside": ["Pescado blanco", "Acevichada de ponzu"] },
+    { "id": "pulpo-parrillero", "name": "Pulpo parrillero", "inside": ["Langostino empanizado", "Palta"], "outside": ["Queso crema", "Pulpo parrillero"] },
+    { "id": "crispy-passion", "name": "Crispy passion", "inside": ["Trucha ahumada", "Queso crema", "Palta"], "outside": ["Coulis de maracuyá"] }
+  ]
+}

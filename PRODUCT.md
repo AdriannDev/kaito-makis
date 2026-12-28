@@ -35,8 +35,8 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 - Debe mostrar todas las categorías: makis (lo principal), alitas (otro de sus fuertes), gyozas, sándwich furai, ebi furai, geishas, ramen, poke, handrolls, onigiri, menú kids, postres, tragos, refrescos y barcos.
 - Cada plato se ve completo y grande, con foto del restaurante. Nada de recortes circulares ni redondeados.
 - Debe incluir los detalles para reservar barra libre y dos salidas para el delivery: el WhatsApp de cada local y Rappi.
-- La carta completa, con una imagen por producto, va en su propia página.
-- Sin compra directa en la web, al menos por ahora.
+- La carta completa vive en su propia página, `/carta/`, con una foto por producto siempre que exista una real.
+- Sin compra directa en la web, al menos por ahora. En la carta se arma un pedido que sale como mensaje de WhatsApp al local elegido; Kaito confirma el total.
 - El 3D acompaña y no bloquea: la carta, los precios y los botones funcionan sin WebGL y con `prefers-reduced-motion`.
 
 ## Brand Commitments
@@ -60,7 +60,11 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 - Horario de Surco (solo aparece en un directorio).
 - Reglas de la barra libre: precio, niños, qué va sin límite, bebida, cobro por sobras y última hora de ingreso.
 - Precios y tamaños de los barcos: la web solo invita a preguntar.
-- Los 30 sabores que anuncia la barra libre: la carta publicada trae 22.
+- Los 30 sabores de la barra libre: la carta impresa de setiembre de 2026 suma 21 de la carta y 9 que solo salen ahí.
+- El nombre de cinco makis de la barra libre en su foto: Ceviche roll, Tartar fry, Crispy onions roll, Avocado imperial y Seiji se reconocieron por sus ingredientes.
+- Precio de geishas, onigiri, ramen, poke, handrolls, postres, menú kids y cócteles, y si se piden por delivery.
+- Fotos de tres salsas de alitas, cuatro makis de la barra libre y dos postres ([lista](src/assets/carta/FUENTES.md)).
+- Tamaño de la advertencia «Tomar bebidas alcohólicas en exceso es dañino»: la Ley 28681 pide 10 % del área en los anuncios escritos.
 - Nombres de las salsas: «salsa de anguila» y «salsa oriental».
 - Si se muestran la promoción de almuerzo y las tiendas de PedidosYa y DiDi Food.
 
