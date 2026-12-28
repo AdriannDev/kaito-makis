@@ -1,0 +1,69 @@
+---
+import { soles } from '../../lib/barra';
+import { frase, precioMaki } from '../../lib/carta';
+import { enLetras, families, makis, type Family } from '../../lib/makis';
+import Plato from './Plato.astro';
+
+type Forma = 'uno' | 'tercio' | 'ancho' | 'grande' | 'fila' | 'entero';
+/** Orden y tamaño de cada familia. El que tiene la mejor foto va en grande. */
+const rejas: Record<Family, { clase?: string; orden: [string, Forma?][] }> = {
+  cevichero: { orden: [['ninja', 'grande'], ['acevichado'], ['carretillero'], ['tiradito'], ['pulpo-al-olivo']] },
+  criollo: { clase: 'junto', orden: [['a-lo-pobre', 'entero'], ['charapa', 'ancho'], ['parrillero'], ['chimi']] },
+  gratinado: { clase: 'tres', orden: [['conchita-a-la-parmesana', 'tercio'], ['haru', 'tercio'], ['pizza', 'tercio']] },
+  picante: { orden: [['kani', 'grande'], ['dragon-tartar', 'ancho'], ['imperial'], ['jalapeno']] },
+  fresco: { clase: 'espejo', orden: [['oriental', 'fila'], ['mango-roll', 'grande'], ['avocado'], ['salmon-passion'], ['california'], ['crispy']] },
+};
+/** «Criollos y parrilleros» se parte en dos anchos, como los demás títulos. */
+const titulo = (n: string) => (n.includes(' y ') ? [n.slice(0, n.indexOf(' y ') + 2), n.slice(n.indexOf(' y ') + 3)] : ['', n]);
+const maki = (id: string) => makis.find((m) => m.id === id)!;
+/** Si el restaurante agrega un maki, entra al final de su familia sin tocar esta página. */
+const orden = (f: Family) => {
+  const puestos = rejas[f].orden;
+  return [...puestos, ...makis.filter((m) => m.family === f && !puestos.some(([id]) => id === m.id)).map((m) => [m.id] as [string, Forma?])];
+};
+---
+<section class="sec makis" id="makis" aria-labelledby="makis-t">
+  <h2 id="makis-t"><span class="tight">{enLetras(makis.length)}</span> <span class="wide">makis</span></h2>
+  <p class="lead">{soles(precioMaki)} los 12 cortes de un mismo sabor.<span class="con-js"> Toca el precio y se suman a tu pedido.</span></p>
+
+  {families.map((f) => (
+    <div class:list={['familia', rejas[f.id].clase]}>
+      <header>
+        <h3>{titulo(f.name)[0] && <span class="tight">{titulo(f.name)[0]}</span>} <span class="wide">{titulo(f.name)[1]}</span></h3>
+        <p>{f.text}</p>
+      </header>
+      <ul class:list={['platos', rejas[f.id].clase]}>
+        {orden(f.id).map(([id, forma], i) => {
+          const m = maki(id);
+          return <Plato id={id} name={m.name} item={`Maki ${m.name}, 12 cortes`} text={frase(m)} nota={m.note} price={precioMaki} isNew={m.isNew} forma={forma} lleno={(forma === 'tercio' && i === 0) || undefined} nivel={4} cat="makis" en3d />;
+        })}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .makis { background: var(--nori); color: var(--arroz); }
+  h2 { --t: 10.6vw; --g: 10.6vw; --w: 5.15; }
+  .familia { margin-top: clamp(4rem, 8vw, 7.5rem); }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.75rem 3rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+  h3 { display: grid; }
+  h3 .wide { font-size: clamp(1.75rem, 4vw, 4.25rem); }
+  h3 .tight { font-size: clamp(3.25rem, 7.6vw, 8rem); }
+  header p { max-width: 26ch; font-size: 1.0625rem; line-height: 1.4; text-align: right; }
+  @media (min-width: 46.01rem) {
+    /* el título comparte la fila con su plato principal */
+    .familia.junto { position: relative; }
+    .junto header { position: absolute; width: calc(50% - 1.5rem); grid-template-columns: minmax(0, 1fr); }
+    .junto h3 .tight { font-size: clamp(5.75rem, 13.2vw, 14rem); }
+    .junto header p { margin-top: 0.75rem; text-align: left; font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+    ul.junto { grid-auto-flow: row; }
+    ul.junto > :global(.entero) { grid-column: 3 / span 2; }
+  }
+  @media (max-width: 46rem) {
+    header { grid-template-columns: minmax(0, 1fr); }
+    header p { text-align: left; max-width: 34ch; }
+    h3 .wide { font-size: min(8.2vw, 3.5rem); }
+    h3 .tight { font-size: min(15.5vw, 6.5rem); }
+  }
+</style>

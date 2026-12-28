@@ -1,0 +1,46 @@
+---
+import { locales } from '../../lib/hours';
+import { waLink } from '../../lib/whatsapp';
+import Icon from '../Icon.astro';
+import Foto from './Foto.astro';
+---
+<section class="sec pedir" id="pedir" aria-labelledby="pedir-t">
+  <div class="foto"><Foto id="cajas" sizes="(max-width: 46rem) 100vw, 44vw" /></div>
+  <div class="dato">
+    <h2 id="pedir-t"><span class="tight">¿Ya sabes</span> <span class="wide">qué pedir?</span></h2>
+    <p class="lead">Escríbele al local que te quede más cerca, para delivery o para recoger. Si prefieres pagar por la app, está en Rappi.</p>
+    <ul>
+      {locales.map((l) => (
+        <li>
+          <h3>{l.name}</h3>
+          <p>{l.address}</p>
+          <p class="estado" data-open={l.id}></p>
+          <div class="vias">
+            <a class="btn coral" href={waLink(l.phone, `Hola, Kaito ${l.name}. Quiero hacer un pedido.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+            <a class="btn line" href={l.rappi} target="_blank" rel="noopener">Rappi <Icon name="arrow" /></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pedir { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(1.5rem, 5vw, 5.5rem); align-items: center; background: var(--nori); color: var(--arroz); }
+  .foto { aspect-ratio: 4 / 5; overflow: hidden; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  h2 { --t: 9.2vw; --g: 5.5vw; --w: 9.25; }
+  .lead { max-width: 38ch; }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 3.5vw, 3rem); }
+  h3 { font: 900 clamp(1.5rem, 2.2vw, 2.2rem)/1 var(--display); font-stretch: 110%; text-transform: uppercase; }
+  li p { margin-top: 0.4rem; }
+  .estado { font-weight: 700; }
+  .estado:empty { display: none; }
+  .vias { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+
+  @media (max-width: 64rem) { ul { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 46rem) {
+    .pedir { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+    .foto { aspect-ratio: 1; margin-inline: calc(var(--pad) * -1); }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import { soles } from '../../lib/barra';
+import { carta } from '../../lib/carta';
+import { foto } from '../../lib/fotos';
+import Foto from './Foto.astro';
+import Mas from './Mas.astro';
+
+const { delivery, local } = carta.bebidas;
+const vasos = [
+  { id: 'refrescos', name: 'Refrescos', text: 'Limonada de hierba buena, maracuyá o chicha.' },
+  { id: 'coctel-rojo', name: 'Cóctel de autor' },
+  { id: 'paloma', name: 'Cóctel de autor' },
+  { id: 'coctel-azul', name: 'Cóctel de autor' },
+].map((v) => {
+  const { width, height, src } = foto(v.id)!;
+  return { ...v, width, src, forma: width / height };
+});
+---
+<section class="sec bebidas" id="bebidas" aria-labelledby="bebidas-t">
+  <h2 id="bebidas-t"><span class="tight">¿Algo</span> <span class="wide">refrescante?</span></h2>
+
+  <div class="vasos">
+    {vasos.map((v, i) => (
+      <figure style={`--f: ${v.forma}`} id={v.id} data-plato data-cat="bebidas" data-w={v.width} data-name={v.name} data-texto={v.text} data-donde="En el local">
+        <a class="foto" href={v.src} data-ver={v.id}><Foto id={v.id} sizes={i ? '(max-width: 46rem) 60vw, 23vw' : '(max-width: 46rem) 92vw, 27vw'} /><span class="sr">. Ver en grande</span></a>
+        {i === 0 && <figcaption><strong>Refrescos</strong> de la casa</figcaption>}
+        {i === 1 && <figcaption><strong>Cócteles de autor</strong>, en la barra del local</figcaption>}
+      </figure>
+    ))}
+  </div>
+
+  <div class="listas">
+    {local.map((g) => (
+      <div>
+        <h3>{g.name}</h3>
+        <ul>{g.items.map(([n, p]) => <li><span>{n}</span> <span class="num">{soles(p)}</span></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="casa">
+    <p>Esos son los precios en el local. Para tu casa, suma una {delivery.name.toLowerCase()} a tu pedido.</p>
+    <Mas {...delivery} />
+  </div>
+  <p class="aviso">Tomar bebidas alcohólicas en exceso es dañino</p>
+</section>
+
+<style>
+  .bebidas { background: var(--nori); color: var(--arroz); }
+  h2 { --t: 12vw; --g: 6.7vw; --w: 12.35; }
+
+  /* cada vaso entero: el ancho sale de la forma de su foto y todos quedan igual de altos */
+  .vasos { display: flex; gap: clamp(0.75rem, 1.5vw, 1.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  figure { flex: var(--f) 1 0; min-width: 0; margin: 0; }
+  .foto { position: relative; display: block; aspect-ratio: var(--f); overflow: hidden; border-radius: 0; }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--out); }
+  .foto:hover :global(img) { scale: 1.05; }
+  figcaption { margin-top: 0.9rem; font-size: 1.0625rem; white-space: nowrap; }
+  figcaption strong { font: 900 clamp(1.375rem, 2vw, 2rem)/1 var(--display); font-stretch: 70%; text-transform: uppercase; }
+
+  .listas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 3.25rem); margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+  h3 { font: 900 1.375rem/1 var(--display); font-stretch: 130%; text-transform: uppercase; }
+  .listas ul { margin-top: 1rem; }
+  .listas li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 2px solid var(--nori-2); line-height: 1.3; }
+  .aviso { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1.25rem; border-top: 2px solid var(--nori-2); font: 800 clamp(1.125rem, 2.35vw, 2.5rem)/1.1 var(--display); font-stretch: 100%; text-transform: uppercase; text-wrap: balance; }
+  .casa { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.5rem; font-size: 1.0625rem; }
+
+  @media (max-width: 70rem) { .listas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 46rem) {
+    .vasos { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+    .vasos::-webkit-scrollbar { display: none; }
+    figure { flex: none; width: calc(22rem * var(--f)); max-width: 84vw; scroll-snap-align: start; }
+    figcaption { white-space: normal; }
+  }
+  @media (max-width: 34rem) { .listas { grid-template-columns: minmax(0, 1fr); } }
+</style>

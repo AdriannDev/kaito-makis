@@ -1,0 +1,64 @@
+---
+import { barra, soles } from '../../lib/barra';
+import { carta, frase, pocos } from '../../lib/carta';
+import { foto } from '../../lib/fotos';
+import { seccion } from '../../lib/ruta';
+import Icon from '../Icon.astro';
+import Plato from './Plato.astro';
+
+const PRIMERO = 'tartar-fry';
+const con = carta.barraLibre.filter((m) => foto(m.id)).sort((a, b) => Number(b.id === PRIMERO) - Number(a.id === PRIMERO));
+const sin = carta.barraLibre.filter((m) => !con.includes(m));
+---
+<section class="sec libre" id="barra-libre" aria-labelledby="libre-t">
+  <h2 id="libre-t"><span class="tight">Solo salen en la</span> <span class="wide">barra libre</span></h2>
+  <div class="trato">
+    <p class="lead">Estos {pocos(carta.barraLibre.length)} makis no se piden sueltos. Entran con los demás, las alitas y las gyozas en {pocos(barra.hours)} horas de barra libre.</p>
+    <p class="precio num"><strong>{soles(barra.price.weekday)}</strong> de lunes a jueves</p>
+    <p class="precio num"><strong>{soles(barra.price.weekend)}</strong> de viernes a domingo y feriados</p>
+    <a class="btn dark" href={seccion('reserva', Astro.url.pathname)}>Reservar <Icon name="arrow" /></a>
+  </div>
+
+  <ul class="platos">
+    {con.map((m, i) => <Plato id={m.id} name={m.name} text={frase(m)} donde="Solo en la barra libre" isNew={m.isNew} forma={i ? 'uno' : 'grande'} cat="barra-libre" />)}
+  </ul>
+  <ul class="letra">
+    {sin.map((m) => (
+      <li>
+        <h3>{m.name}{m.isNew && <> <span>Nuevo</span></>}</h3>
+        <p>{frase(m)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .libre { background: var(--coral); color: var(--nori); }
+  h2 { --t: 9.4vw; --g: 8.9vw; --w: 10.3; --tm: 17.8vw; }
+  .trato { display: grid; grid-template-columns: minmax(0, 5fr) auto auto 1fr; align-items: start; gap: 1.5rem clamp(1.5rem, 3.5vw, 4rem); margin-top: 2rem; }
+  .trato .lead { max-width: 36ch; }
+  .trato .btn { justify-self: end; }
+  .precio { display: grid; gap: 0.3rem; max-width: 12rem; line-height: 1.3; }
+  .precio strong { font: 900 clamp(2.5rem, 4.6vw, 5rem)/0.85 var(--display); font-stretch: 60%; white-space: nowrap; }
+  .platos { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .libre :global(.donde) { display: none; }
+
+  .letra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(0.75rem, 1.5vw, 1.5rem); margin-top: clamp(3rem, 5vw, 4.5rem); }
+  .letra li { border-top: 6px solid var(--nori); padding-top: 1.1rem; }
+  h3 { font: 900 clamp(1.75rem, 3vw, 3.25rem)/0.9 var(--display); font-stretch: 56%; text-transform: uppercase; }
+  h3 span { display: inline-block; padding: 0.3em 0.65em; border-radius: 99px; background: var(--nori); color: var(--arroz); font-size: 0.875rem; line-height: 1; vertical-align: 0.5em; font-stretch: 100%; text-transform: none; }
+  .letra p { margin-top: 0.65rem; font-size: 1rem; line-height: 1.45; max-width: 34ch; }
+  .libre :global(.plato .nuevo) { background: var(--nori); color: var(--arroz); }
+  .libre :global(.plato .texto) { font-size: 1rem; font-weight: 500; }
+  .letra p, .precio { font-weight: 500; }
+
+  @media (max-width: 70rem) {
+    .trato { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trato .lead, .trato .btn { grid-column: 1 / -1; justify-self: start; }
+    .letra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 34rem) {
+    .letra { grid-template-columns: minmax(0, 1fr); }
+    .trato .btn { width: 100%; justify-content: space-between; }
+  }
+</style>

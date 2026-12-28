@@ -1,0 +1,88 @@
+---
+import { soles } from '../../lib/barra';
+import { mayuscula, mesa } from '../../lib/carta';
+import { seccion } from '../../lib/ruta';
+import Icon from '../Icon.astro';
+import Foto from './Foto.astro';
+import Mas from './Mas.astro';
+
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<section class="sec combos" id="combos" aria-labelledby="combos-t">
+  <h2 id="combos-t"><span class="tight">Para la</span> <span class="wide">mesa</span></h2>
+  <p class="lead">De {mesa[0].cortes} a {mesa.at(-1)!.cortes} cortes. Tú eliges los sabores y los escribes al hacer tu pedido.</p>
+
+  <ul>
+    {mesa.map((c) => (
+      <li class:list={['combo', { mayor: c === mesa.at(-1) }]} id={c.id}>
+        <div class="foto"><Foto id={c.id} sizes={c === mesa.at(-1) ? '(max-width: 46rem) 100vw, 54vw' : '(max-width: 46rem) 41vw, 31vw'} widths={[280, 400, 540, 774]} /></div>
+        <div class="dato">
+          <h3><strong class="tight num">{c.cortes}</strong> <span>cortes</span></h3>
+          <p class="texto">{mayuscula(c.sabores)}{c.ahorro > 0 && <>, y te ahorras <span class="num">{soles(c.ahorro)}</span></>}.</p>
+          <ul class="opciones">
+            <li><span>Solos</span> <Mas id={c.id} name={`${c.cortes} cortes de maki`} price={c.price} /></li>
+            {c.plus.map((p) => <li><span>Con {p.with}</span> <Mas id={`${c.id}-${slug(p.with)}`} name={`${c.cortes} cortes de maki con ${p.with}`} price={p.price} /></li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="barco">
+    <div class="foto"><Foto id="barco" sizes="(max-width: 46rem) 100vw, 40vw" /></div>
+    <div>
+      <h3 class="wide">¿Son muchos?</h3>
+      <p class="lead">Para un cumpleaños o la oficina, Kaito sirve los makis en barcos de madera.</p>
+      <a class="btn dark" href={seccion('barcos', Astro.url.pathname)}>Ver los barcos <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .combos { background: var(--arroz); color: var(--nori); }
+  h2 { --t: 12.8vw; --g: 12.8vw; --w: 4.55; }
+  .combos > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 5rem) clamp(1rem, 2.4vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .combo { display: grid; grid-template-rows: auto 1fr; }
+  .combo .foto { overflow: hidden; aspect-ratio: 1; }
+  .combo .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .combo .dato { display: grid; align-content: start; gap: 0.65rem; padding-top: 1.1rem; }
+  .combo h3 { display: flex; align-items: baseline; gap: 0.75rem; font: 900 clamp(1.25rem, 2.1vw, 2.1rem)/1 var(--display); font-stretch: 140%; text-transform: uppercase; }
+  .combo strong { font-size: clamp(4.5rem, 9.5vw, 10rem); line-height: 0.8; }
+  .texto { font-size: 1.0625rem; font-weight: 500; }
+  .opciones { border-top: 2px solid var(--nori); margin-top: 0.5rem; }
+  .opciones li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 2px solid var(--arroz-2); }
+  .opciones span:first-child { line-height: 1.3; }
+
+  .mayor { grid-column: 1 / -1; grid-template: auto / minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: clamp(1.5rem, 4vw, 4.5rem); }
+  .mayor .foto { aspect-ratio: 1.35; }
+  .mayor .dato { padding: 0; gap: 1rem; }
+  .mayor strong { font-size: clamp(6rem, 20vw, 21rem); }
+  .mayor .texto { font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+
+  .barco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(1.5rem, 5vw, 5.5rem); align-items: center; margin-top: var(--gap); }
+  .barco .foto { aspect-ratio: 1.15; overflow: hidden; }
+  .barco .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .barco h3 { font-size: clamp(1.9rem, 4.6vw, 5rem); }
+  .barco .lead { margin-top: 1rem; }
+  .barco .btn { margin-top: 1.75rem; }
+
+  /* tres columnas angostas: el precio baja a su propia línea */
+  @media (min-width: 46.01rem) and (max-width: 70rem) {
+    .combo:not(.mayor) .opciones li { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.85rem 0 1rem; }
+  }
+  @media (max-width: 46rem) {
+    .combos > ul { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+    .combo:not(.mayor) { grid-template: auto / minmax(0, 4fr) minmax(0, 5fr); gap: 0 1rem; align-items: start; }
+    .combo:not(.mayor) .dato { display: contents; }
+    .combo:not(.mayor) .foto { grid-area: 1 / 1 / 3 / 2; }
+    .combo:not(.mayor) h3 { flex-direction: column; gap: 0.35rem; align-self: end; }
+    .combo:not(.mayor) strong { font-size: 5.5rem; }
+    .combo:not(.mayor) .texto { margin-top: 0.6rem; align-self: start; font-size: 1rem; line-height: 1.35; }
+    .combo:not(.mayor) .opciones { grid-column: 1 / -1; margin-top: 1rem; }
+    .mayor { grid-template: auto auto / minmax(0, 1fr); row-gap: 1.25rem; }
+    .mayor .foto { aspect-ratio: 1.1; margin-inline: calc(var(--pad) * -1); }
+    .mayor strong { font-size: 40vw; }
+    .barco { grid-template-columns: minmax(0, 1fr); }
+    .barco .foto { margin-inline: calc(var(--pad) * -1); }
+  }
+</style>

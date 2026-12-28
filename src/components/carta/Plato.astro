@@ -1,0 +1,96 @@
+---
+import { foto } from '../../lib/fotos';
+import Foto from './Foto.astro';
+import Mas from './Mas.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  text?: string;
+  /** Frase de la casa que solo se lee en el visor. */
+  nota?: string;
+  price?: number;
+  /** Nombre con el que viaja en el pedido, si es distinto. */
+  item?: string;
+  donde?: string;
+  isNew?: boolean;
+  /** Cuánto ocupa en la rejilla: un cuarto, un tercio (cuadrado o alto), dos a lo ancho (recortado o entero), dos por dos o la fila completa. */
+  forma?: 'uno' | 'tercio' | 'alto' | 'ancho' | 'entero' | 'grande' | 'fila';
+  /** En el celular va de borde a borde. Los que ya son grandes, siempre. */
+  lleno?: boolean;
+  /** Nivel del título, según lo que tiene encima. */
+  nivel?: 3 | 4;
+  cat: string;
+  /** Lleva al mismo maki en el visor 3D de la portada. */
+  en3d?: boolean;
+}
+const { id, name, text, nota, price, item, donde, isNew, forma = 'uno', lleno = !['uno', 'tercio', 'alto'].includes(forma), nivel = 3, cat, en3d } = Astro.props;
+const Nombre = `h${nivel}` as 'h3' | 'h4';
+const photo = foto(id)!;
+const ancho = { uno: 23, tercio: 31, alto: 31, ancho: 47, entero: 47, grande: 47, fila: 57 }[forma];
+const sizes = `(max-width: 46rem) ${lleno ? 100 : 45}vw, ${ancho}vw`;
+---
+<li class:list={['plato', forma, { lleno }]} id={id} data-plato data-cat={cat} data-3d={en3d} data-nota={nota} data-w={photo.width}>
+  <a class="foto" href={photo.src} data-ver={id} style={forma === 'entero' && `aspect-ratio: ${photo.width / photo.height}`}><Foto id={id} sizes={sizes} /><span class="sr">. Ver {name} en grande</span></a>
+  <div class="dato">
+    <Nombre class="nombre">{name}{isNew && <> <span class="nuevo">Nuevo</span></>}</Nombre>
+    {text && <p class="texto">{text}</p>}
+    {price ? <Mas id={id} name={item ?? name} price={price} label={name} /> : <p class="donde">{donde}</p>}
+  </div>
+</li>
+
+<style is:global>
+  .platos { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 3.2vw, 3.25rem) clamp(0.75rem, 1.5vw, 1.5rem); }
+  .platos.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .plato { display: grid; grid-template-rows: auto 1fr; min-width: 0; scroll-margin-top: 9rem; }
+  .plato .foto { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0; }
+  .plato .foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--out); }
+  .plato .foto:hover img { scale: 1.06; }
+  .plato .dato { display: grid; justify-items: start; align-content: start; gap: 0.55rem; padding-top: 0.9rem; }
+  .plato .nombre { font: 900 clamp(1.375rem, 2vw, 2rem)/1 var(--display); font-stretch: 70%; text-transform: uppercase; transition: font-stretch 0.4s var(--out); }
+  .plato:hover .nombre { font-stretch: 96%; }
+  .plato .texto { font-size: 0.9375rem; line-height: 1.45; max-width: 40ch; }
+  .plato .mas { margin-top: 0.15rem; }
+  .plato .donde { font: 800 0.875rem/1.2 var(--display); font-stretch: 100%; }
+  .plato .nuevo { display: inline-block; padding: 0.3em 0.65em; border-radius: 99px; background: var(--coral); color: var(--nori); font-size: 0.875rem; line-height: 1; vertical-align: 0.35em; font-stretch: 100%; text-transform: none; }
+
+  .plato.alto .foto { aspect-ratio: 4 / 5; }
+  @media (min-width: 70.01rem) { .platos.espejo > .plato.grande { grid-column: 3 / span 2; } }
+  .plato:is(.ancho, .entero) { grid-column: span 2; }
+  .plato.ancho .foto { aspect-ratio: 1.6; }
+  .plato.grande { grid-column: span 2; grid-row: span 2; grid-template-rows: minmax(0, 1fr) auto; }
+  .plato.grande .foto { aspect-ratio: auto; height: 100%; }
+  .plato.grande .foto img { position: absolute; inset: 0; }
+  .plato:is(.grande, .entero, .fila) .nombre { font-size: clamp(2.25rem, 4.4vw, 4.75rem); line-height: 0.9; font-stretch: 58%; }
+  .plato:is(.grande, .entero, .fila):hover .nombre { font-stretch: 72%; }
+  .plato:is(.grande, .entero) .dato { padding-top: 1.35rem; }
+  .plato.fila { grid-column: 1 / -1; grid-template: minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 4fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: center; }
+  .plato.fila .foto { aspect-ratio: 1.35; }
+  .plato.fila .dato { gap: 1rem; padding-top: 0; }
+  .plato.fila .texto { font-size: 1.0625rem; }
+
+  /* en tablet, el plato grande toma la fila entera para verse completo y los demás van de a cuatro debajo */
+  @media (min-width: 46.01rem) and (max-width: 70rem) {
+    .plato.grande { grid-column: 1 / -1; grid-row: auto; grid-template: minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 4fr); gap: clamp(1.25rem, 4vw, 4rem); align-items: center; }
+    .plato.grande .foto { aspect-ratio: 1; height: auto; }
+    .plato.grande .dato { gap: 1rem; padding-top: 0; }
+    .plato.grande .texto { font-size: 1.0625rem; }
+    .plato:is(.grande, .fila) .nombre { font-size: 6.4vw; }
+    /* el que va después de otra fila, al revés */
+    .platos.espejo > .plato.grande { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+    .platos.espejo > .plato.grande .foto { order: 1; }
+  }
+
+  @media (max-width: 46rem) {
+    .platos, .platos.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.75rem; }
+    .plato { scroll-margin-top: 5rem; }
+    /* de borde a borde: en el celular el plato grande ocupa toda la pantalla */
+    .plato.lleno { grid-column: 1 / -1; grid-row: auto; }
+    .plato.lleno .foto { margin-inline: calc(var(--pad) * -1); }
+    .plato.lleno:not(.alto) .foto { aspect-ratio: 1; height: auto; }
+    .plato.lleno .nombre { font-size: clamp(2.25rem, 11vw, 3.5rem); font-stretch: 62%; }
+    .plato.fila { grid-template: none; gap: 0; }
+    .plato.fila .dato { padding-top: 0.9rem; gap: 0.55rem; }
+  }
+</style>
