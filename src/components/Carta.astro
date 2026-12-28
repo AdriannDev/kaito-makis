@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { families, makis } from '../lib/makis';
+import combos from '../data/combos.json';
+import { soles } from '../lib/barra';
+import { enLetras, families, makis } from '../lib/makis';
 import { ruta } from '../lib/ruta';
 import crocante from '../assets/fotos/crocante.jpg';
 import hilos from '../assets/fotos/hilos.jpg';
@@ -8,6 +10,7 @@ import fuego from '../assets/fotos/fuego.jpg';
 import kani from '../assets/fotos/kani.jpg';
 import oriental from '../assets/fotos/oriental.jpg';
 
+const cuantos = enLetras(makis.length);
 const fotos = {
   cevichero: { src: crocante, alt: 'Makis con salsa cremosa y chicharrón crocante encima, en plato de piedra clara', at: '45% 40%' },
   criollo: { src: hilos, alt: 'Makis con lomo y plátano, salsa verde e hilos de camote encima', at: '40% 50%' },
@@ -18,9 +21,9 @@ const fotos = {
 ---
 <section class="carta solid" id="carta" aria-labelledby="carta-t">
   <header>
-    <h2 id="carta-t" class="wide">Veintidós makis</h2>
+    <h2 id="carta-t" class="wide">{cuantos[0].toUpperCase() + cuantos.slice(1)} makis</h2>
     <div>
-      <p class="precio"><strong class="tight num">S/ 28</strong> <span>los 12 cortes, el que elijas</span></p>
+      <p class="precio"><strong class="tight num">{soles(combos[0].price)}</strong> <span>los {combos[0].cortes} cortes, el que elijas</span></p>
       <p class="pista">Toca uno para verlo de cerca<span>, girarlo y desarmarlo</span>.</p>
     </div>
   </header>

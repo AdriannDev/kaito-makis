@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import display from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
 import body from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+import combos from '../data/combos.json';
+import { soles } from '../lib/barra';
 import { locales } from '../lib/hours';
 import { ruta } from '../lib/ruta';
 
@@ -21,7 +23,7 @@ const ld = {
     image: url && image,
     telephone: l.phone,
     servesCuisine: ['Sushi', 'Nikkei', 'Japonesa', 'Peruana'],
-    priceRange: 'S/ 28 a S/ 135',
+    priceRange: `${soles(combos[0].price)} a ${soles(combos[combos.length - 1].price)}`,
     acceptsReservations: true,
     hasMenu: url && `${url}#makis`,
     hasMap: l.maps,

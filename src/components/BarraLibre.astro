@@ -16,6 +16,7 @@ const platos = Object.entries(barra.carta) as [Dish, (typeof barra.carta)['alita
 const inicio = Object.fromEntries(platos.map(([k, v]) => [k, v.start])) as Record<Dish, number>;
 const s = barraScore(inicio, dias[abre].price);
 const filas = cortes.max / 12;
+const duracion = ['', 'Una hora', 'Dos horas', 'Tres horas', 'Cuatro horas'][barra.hours] ?? `${barra.hours} horas`;
 /** Cinco rollos de doce: cada fila es un sabor. */
 const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'];
 ---
@@ -25,7 +26,7 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
   <div class="intro">
     <h2 id="libre-t" class="wide">Barra libre: come todo lo que quieras</h2>
     <div>
-      <p class="lead">Tres horas, un solo precio y la barra abierta: {barra.includes.slice(0, -1).join(', ').toLowerCase()} y {barra.includes.at(-1)!.toLowerCase()}.</p>
+      <p class="lead">{duracion}, un solo precio y la barra abierta: {barra.includes.slice(0, -1).join(', ').toLowerCase()} y {barra.includes.at(-1)!.toLowerCase()}.</p>
       <p class="regla">Pide lo que vas a comer. Lo que sobre se cobra: S/ {barra.leftovers.maki} por corte o alita y S/ {barra.leftovers.sandwich} por sándwich.</p>
     </div>
   </div>

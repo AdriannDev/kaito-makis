@@ -52,7 +52,11 @@ const TOP_COLOR: Record<string, string> = {
 const BIG = new Set(['camote', 'wantan', 'pota', 'calamar', 'chalaquita', 'kani', 'jalapeno', 'tartar']);
 type Dot = [x: number, y: number, r: number];
 const HEAP: Dot[] = [[-0.34, 0.02, 0.17], [0.3, 0.03, 0.18], [0, -0.1, 0.22], [-0.16, -0.24, 0.13], [0.17, -0.25, 0.13]];
-const SPRINKLE: Dot[] = [[-0.42, 0.12, 0.055], [-0.14, -0.03, 0.06], [0.16, -0.01, 0.055], [0.44, 0.13, 0.06]];
+/** Dos repartos sobre el lomo: el segundo topping suelto cae entre los puntos del primero. */
+const SPRINKLE: Dot[][] = [
+  [[-0.42, 0.12, 0.055], [-0.14, -0.03, 0.06], [0.16, -0.01, 0.055], [0.44, 0.13, 0.06]],
+  [[-0.57, 0.24, 0.05], [-0.28, 0.03, 0.055], [0.01, -0.04, 0.055], [0.3, 0.04, 0.05], [0.58, 0.25, 0.05]],
+];
 const COAT = [[-0.62, 0.42], [-0.2, 0.09], [0.28, 0.12], [0.68, 0.5], [0.84, 1.2], [-0.8, 1.1], [0.88, 1.9], [-0.9, 1.85], [-0.3, 2.53], [0.35, 2.52]];
 
 /** Lámina que abraza el lomo: `depth` es cuánto baja por los costados. */
@@ -101,13 +105,14 @@ export function cutArt(m: Maki) {
     if (second) over.push(cap(0.7, 0.08, second, 0, -up - 0.08));
     up += 0.12;
   }
+  let loose = 0;
   for (const t of m.toppers) {
     const c = TOP_COLOR[t];
     if (t === 'sesame-coat') {
       for (const [x, y] of COAT) over.push(`<circle cx="${x}" cy="${y}" r=".055" fill="${c}"/>`);
       continue;
     }
-    for (const [x, y, r] of BIG.has(t) ? HEAP : SPRINKLE) over.push(`<circle cx="${n(x)}" cy="${n(y - up)}" r="${n(r)}" fill="${c}"/>`);
+    for (const [x, y, r] of BIG.has(t) ? HEAP : SPRINKLE[loose++ % 2]) over.push(`<circle cx="${n(x)}" cy="${n(y - up)}" r="${n(r)}" fill="${c}"/>`);
   }
   const rice = m.skin ? '#e3a043' : '#fffaf0';
   const inner = m.skin ? `<path d="${arch(0.1)}" fill="#fffaf0"/>` : '';

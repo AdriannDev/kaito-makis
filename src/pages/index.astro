@@ -13,10 +13,13 @@ import Locales from '../components/Locales.astro';
 import Makis from '../components/Makis.astro';
 import Reserva from '../components/Reserva.astro';
 import Rollo from '../components/Rollo.astro';
+import combos from '../data/combos.json';
+import { barra } from '../lib/barra';
+import { makis } from '../lib/makis';
 ---
 <Base
   title="KAI-TO | Makis, alitas y barra libre en Miraflores y Surco"
-  description="Barra fusión asiático peruana: 22 makis de 12 cortes, alitas, gyozas, sándwich furai y barra libre de 3 horas. Reserva por WhatsApp o pide por Rappi."
+  description={`Barra fusión asiático-peruana: ${makis.length} makis de ${combos[0].cortes} cortes, alitas, gyozas, sándwich furai y barra libre de ${barra.hours} horas. Reserva por WhatsApp o pide por Rappi.`}
 >
   <CutSprite />
   <Header />

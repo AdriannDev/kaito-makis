@@ -29,3 +29,15 @@ export const families: { id: Family; name: string; text: string }[] = [
   { id: 'picante', name: 'Picantes', text: 'Spicy, rocoto, togarashi y jalapeño.' },
   { id: 'fresco', name: 'Frescos y crocantes', text: 'Palta, mango, maracuyá y crocante.' },
 ];
+
+const DECENAS = ['treinta', 'cuarenta', 'cincuenta'];
+const UNIDADES = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+const VEINTI = ['veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+
+/** Cantidad en letras, como va delante de «makis». Fuera de 20 a 59 devuelve la cifra. */
+export function enLetras(n: number) {
+  if (n < 20 || n > 59) return String(n);
+  if (n < 30) return VEINTI[n - 20];
+  const u = n % 10;
+  return DECENAS[Math.floor(n / 10) - 3] + (u ? ` y ${UNIDADES[u]}` : '');
+}
