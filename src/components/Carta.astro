@@ -39,7 +39,7 @@ const fotos = {
             <li>
               <a href="#makis" data-ver={m.id}>
                 <span class="t" style={`background: var(--${m.field})`}><img src={ruta(`quietos/mini/${m.id}.webp`)} alt="" width="224" height="252" loading="lazy" /></span>
-                <span class="n">{m.name}{m.isNew && <em>Nuevo</em>}</span>
+                <span class:list={['n', { largo: m.name.length > 16 }]}>{m.name}{m.isNew && <em>Nuevo</em>}</span>
                 <span class="i"><b>Por dentro</b> {m.inside.join(', ').toLowerCase()}</span>
                 <span class="i"><b>Por fuera</b> {m.outside.join(', ').toLowerCase()}</span>
               </a>
@@ -67,7 +67,7 @@ const fotos = {
   h3 { font-size: clamp(1.5rem, 3vw, 2.75rem); }
   .lista > p { margin-top: 0.6rem; font-size: 1.125rem; }
 
-  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 1rem; margin: 1.5rem -0.75rem 0; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0.25rem 1rem; margin: 1.5rem -0.75rem 0; }
   a {
     display: grid; grid-template: auto auto 1fr / 6.25rem 1fr; column-gap: 1.1rem; align-content: start; height: 100%; padding: 0.75rem;
     text-decoration: none; border-radius: 1.25rem; transition: background 0.3s var(--out);
@@ -84,7 +84,9 @@ const fotos = {
   .i b { font-weight: 800; }
   a:hover, a:focus-visible { background: var(--arroz-2); }
   a:hover img, a:focus-visible img { scale: 1.12; }
-  @media (min-width: 52rem) { a:hover .n, a:focus-visible .n { font-stretch: 100%; } }
+  /* un nombre largo pasa a dos líneas y no se ensancha: taparía al vecino */
+  .n.largo { white-space: normal; }
+  @media (min-width: 52rem) { a:is(:hover, :focus-visible) .n:not(.largo) { font-stretch: 100%; } }
 
   @media (max-width: 52rem) {
     header { grid-template-columns: minmax(0, 1fr); }
