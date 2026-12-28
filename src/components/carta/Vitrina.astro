@@ -33,6 +33,8 @@ import Icon from '../Icon.astro';
   .vitrina .cinta::-webkit-scrollbar { display: none; }
 
   .lamina {
+    /* las que no se ven no se dibujan: la vitrina abre rápido también en un celular lento */
+    content-visibility: auto;
     flex: none; width: 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always;
     display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); align-items: center; gap: clamp(1.5rem, 4vw, 5rem);
     padding: 5.5rem var(--pad); overflow-y: auto; perspective: 80rem;

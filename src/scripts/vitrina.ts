@@ -1,5 +1,5 @@
 import { ruta } from '../lib/ruta';
-import { rotular } from './letrero';
+import { medir, rotular } from './letrero';
 
 /** Los platos en grande, uno tras otro en una cinta. Se arma con lo que ya dice cada plato de la página. */
 export function vitrina(pintar: () => void) {
@@ -19,7 +19,9 @@ export function vitrina(pintar: () => void) {
   if (history.state?.vitrina) history.replaceState(null, '');
 
   const armar = () => {
-    laminas = platos.map((p) => {
+    const nombres = platos.map((p) => (p.dataset.name ?? p.querySelector('h2, h3, h4')!.firstChild!.textContent!).trim());
+    medir(nombres);
+    laminas = platos.map((p, i) => {
       const l = (molde.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
       const di = (s: string, texto?: string | null) => (l.querySelector(s)!.textContent = texto?.trim() ?? '');
       const foto = p.querySelector('img')!.cloneNode() as HTMLImageElement;
@@ -28,9 +30,7 @@ export function vitrina(pintar: () => void) {
       foto.style.objectPosition = '';
       l.style.setProperty('--w', p.dataset.w!);
       l.querySelector('.marco')!.append(foto);
-      const titulo = p.querySelector('h2, h3, h4');
-      const nombre = (p.dataset.name ?? titulo!.firstChild!.textContent!).trim();
-      rotular(l.querySelector('h2')!, nombre, { uno: 0.27, dos: 0.23 });
+      rotular(l.querySelector('h2')!, nombres[i], { uno: 0.27, dos: 0.23 });
       di('.nota', p.dataset.nota);
       di('.texto', p.dataset.texto ?? p.querySelector('.texto')?.textContent);
       di('.donde', p.dataset.donde ?? p.querySelector('.donde')?.textContent);
