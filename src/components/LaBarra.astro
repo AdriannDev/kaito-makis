@@ -26,6 +26,7 @@ const lista = new Intl.ListFormat('es', { type: 'conjunction' }).format(sinFoto)
       <h3 class="tight">Alitas</h3>
       <p class="lead">{total[0].toUpperCase() + total.slice(1)} salsas para pedir otra ronda. Estas {cuantas(conFoto.length)} ya posaron; también hay {lista}.</p>
       <ul class="precios num">{alitas.prices.map((p) => <li><strong class="tight">{p.units}</strong> {soles(p.price)}</li>)}</ul>
+      {hayCarta && <a class="btn" href={ruta('carta/#alitas')}>Ver las {total} salsas <Icon name="arrow" /></a>}
     </div>
   </div>
   <Tira items={conFoto} fila={3} as="h4" />
@@ -49,6 +50,7 @@ const lista = new Intl.ListFormat('es', { type: 'conjunction' }).format(sinFoto)
   .precios { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-top: 1.75rem; font-weight: 700; font-size: 1.125rem; }
   .precios li { display: flex; align-items: baseline; gap: 0.5rem; }
   .precios strong { font-size: clamp(2.75rem, 5vw, 5rem); color: var(--coral); }
+  .texto .btn { margin-top: 1.75rem; }
   .alitas + :global(.tira) { margin-top: 6px; }
   .fila { margin-top: clamp(3.5rem, 7vw, 6.5rem); }
   .barra > .btn { margin: clamp(2.5rem, 5vw, 4.5rem) var(--pad) 0; }
