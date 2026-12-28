@@ -50,7 +50,7 @@ import Icon from './Icon.astro';
     --gx: 57vw;
     --gy: calc(1000 * var(--u));
     position: relative; min-height: 100svh; display: flex; align-items: center;
-    padding: 6rem var(--pad) 3.5rem; overflow-x: clip;
+    padding: 5.5rem var(--pad) 2.5rem; overflow-x: clip;
     border-bottom: 12px solid var(--arroz);
   }
   .arte { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
@@ -74,9 +74,10 @@ import Icon from './Icon.astro';
   h1 .tight { font-size: 0.19em; }
   h1 .a { font-size: 0.236em; margin: 0.06em 0 0 -0.055em; }
   h1 .b { font-size: 0.0935em; margin: 0.12em 0 0 -0.02em; }
-  .lead { margin-top: 1.5rem; max-width: 30ch; }
-  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .hoy { display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; margin-top: 1.75rem; font-size: 0.9375rem; }
+  .copy { --aire: clamp(0.75rem, 2.4vh, 1.75rem); }
+  .lead { margin-top: var(--aire); max-width: 30ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--aire); }
+  .hoy { display: grid; justify-items: start; margin-top: var(--aire); font-size: 0.9375rem; }
   .hoy a { text-decoration: none; display: block; padding-block: 0.35rem; }
   .hoy a:hover span { text-decoration: underline; }
   .hoy strong { font-weight: 700; margin-right: 0.35em; }
@@ -96,7 +97,7 @@ import Icon from './Icon.astro';
   @keyframes abrir { from { font-stretch: 50%; } to { font-stretch: 150%; } }
   @keyframes baja { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
 
-  @media (max-width: 52rem) {
+  @media (max-aspect-ratio: 1) {
     .hero {
       --u: min(50svh / 1430, 100vw / 1130);
       --gx: 40vw;
@@ -110,7 +111,7 @@ import Icon from './Icon.astro';
     .lead { margin-top: 1rem; }
     .cta { margin-top: 1.25rem; flex-wrap: nowrap; gap: 0.5rem; }
     .cta .btn { flex: 1 1 auto; padding-inline: 0.8rem; font-size: 0.9375rem; font-stretch: 88%; }
-    .hoy { margin-top: 1rem; font-size: 0.875rem; gap: 0 1.25rem; }
+    .hoy { margin-top: 1rem; font-size: 0.875rem; }
     .abre { display: none; }
   }
 </style>

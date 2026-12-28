@@ -127,6 +127,8 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
   .total strong { font-weight: 800; }
   .total .veredicto { display: block; margin-top: 0.8rem; font-size: clamp(2.6rem, 4.6vw, 4.6rem); color: var(--aji); }
 
+  :global(html:not(.js)) .cuenta { display: none; }
+
   @media (max-width: 52rem) {
     .intro, .cuenta { grid-template-columns: 1fr; }
     .dias { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 7.1rem; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; scroll-snap-type: x proximity; }

@@ -94,6 +94,11 @@ describe('reserva por WhatsApp', () => {
     expect(t).toContain('Quiero reservar una mesa en Miraflores.');
     expect(t).toContain('Nota: Es un cumpleaños');
   });
+  it('marca lo que falta mientras se llena', () => {
+    const t = reservaMessage({ ...base, name: ' ', time: '' });
+    expect(t).toContain('Nombre: …');
+    expect(t).toContain('Hora: …');
+  });
   it('arma el enlace con el teléfono limpio y el texto escapado', () => {
     expect(waLink(miraflores.phone, 'Hola & chau')).toBe('https://wa.me/51971198719?text=Hola%20%26%20chau');
   });

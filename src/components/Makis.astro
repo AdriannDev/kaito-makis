@@ -64,7 +64,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   }
   .visor[data-tone='rice'] { color: var(--arroz); }
   .nombre {
-    position: absolute; z-index: 1; left: 50%; top: clamp(4.5rem, 11vh, 7rem); width: calc(100% - 2 * var(--pad)); translate: -50% 0;
+    position: absolute; z-index: 1; left: 50%; top: clamp(5.25rem, 11vh, 7rem); width: calc(100% - 2 * var(--pad)); translate: -50% 0;
     font-family: var(--display); font-weight: 900; font-size: calc(var(--fd) * (100vw - 2 * var(--pad))); font-stretch: var(--wd);
     line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; text-align: center;
     transition: font-stretch 0.8s var(--out), font-size 0.8s var(--out), opacity 0.5s var(--out);
@@ -88,7 +88,7 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   }
   .redondo:hover { background: var(--nori); color: var(--arroz); border-color: var(--nori); }
   .redondo :global(svg) { width: 1.4rem; }
-  .desarmar { min-width: 11.5rem; }
+  .desarmar { min-width: min(11.5rem, 47vw); }
   .desarmar[aria-pressed='true'] { --b: var(--arroz); --t: var(--nori); }
 
   .cortes {
@@ -107,7 +107,11 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   .cortes button[aria-pressed='true'] { background: var(--nori); }
   .cortes button[aria-pressed='true'] :global(svg) { transform: scale(1.06); }
 
-  .rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  /* girar y desarmar solo existen con la escena 3D; elegir sabor, con JavaScript */
+  :global(html:not(.js-3d)) :is(.desarmar, .plato) { display: none; }
+  :global(html:not(.js)) :is(.mandos, .cortes) { display: none; }
+
+  .rotulos { position: absolute; inset: 0; pointer-events: none; }
   .rotulos :global(li) {
     position: absolute; left: 0; top: 0; padding: 0.4rem 0.8rem; border-radius: 99px; background: var(--nori); color: var(--arroz);
     font: 700 0.9375rem/1.1 var(--body); white-space: nowrap; opacity: 0; transition: opacity 0.3s;
@@ -119,8 +123,8 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
   }
   .rotulos :global(li.der::after) { left: auto; right: 100%; transform-origin: 100% 50%; }
 
-  @media (max-width: 52rem) {
-    .frente { grid-template: minmax(0, 1fr) auto auto auto / 1fr; padding: 7.4rem var(--pad) 5.5rem; gap: 0.75rem; }
+  @media (max-aspect-ratio: 1) {
+    .frente { grid-template: minmax(0, 1fr) auto auto auto / 1fr; padding: 7.4rem var(--pad) 1rem; gap: 0.75rem; }
     .nombre { font-size: calc(var(--fm) * (100vw - 2 * var(--pad))); font-stretch: var(--wm); top: 5rem; }
     .plato { position: relative; left: auto; top: auto; width: 100%; height: 100%; translate: none; }
     .quieto { top: 7.4rem; height: calc(100svh - 28rem); }
@@ -134,7 +138,21 @@ const data = makis.map((m) => ({ ...m, ink: !dark.has(m.field), fit: fit[m.id] }
     .cortes { padding-bottom: 0.25rem; }
     .cortes button { width: 3.1rem; }
     .fam:first-child { margin-left: 0; }
-    .rotulos :global(li) { font-size: 0.8125rem; padding: 0.35rem 0.6rem; }
+    .rotulos :global(li) { max-width: 7rem; font-size: 0.8125rem; padding: 0.35rem 0.65rem; border-radius: 0.9rem; white-space: normal; text-align: center; }
   }
+  /* deja sitio a la barra fija */
+  @media (max-width: 52rem) and (max-aspect-ratio: 1) { .frente { padding-bottom: 5.5rem; } }
   @media (max-width: 52rem) and (max-height: 42rem) { dl { display: none; } }
+  /* celular echado */
+  @media (max-height: 34rem) and (min-aspect-ratio: 1) {
+    .pin { min-height: 0; }
+    .frente { margin-top: -100svh; padding: 4.75rem var(--pad) 0.25rem; gap: 0.25rem 1rem; }
+    .nombre { top: 4.75rem; }
+    .plato, .quieto { top: 4.75rem; height: calc(100svh - 8.75rem); }
+    .ficha { max-width: 13rem; }
+    .ficha h3, dl, .fn { display: none; }
+    .nota { font-size: 1rem; }
+    .cortes { padding-block: 0; gap: 0.75rem; }
+    .cortes button { width: 2.4rem; padding: 0.35rem 0.25rem 0.2rem; }
+  }
 </style>

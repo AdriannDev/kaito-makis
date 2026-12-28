@@ -104,6 +104,10 @@ import Icon from './Icon.astro';
   .horas :global(span) { min-height: 2.75rem; font-size: 0.9375rem; border-radius: 0.75rem; padding: 0.25rem; white-space: nowrap; }
   .comanda > .btn { min-height: 3.75rem; font-size: 1.125rem; }
 
+  :global(html:not(.js)) .comanda { display: none; }
+  noscript ul { margin-top: 1rem; font-weight: 700; font-size: 1.125rem; }
+  noscript a { display: inline-block; padding-block: 0.6rem; }
+
   @media (max-width: 60rem) {
     .reserva { grid-template-columns: minmax(0, 1fr); }
     .comanda > .btn { padding-inline: 1rem; font-size: 1rem; }

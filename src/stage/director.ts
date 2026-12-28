@@ -5,6 +5,7 @@ import { ruta } from '../lib/ruta';
 import type { Cambio } from '../scripts/visor';
 import { Log } from './log';
 import { buildMaki, type Layer } from './maki';
+import { Pace } from './pace';
 import { T, TOP } from './profile';
 import { Solo } from './solo';
 import { blend, mix, Stage, type Shot } from './stage';
@@ -80,17 +81,14 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   let spinTo = 0;
   let nod = 0;
   let nodTo = 0;
-  let labels: { li: HTMLLIElement; layer: Layer; right: boolean }[] = [];
+  let labels: { li: HTMLLIElement; layer: Layer; odd: boolean }[] = [];
 
   const relabel = () => {
-    // El relleno sale hacia la derecha; lo de encima se reparte a ambos lados.
     let hats = 0;
     labels = labelLayers(worn, solo.layers).map(({ layer, name }) => {
-      const right = layer.role === 'fill' || hats++ % 2 === 1;
       const li = document.createElement('li');
       li.textContent = name;
-      li.className = right ? 'der' : '';
-      return { li, layer, right };
+      return { li, layer, odd: layer.role !== 'fill' && hats++ % 2 === 0 };
     });
     tags.replaceChildren(...labels.map((l) => l.li));
   };
@@ -156,7 +154,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const middle = (-(N - 1) / 2) * T;
   const W = () => stage.w;
   const H = () => stage.h;
-  const tall = () => H() > W() * 1.05;
+  const tall = () => H() >= W();
 
   const shots = {
     hero(): Shot {
@@ -169,22 +167,23 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     },
     side(gap = 0): Shot {
       const k = T / (T + gap);
-      const s = tall() ? H() * 0.115 : Math.min((W() * 0.86) / (N * T), H() * 0.2) * k;
+      const s = tall() ? H() * 0.115 : Math.min((W() * 0.86) / (N * T), H() * 0.146) * k;
       return { cx: W() / 2, cy: H() * (tall() ? 0.52 : 0.62), s, az: -90 * RAD, el: 21 * RAD, x: 0, y: TOP / 2, z: middle / k, tilt: 0 };
     },
     flat(): Shot {
-      const s = tall() ? (H() * 0.8) / 9.1 : Math.min((W() * 0.86) / (N * T), (H() * 0.9) / 9.5);
-      return { cx: W() / 2, cy: H() * 0.535, s, az: -90 * RAD, el: 70 * RAD, x: -2.18, y: 0, z: middle, tilt: 0 };
+      const bar = tall() ? 0 : 76;
+      const s = tall() ? (H() * 0.8) / 9.1 : Math.min((W() * 0.86) / (N * T), (H() - bar) / 10);
+      return { cx: W() / 2, cy: tall() ? H() * 0.535 : (H() + bar) / 2, s, az: -90 * RAD, el: 70 * RAD, x: -2.18, y: 0, z: middle, tilt: 0 };
     },
     plate(): Shot {
       const r = plate.getBoundingClientRect();
-      const s = r.height / 3.45;
+      const s = Math.min(r.height / 3.45, r.width / 2.5);
       return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, s, az: -28 * RAD, el: 11 * RAD, x: 0, y: TOP / 2, z: 0, tilt: 0 };
     },
     open(): Shot {
       const r = plate.getBoundingClientRect();
       const s = Math.min((r.height * 1.04) / (solo.height + 0.35), r.width / 4.2);
-      return { cx: r.left + r.width * (tall() ? 0.42 : 0.5), cy: r.top + r.height * 0.48, s, az: -36 * RAD, el: 12 * RAD, x: 0, y: solo.height / 2 - 0.12, z: 0.55, tilt: 0 };
+      return { cx: r.left + r.width * (tall() ? 0.38 : 0.5), cy: r.top + r.height * 0.48, s, az: -36 * RAD, el: 12 * RAD, x: 0, y: solo.height / 2 - 0.12, z: 0.55, tilt: 0 };
     },
   };
 
@@ -303,7 +302,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
       const bodyX = log?.bend.bodyX ?? 0;
       const left = -(N - 0.5) * T;
       lines.forEach((el, i) => {
-        const shown = i === 3 ? soft(p, 0.44, 0.48) : curl > 0.95 ? 0 : soft(-bodyX, -spots[i] - 0.7, -spots[i] + 0.45);
+        // cada nombre queda a la vista cuando el rollo ya le pasó por encima
+        const shown = i > 1 ? soft(p, 0.41 + i * 0.012, 0.45 + i * 0.012) : soft(-bodyX, 1.5 - spots[i], 2.6 - spots[i]);
         const o = shown * (1 - soft(p, 0.67, 0.71));
         el.style.setProperty('--o', o.toFixed(3));
         if (o > 0) {
@@ -327,9 +327,12 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     const r = plate.getBoundingClientRect();
     const host = front.getBoundingClientRect();
     const show = k > 0.86;
+    // El relleno sale hacia la derecha y lo de encima se reparte; en vertical todo va a la derecha.
+    const narrow = tall();
+    const air = narrow ? 0 : 48;
     for (const side of [false, true]) {
       const list = labels
-        .filter((l) => l.right === side)
+        .filter((l) => (narrow || !l.odd) === side)
         .map((l) => {
           box.setFromObject(l.layer.group);
           box.getCenter(spot);
@@ -344,13 +347,14 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
         const lh = l.li.offsetHeight;
         const y = Math.max(l.y, floor);
         floor = y + lh + 6;
-        const x = side ? Math.min(r.right, innerWidth - 12) - w : Math.max(r.left, 12);
+        const x = side ? Math.min(r.right + air, innerWidth - 12) - w : Math.max(r.left - air, 12);
         const from = side ? x : x + w;
         const dx = l.x - from;
         const dy = l.y - y;
         l.li.style.transform = `translate(${(x - host.left).toFixed(1)}px, ${(y - lh / 2 - host.top).toFixed(1)}px)`;
         l.li.style.setProperty('--l', `${Math.max(0, Math.hypot(dx, dy) - 4).toFixed(1)}px`);
         l.li.style.setProperty('--r', `${(Math.atan2(dy, dx) - (side ? Math.PI : 0)).toFixed(4)}rad`);
+        l.li.classList.toggle('der', side);
         l.li.classList.toggle('on', show && apartTo === 1);
       }
     }
@@ -358,22 +362,14 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
   // --- Bucle: solo dibuja lo que se ve ----------------------------------
   let raf = 0;
-  let slow = 0;
-  let scale = 1;
   let lost = false;
+  const pace = new Pace();
   const covered = () => after.getBoundingClientRect().top <= 0;
   const loop = (now: number) => {
     raf = 0;
     if (lost || document.hidden || covered()) return;
-    const from = performance.now();
+    if (pace.tick(now - last)) stage.resize(W(), H(), pace.scale);
     const { busy, alive } = draw(now);
-    // si el equipo no llega, baja la resolución antes que la fluidez
-    slow = performance.now() - from > 26 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 24 && scale > 0.6) {
-      scale *= 0.82;
-      slow = 0;
-      stage.resize(W(), H(), scale);
-    }
     if (busy || alive) raf = requestAnimationFrame(loop);
   };
   const wake = () => {
@@ -382,7 +378,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
   const fit = () => {
     // en móvil la barra del navegador cambia el alto: se usa el alto grande para no saltar
-    stage.resize(canvas.clientWidth, canvas.clientHeight, scale);
+    stage.resize(canvas.clientWidth, canvas.clientHeight, pace.scale);
     wake();
   };
   new ResizeObserver(fit).observe(canvas);

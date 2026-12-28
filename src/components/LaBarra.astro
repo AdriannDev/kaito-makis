@@ -64,6 +64,17 @@ const plato = (id: string) => platos.find((p) => p.id === id)!;
   li > p { margin-top: 0.5rem; max-width: 34ch; font-size: 1rem; line-height: 1.45; }
   .precio { font-weight: 700; color: var(--aji); }
 
+  /* cada plato sube desde detrás de la barra cuando llegas a ella */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hueco { overflow: hidden; view-timeline: --plato block; }
+      .hueco .ventana { animation: servir linear both; animation-timeline: --plato; animation-range: entry 15% cover 42%; }
+      .hueco .ventana :global(img) { height: 112%; animation: mirar linear both; animation-timeline: --plato; animation-range: cover; }
+    }
+  }
+  @keyframes servir { from { translate: 0 62%; } to { translate: 0 0; } }
+  @keyframes mirar { from { translate: 0 0; } to { translate: 0 -10%; } }
+
   .cierre { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 5rem); }
   .cierre .ventana { flex: none; width: clamp(8.5rem, 17vw, 15rem); height: auto; aspect-ratio: 1 / 1.12; border-radius: var(--arco); }
   .cierre .lead { max-width: 40ch; }
