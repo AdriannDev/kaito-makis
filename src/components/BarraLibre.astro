@@ -1,17 +1,20 @@
 ---
 import { TABEHODAI } from '../brand/paths';
 import { barra, barraScore, dayPrices, soles, type Dish } from '../lib/barra';
+import { firstDay, locales } from '../lib/hours';
 import { limaNow } from '../lib/lima';
 import { makis } from '../lib/makis';
 import Cut from './Cut.astro';
 import Icon from './Icon.astro';
 
 const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-const dias = dayPrices(limaNow().iso);
+const hoy = limaNow().iso;
+const dias = dayPrices(firstDay(locales));
+const abre = dias.findIndex((d) => !d.closed);
 const { cortes } = barra.carta;
 const platos = Object.entries(barra.carta) as [Dish, (typeof barra.carta)['alitas']][];
 const inicio = Object.fromEntries(platos.map(([k, v]) => [k, v.start])) as Record<Dish, number>;
-const s = barraScore(inicio, dias[0].price);
+const s = barraScore(inicio, dias[abre].price);
 const filas = cortes.max / 12;
 /** Cinco rollos de doce: cada fila es un sabor. */
 const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'];
@@ -29,10 +32,10 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
 
   <div class="dias" role="group" aria-label="Precio por persona de los próximos siete días" data-dias>
     {dias.map((d, i) => (
-      <button type="button" data-dia={d.iso} data-precio={d.price} aria-pressed={i === 0 ? 'true' : 'false'}>
-        <span class="d">{i === 0 ? 'hoy' : DIA[d.dow]} <b class="num">{Number(d.iso.slice(8))}</b></span>
-        <strong class="tight num">{soles(d.price)}</strong>
-        {d.holiday && <span class="f">Feriado</span>}
+      <button type="button" data-dia={d.iso} data-precio={d.price} disabled={d.closed} aria-pressed={i === abre ? 'true' : 'false'}>
+        <span class="d">{d.iso === hoy ? 'hoy' : DIA[d.dow]} <b class="num">{Number(d.iso.slice(8))}</b></span>
+        <strong class="tight num">{d.closed ? 'Cerrado' : soles(d.price)}</strong>
+        {d.holiday && !d.closed && <span class="f">Feriado</span>}
       </button>
     ))}
   </div>
@@ -68,10 +71,10 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
       </ul>
       <div class="total" aria-live="polite">
         <p>A la carta <strong class="num" data-t="carta">{soles(s.carta)}</strong></p>
-        <p>Barra libre <strong class="num" data-t="precio">{soles(dias[0].price)}</strong></p>
+        <p>Barra libre <strong class="num" data-t="precio">{soles(dias[abre].price)}</strong></p>
         <p class="tight veredicto" data-t="veredicto">{s.wins ? `Ganas ${soles(s.diff)}` : `Te faltan ${s.missing} cortes`}</p>
       </div>
-      <a class="btn aji" href="#reserva" data-reserva-dia>Reservar para hoy</a>
+      <a class="btn aji" href="#reserva" data-reserva-dia>Reservar barra libre</a>
     </div>
   </form>
 </section>
@@ -94,6 +97,8 @@ const sabores = ['acevichado', 'a-lo-pobre', 'imperial', 'mango-roll', 'avocado'
   .dias strong { font-size: clamp(2rem, 4.4vw, 4.25rem); white-space: nowrap; }
   .f { font-size: 0.8125rem; font-weight: 700; }
   .dias button:hover { background: #ffdf63; }
+  .dias button:disabled { cursor: default; background: none; }
+  .dias button:disabled strong { font-size: clamp(1.35rem, 2.1vw, 2rem); line-height: 1.9; }
   .dias button[aria-pressed='true'] { background: var(--nori); color: var(--maracuya); }
   .dias button:focus-visible { outline-offset: -6px; }
 

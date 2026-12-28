@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, isHoliday, limaNow, longDate, time12 } from '../src/lib/lima';
-import { dayHours, locales, openState, slots } from '../src/lib/hours';
-import { barraPrice, barraScore, dayPrices } from '../src/lib/barra';
+import { dayHours, firstDay, locales, openState, slots } from '../src/lib/hours';
+import { barraMinutes, barraPrice, barraScore, dayPrices, lasts } from '../src/lib/barra';
 import { reservaMessage, waLink } from '../src/lib/whatsapp';
 
 const [miraflores, surco] = locales;
@@ -59,6 +59,19 @@ describe('horarios', () => {
   });
 });
 
+describe('primer día para reservar', () => {
+  it('es hoy mientras queden horarios', () => {
+    expect(firstDay(locales, lima('2026-12-27T15:00'))).toBe('2026-12-27');
+  });
+  it('pasa a mañana cuando ya cerró la última hora', () => {
+    expect(firstDay(locales, lima('2026-12-27T23:50'))).toBe('2026-12-28');
+  });
+  it('se salta los días cerrados', () => {
+    expect(firstDay(locales, lima('2026-12-25T10:00'))).toBe('2026-12-26');
+    expect(firstDay([surco], lima('2026-12-31T21:00'))).toBe('2027-01-02');
+  });
+});
+
 describe('barra libre', () => {
   it('cobra 65 de lunes a jueves y 69 de viernes a domingo', () => {
     expect(barraPrice('2027-01-07')).toBe(65);
@@ -80,6 +93,17 @@ describe('barra libre', () => {
     expect(w).toHaveLength(7);
     expect(w[0]).toMatchObject({ iso: '2027-01-06', price: 65 });
     expect(w[2]).toMatchObject({ iso: '2027-01-08', price: 69 });
+  });
+  it('no la ofrece los días que el local cierra', () => {
+    expect(dayPrices('2026-12-30').map((d) => d.closed)).toEqual([false, false, true, false, false, false, false]);
+  });
+  it('dura tres horas o hasta el cierre', () => {
+    expect(barraMinutes(miraflores, '2027-01-08', '19:00')).toBe(180);
+    expect(barraMinutes(miraflores, '2027-01-08', '21:00')).toBe(90);
+    expect(barraMinutes(miraflores, '2026-12-31', '17:30')).toBe(120);
+  });
+  it('dice cuánto dura como se habla', () => {
+    expect([180, 150, 120, 90, 60, 30].map(lasts)).toEqual(['3 horas', '2 horas y media', '2 horas', 'una hora y media', 'una hora', 'media hora']);
   });
 });
 

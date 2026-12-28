@@ -1,5 +1,6 @@
 import data from '../data/barra.json';
-import { addDays, dayOfWeek, isHoliday } from './lima';
+import { dayHours, holidays, type Local } from './hours';
+import { addDays, dayOfWeek, isHoliday, toMin } from './lima';
 
 export type Dish = 'cortes' | 'alitas' | 'gyozas' | 'sandwich';
 export const barra = data;
@@ -15,8 +16,22 @@ export function barraPrice(iso: string) {
 export function dayPrices(from: string) {
   return Array.from({ length: 7 }, (_, i) => {
     const iso = addDays(from, i);
-    return { iso, dow: dayOfWeek(iso), price: barraPrice(iso), holiday: isHoliday(iso) };
+    return { iso, dow: dayOfWeek(iso), price: barraPrice(iso), holiday: isHoliday(iso), closed: !!holidays[iso]?.closed };
   });
+}
+
+/** Minutos de barra si llegas a esa hora: tres horas, o menos si el local cierra antes. */
+export function barraMinutes(local: Local, iso: string, time: string) {
+  const h = dayHours(local, iso);
+  return h ? Math.max(0, Math.min(barra.hours * 60, toMin(h.close) - toMin(time))) : 0;
+}
+
+/** 150 → «2 horas y media». */
+export function lasts(min: number) {
+  const h = Math.floor(min / 60);
+  const half = min % 60 === 30;
+  if (!h) return half ? 'media hora' : `${min} minutos`;
+  return `${h === 1 ? 'una hora' : `${h} horas`}${half ? ' y media' : ''}`;
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;

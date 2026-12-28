@@ -1,5 +1,5 @@
-import { barraPrice, soles } from '../lib/barra';
-import { dayHours, holidays, locales, slots } from '../lib/hours';
+import { barra, barraMinutes, barraPrice, lasts, soles } from '../lib/barra';
+import { dayHours, firstDay, holidays, locales, slots } from '../lib/hours';
 import { addDays, limaNow, longDate, time12 } from '../lib/lima';
 import { reservaMessage, waLink, type Reserva } from '../lib/whatsapp';
 
@@ -62,8 +62,10 @@ export function reserva() {
     const v = values();
     if (v.date) {
       const each = barraPrice(v.date);
+      const min = v.time ? barraMinutes(v.local, v.date, v.time) : barra.hours * 60;
+      const early = min < barra.hours * 60 ? ` A las ${time12(v.time)} alcanzas ${lasts(min)} de barra, hasta el cierre.` : '';
       price.textContent = v.plan === 'barra'
-        ? `Barra libre el ${longDate(v.date)}: ${soles(each)} por persona, ${soles(each * v.people)} en total.`
+        ? `Barra libre el ${longDate(v.date)}: ${soles(each)} por persona, ${soles(each * v.people)} en total.${early}`
         : 'Pides de la carta y pagas en el local.';
       message.textContent = reservaMessage(v);
       bubble.hidden = false;
@@ -73,7 +75,7 @@ export function reserva() {
   const today = limaNow().iso;
   date.min = today;
   date.max = addDays(today, 90);
-  date.value = [0, 1, 2, 3].map((n) => addDays(today, n)).find((d) => slots(local(), d).length) ?? today;
+  date.value = firstDay([local()]);
   paintHours();
   paint();
 

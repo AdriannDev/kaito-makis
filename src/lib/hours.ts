@@ -55,3 +55,13 @@ export function slots(local: Local, iso: string, now: Date = new Date()) {
   for (let t = toMin(h.open); t <= toMin(h.close) - LAST_SEAT; t += STEP) if (t >= from) out.push(fromMin(t));
   return out;
 }
+
+/** Primer día con horarios libres en alguno de esos locales. */
+export function firstDay(from: Local[], now: Date = new Date()) {
+  const { iso } = limaNow(now);
+  for (let i = 0; i < 14; i++) {
+    const day = addDays(iso, i);
+    if (from.some((l) => slots(l, day, now).length)) return day;
+  }
+  return iso;
+}
