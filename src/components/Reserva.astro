@@ -1,0 +1,114 @@
+---
+import { locales } from '../lib/hours';
+import { barra } from '../lib/barra';
+import Icon from './Icon.astro';
+---
+<section class="reserva solid" id="reserva" aria-labelledby="reserva-t">
+  <div class="texto">
+    <h2 id="reserva-t"><span class="tight">Separa</span> <span class="wide">tu sitio</span></h2>
+    <p class="lead">Llena la comanda y la mandas por WhatsApp al local. Tu mesa queda lista cuando te respondan.</p>
+    <div class="burbuja" data-previa hidden>
+      <span class="sr">Así llegará tu mensaje:</span>
+      <p data-mensaje></p>
+    </div>
+    <noscript>
+      <p class="lead">Escribe directo al local:</p>
+      <ul>{locales.map((l) => <li><a href={`https://wa.me/${l.phone.slice(1)}`}>WhatsApp {l.name}: {l.phoneText}</a></li>)}</ul>
+    </noscript>
+  </div>
+
+  <form class="comanda" data-reserva novalidate>
+    <fieldset class="dos">
+      <legend>Local</legend>
+      {locales.map((l, i) => <label><input type="radio" name="local" value={l.id} checked={i === 0} /><span>{l.name}</span></label>)}
+    </fieldset>
+    <fieldset class="dos">
+      <legend>Vienes por</legend>
+      <label><input type="radio" name="plan" value="barra" checked /><span>Barra libre</span></label>
+      <label><input type="radio" name="plan" value="carta" /><span>La carta</span></label>
+    </fieldset>
+    <div class="par">
+      <div class="campo">
+        <label for="r-fecha">Día</label>
+        <input id="r-fecha" name="fecha" type="date" required aria-describedby="r-fecha-e r-precio" />
+      </div>
+      <div class="campo">
+        <label for="r-personas">Personas</label>
+        <span class="mas">
+          <button type="button" data-gente="-1" aria-label="Una persona menos"><Icon name="minus" /></button>
+          <input id="r-personas" name="personas" type="number" inputmode="numeric" min="1" max="40" value="2" class="num" required />
+          <button type="button" data-gente="1" aria-label="Una persona más"><Icon name="plus" /></button>
+        </span>
+      </div>
+    </div>
+    <p class="ayuda" id="r-precio" data-precio>Barra libre: de S/ {barra.price.weekday} a S/ {barra.price.weekend} por persona, según el día.</p>
+    <p class="error" id="r-fecha-e" data-error="fecha" hidden></p>
+    <fieldset class="horas">
+      <legend>Hora</legend>
+      <div data-horas></div>
+      <p class="error" data-error="hora" hidden></p>
+    </fieldset>
+    <div class="campo">
+      <label for="r-nombre">Tu nombre</label>
+      <input id="r-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="r-nombre-e" />
+      <p class="error" id="r-nombre-e" data-error="nombre" hidden></p>
+    </div>
+    <div class="campo">
+      <label for="r-nota">Algo que debamos saber <span>(opcional)</span></label>
+      <input id="r-nota" name="nota" type="text" placeholder="Alergias, cumpleaños, silla para bebé" />
+    </div>
+    <button class="btn dark" type="submit"><Icon name="whatsapp" /><span>Enviar por WhatsApp</span></button>
+  </form>
+</section>
+
+<style>
+  .reserva { background: var(--rocoto); color: var(--nori); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 7vw, 7rem); padding: var(--gap) var(--pad); align-items: start; }
+  .texto { position: sticky; top: 6.5rem; }
+  h2 span { display: block; }
+  h2 .tight { font-size: clamp(4.25rem, 13vw, 13.5rem); }
+  h2 .wide { font-size: clamp(1.9rem, 5vw, 5.2rem); margin-top: 0.1em; }
+  .lead { margin-top: 1.5rem; font-weight: 500; }
+  .burbuja { position: relative; max-width: 25rem; margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 1.25rem 1.25rem 1.25rem 0.25rem; background: #e2f6c8; font-size: 0.9375rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+
+  .comanda { background: var(--arroz); border-radius: clamp(1.5rem, 2.5vw, 2.25rem); padding: clamp(1.35rem, 3vw, 2.75rem); display: grid; gap: 1.35rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend, .campo > label { display: block; padding: 0; margin-bottom: 0.5rem; font-weight: 800; font-size: 1rem; }
+  .campo > label span { font-weight: 400; }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .dos legend { grid-column: 1 / -1; }
+  .dos label, .horas :global(label) { position: relative; display: block; cursor: pointer; }
+  input[type='radio'], .horas :global(input) { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .dos span, .horas :global(span) {
+    display: grid; place-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 2px solid var(--nori); border-radius: 0.9rem; font-weight: 700; text-align: center;
+    transition: background 0.25s var(--out), color 0.25s var(--out);
+  }
+  .dos :checked + span, .horas :global(:checked + span) { background: var(--nori); color: var(--arroz); }
+  .dos :focus-visible + span, .horas :global(:focus-visible + span) { outline: 3px solid var(--rocoto); outline-offset: 3px; }
+  .dos label:hover span, .horas :global(label:hover span) { background: var(--arroz-2); }
+  .dos label:hover :checked + span, .horas :global(label:hover :checked + span) { background: var(--nori); }
+  .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.75rem; }
+  .campo { min-width: 0; }
+  .campo > input, .mas { width: 100%; height: 3.25rem; border: 2px solid var(--nori); border-radius: 0.9rem; background: #fffaf0; }
+  .campo > input { min-width: 0; padding: 0 1rem; font-weight: 600; }
+  .campo > input::placeholder { color: #6a5c4b; font-weight: 400; }
+  .campo > input:focus-visible, .mas:focus-within { outline: 3px solid var(--rocoto); outline-offset: 2px; }
+  .campo > input[aria-invalid='true'] { border-color: #b3200c; }
+  .mas { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; }
+  .mas button { height: 100%; display: grid; place-items: center; }
+  .mas button :global(svg) { width: 1.2rem; }
+  .mas input { width: 100%; border: 0; background: none; text-align: center; font: 900 1.375rem/1 var(--display); appearance: textfield; outline: 0; }
+  .mas input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+  .ayuda { margin-top: -0.6rem; font-size: 0.9375rem; }
+  .error { margin-top: 0.5rem; color: #a81d0b; font-weight: 700; font-size: 0.9375rem; }
+  .horas > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.7rem, 1fr)); gap: 0.4rem; }
+  .horas :global(span) { min-height: 2.75rem; font-size: 0.9375rem; border-radius: 0.75rem; padding: 0.25rem; white-space: nowrap; }
+  .comanda > .btn { min-height: 3.75rem; font-size: 1.125rem; }
+
+  @media (max-width: 60rem) {
+    .reserva { grid-template-columns: minmax(0, 1fr); }
+    .comanda > .btn { padding-inline: 1rem; font-size: 1rem; }
+    .texto { position: static; }
+    .burbuja { display: none; }
+    .comanda { margin-inline: calc(var(--pad) * -0.5); }
+  }
+</style>

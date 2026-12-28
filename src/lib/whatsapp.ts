@@ -4,6 +4,7 @@ import { longDate, time12 } from './lima';
 export interface Reserva {
   local: Local;
   date: string;
+  /** Vacía mientras la persona no elige. */
   time: string;
   people: number;
   name: string;
@@ -14,9 +15,9 @@ export interface Reserva {
 export function reservaMessage({ local, date, time, people, name, plan, note }: Reserva) {
   return [
     `Hola, Kaito. Quiero reservar ${plan === 'barra' ? 'barra libre' : 'una mesa'} en ${local.name}.`,
-    `Nombre: ${name.trim()}`,
+    `Nombre: ${name.trim() || '…'}`,
     `Fecha: ${longDate(date)}`,
-    `Hora: ${time12(time)}`,
+    `Hora: ${time ? time12(time) : '…'}`,
     `Personas: ${people}`,
     ...(note?.trim() ? [`Nota: ${note.trim()}`] : []),
     '¿Me confirman, por favor?',

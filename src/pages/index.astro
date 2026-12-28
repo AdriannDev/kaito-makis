@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import BarraLibre from '../components/BarraLibre.astro';
+import Barcos from '../components/Barcos.astro';
+import Carta from '../components/Carta.astro';
+import CutSprite from '../components/CutSprite.astro';
+import EnCasa from '../components/EnCasa.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import LaBarra from '../components/LaBarra.astro';
+import Locales from '../components/Locales.astro';
+import Makis from '../components/Makis.astro';
+import Reserva from '../components/Reserva.astro';
+import Rollo from '../components/Rollo.astro';
+---
+<Base
+  title="KAI-TO | Makis, alitas y barra libre en Miraflores y Surco"
+  description="Barra fusión asiático peruana: 22 makis de 12 cortes, alitas, gyozas, sándwich furai y barra libre de 3 horas. Reserva por WhatsApp o pide por Rappi."
+>
+  <CutSprite />
+  <Header />
+  <div class="field" data-field aria-hidden="true"><i></i></div>
+  <canvas class="stage" data-stage aria-hidden="true"></canvas>
+  <main id="contenido">
+    <Hero />
+    <Rollo />
+    <Makis />
+    <Carta />
+    <LaBarra />
+    <BarraLibre />
+    <Reserva />
+    <EnCasa />
+    <Barcos />
+    <Locales />
+  </main>
+  <Footer />
+  <script src="../scripts/sitio.ts"></script>
+</Base>

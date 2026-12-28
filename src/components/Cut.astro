@@ -1,0 +1,6 @@
+---
+import { CUT_SIZE } from '../lib/cut';
+interface Props { id: string; class?: string }
+const { id, class: extra } = Astro.props;
+---
+<svg class:list={['cut', extra]} viewBox={CUT_SIZE} aria-hidden="true"><use href={`#cut-${id}`} /></svg>
