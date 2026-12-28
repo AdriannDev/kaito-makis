@@ -9,10 +9,13 @@ horario();
 barraLibre(reserva());
 const v = visor();
 
-/** La escena 3D es un extra: sin WebGL, con ahorro de datos o con movimiento reducido quedan las imágenes fijas. */
+/** La escena 3D es un extra: con ahorro de datos, movimiento reducido o sin tarjeta gráfica quedan las imágenes fijas. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const thrifty = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-if (!calm && !thrifty && 'WebGL2RenderingContext' in window) {
+// ?3d la fuerza en un equipo que dibuja por software
+const force = import.meta.env.DEV || new URLSearchParams(location.search).has('3d');
+const able = () => !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !force });
+if (!calm && !thrifty && able()) {
   const start = () => {
     import('../stage/director')
       .then(({ dirigir }) => dirigir(document.querySelector('[data-stage]')!, v))

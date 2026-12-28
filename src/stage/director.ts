@@ -20,6 +20,18 @@ const out = (t: number) => 1 - Math.pow(1 - t, 4);
 /** Visible entre a y d, con entrada a-b y salida c-d. */
 const pulse = (p: number, a: number, b: number, c: number, d: number) => soft(p, a, b) * (1 - soft(p, c, d));
 
+/** Las secciones crecen al entrar la escena: quien ya bajó sigue viendo lo mismo. */
+function settle(grow: () => void) {
+  const here = [...document.querySelectorAll<HTMLElement>('main > section')].find((s) => s.getBoundingClientRect().bottom > innerHeight / 2);
+  const before = here?.getBoundingClientRect().top ?? 0;
+  grow();
+  if (!here || here.id === 'inicio') return;
+  const now = here.getBoundingClientRect();
+  // en el rollo, el punto en que está abierto: lo mismo que mostraba la imagen fija
+  const to = here.id === 'rollo' ? now.top + 0.56 * (now.height - innerHeight) : now.top - before;
+  scrollBy({ top: to, behavior: 'instant' });
+}
+
 export interface Escena {
   root: HTMLElement;
   current: () => Maki;
@@ -396,7 +408,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   });
 
   stage.resize(canvas.clientWidth, canvas.clientHeight);
-  doc.classList.add('js-3d');
+  settle(() => doc.classList.add('js-3d'));
   draw(performance.now());
   wake();
 
