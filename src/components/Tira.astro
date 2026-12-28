@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { anchos, foto } from '../lib/fotos';
+import { anchos, foto } from '../lib/fotos-inicio';
 
 interface Plato { photo: string; alt: string; name?: string; text?: string; price?: string }
 interface Props {
@@ -20,13 +20,15 @@ const suma = (i: number) => {
   const f = Math.floor(i / fila) * fila;
   return fotos.slice(f, f + fila).reduce((s, p) => s + p.r, 0);
 };
+// en el celular todas comparten alto, y la más ancha decide cuál: así ninguna se corta
+const ancha = Math.max(...fotos.map((p) => p.r));
 ---
 {/* Fotos enteras, a sangre y sin recortes. En el celular la fila se vuelve una cinta que se pasa con el dedo. */}
-<ul class="tira" style={`--col: ${100 / fila}`}>
+<ul class="tira" style={`--col: ${100 / fila}; --ancha: ${ancha.toFixed(4)}`}>
   {fotos.map((p, i) => (
     <li style={`--r: ${p.r.toFixed(4)}; --w: ${((100 * p.r) / suma(i)).toFixed(2)}`}>
       <div class="marco">
-        <Image src={p.src} alt={p.alt} widths={anchos(p.src)} sizes={`(max-width: 52rem) 84vw, ${Math.ceil((100 * p.r) / suma(i))}vw`} loading="lazy" />
+        <Image src={p.src} alt={p.alt} widths={anchos(p.src)} sizes={`(max-width: 52rem) 90vw, ${Math.ceil((100 * p.r) / suma(i))}vw`} loading="lazy" />
       </div>
       {p.name && <Nombre>{p.name}</Nombre>}
       {p.text && <p>{p.text}</p>}
@@ -59,12 +61,12 @@ const suma = (i: number) => {
 
   @media (max-width: 52rem) {
     .tira {
-      --alto: min(98vw, 34rem);
+      --alto: min(90vw / var(--ancha), 98vw, 34rem);
       flex-wrap: nowrap; gap: 0.5rem; padding-inline: var(--pad); overflow-x: auto; overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
     }
     .tira::-webkit-scrollbar { display: none; }
-    li { flex: 0 0 min(84vw, calc(var(--r) * var(--alto))); scroll-snap-align: start; }
+    li { flex: 0 0 calc(var(--r) * var(--alto)); scroll-snap-align: start; }
     .marco { height: var(--alto); aspect-ratio: auto; }
     :is(h3, h4) { font-size: clamp(1.75rem, 8.4vw, 3rem); }
     li > :not(.marco) { padding-inline: 0; }

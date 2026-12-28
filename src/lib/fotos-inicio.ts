@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
 
-/** Foto del restaurante por su nombre de archivo, sin la extensión. */
+/** Foto de la página de inicio por su nombre de archivo en src/assets/fotos, sin la extensión. */
 export function foto(id: string) {
   const file = files[`../assets/fotos/${id}.jpg`];
   if (!file) throw new Error(`Falta src/assets/fotos/${id}.jpg`);

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { anchos, foto } from '../lib/fotos';
+import { anchos, foto } from '../lib/fotos-inicio';
 import { locales } from '../lib/hours';
 import { time12 } from '../lib/lima';
 import { pedidoMessage, waLink } from '../lib/whatsapp';
@@ -40,7 +40,7 @@ const cajas = [
   .cab { display: grid; grid-template-columns: 44vw minmax(0, 1fr); }
   .foto { min-height: 55vw; position: relative; }
   .foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .texto { align-self: center; padding: var(--gap) var(--pad) var(--gap) clamp(2rem, 5vw, 5.5rem); }
+  .texto { align-self: center; padding: 5.75rem var(--pad) 3rem clamp(2rem, 5vw, 5.5rem); }
   h2 span { display: block; }
   h2 .tight { font-size: clamp(3.4rem, 9.6vw, 10rem); }
   h2 .wide { font-size: clamp(2.2rem, 5.6vw, 5.9rem); margin-top: 0.12em; }
@@ -54,11 +54,21 @@ const cajas = [
   .btn.line:hover { color: var(--arroz); }
   .cab + :global(.tira) { margin-top: 6px; }
 
-  @media (max-width: 68rem) { ul { grid-template-columns: minmax(0, 1fr); } }
+  /* tableta: la foto entera junto al título y, debajo, los dos locales a todo el ancho */
+  @media (min-width: 52.01rem) and (max-width: 76rem) {
+    .cab { grid-template-rows: 1fr auto auto; }
+    .foto { grid-row: 1 / 3; min-height: 0; aspect-ratio: 4 / 5; }
+    .texto { display: contents; }
+    h2, .lead { grid-column: 2; margin-inline: clamp(2rem, 5vw, 5.5rem) var(--pad); }
+    h2 { align-self: end; padding-top: 6rem; }
+    .lead { margin-bottom: 3.5rem; }
+    ul { grid-column: 1 / -1; margin: 2.5rem var(--pad) 4rem; }
+  }
   @media (max-width: 52rem) {
     .cab { grid-template-columns: minmax(0, 1fr); }
     .foto { min-height: 0; aspect-ratio: 4 / 5; }
     .texto { padding: 3rem var(--pad) 3.5rem; }
+    ul { grid-template-columns: minmax(0, 1fr); }
     .cab + :global(.tira) { margin-top: 0; padding-bottom: 3.5rem; }
   }
 </style>

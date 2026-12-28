@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { barra, dayPrices, soles } from '../lib/barra';
-import { anchos, foto } from '../lib/fotos';
+import { anchos, foto } from '../lib/fotos-inicio';
 import { firstDay, locales } from '../lib/hours';
 import { limaNow, time12 } from '../lib/lima';
 import { hayCarta } from '../lib/paginas';
@@ -52,7 +52,7 @@ const reglas = [
 </section>
 
 <style>
-  .libre { background: var(--coral); color: var(--nori); padding-top: clamp(5rem, 8vw, 8rem); overflow: hidden; }
+  .libre { background: var(--coral); color: var(--nori); padding-top: clamp(5.75rem, 8vw, 8rem); overflow: hidden; }
   /* las dos líneas llenan el ancho: los números salen de medir cada texto en su letra */
   h2 { margin-inline: var(--pad); container-type: inline-size; }
   h2 span { display: block; white-space: nowrap; }

@@ -4,8 +4,8 @@
     { "id": "sandwich-furai", "name": "Sándwich furai", "text": "Arroz, langostino, trucha, palta, kiuri y queso crema, todo empanizado y con salsa spicy.", "price": "S/ 29.90", "photo": "sandwich-furai", "alt": "Sándwich furai abierto en cuatro, con su relleno de trucha y palta a la vista" }
   ],
   [
-    { "id": "ebi-furai", "name": "Ebi furai", "text": "Langostinos enteros al panko, dorados y largos.", "price": "6 por S/ 22.90", "photo": "ebi-furai", "alt": "Langostinos enteros al panko en una bandeja negra" },
     { "id": "ramen", "name": "Ramen", "text": "Shoyu, picante, tonkotsu o miso, para cuando Lima se pone gris.", "price": "En carta", "photo": "ramen", "alt": "Tazón de ramen visto desde arriba, con cerdo, huevo, naruto, frejolito chino y nori" },
+    { "id": "ebi-furai", "name": "Ebi furai", "text": "Langostinos enteros al panko, dorados y largos.", "price": "6 por S/ 22.90", "photo": "ebi-furai", "alt": "Langostinos enteros al panko en una bandeja negra" },
     { "id": "geishas", "name": "Geishas", "text": "Pescado que envuelve al arroz. Un bocado y ya fue.", "price": "Van en la barra libre", "photo": "geishas", "alt": "Dos geishas de salmón con salsa y cebolla china" }
   ],
   [

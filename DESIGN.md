@@ -215,8 +215,9 @@ Los colores que Kaito usa siempre: los tres del logo y el negro de sus paredes. 
 Página única de secciones a sangre. El contenido respira con `pad` a los lados y `gap` arriba y abajo; no hay un ancho máximo global, los titulares y las fotos crecen con la pantalla y los párrafos se limitan por caracteres.
 
 - **Portada:** el muro se dibuja en su propia unidad (`--u`), que sale del alto y del ancho de la pantalla. Cada letrero tiene un lugar para pantalla echada y otro para celular, en `src/brand/muro.ts`. En una pantalla ancha aparecen más letreros a los costados.
-- **Filas de fotos:** todas las fotos de una fila comparten alto y cada una ocupa el ancho que pide su proporción, con 6px entre una y otra. Nada se recorta. En celular la fila pasa a ser una cinta que se desliza con el dedo y deja ver el borde de la siguiente.
-- **Rejillas:** dos columnas 4/7 en los makis, 44vw y el resto en el delivery, 6/5 en la reserva.
+- **Filas de fotos:** todas las fotos de una fila comparten alto y cada una ocupa el ancho que pide su proporción, con 6px entre una y otra. Nada se recorta. En celular la fila pasa a ser una cinta que se desliza con el dedo y deja ver el borde de la siguiente; su foto más ancha decide el alto, para que entre completa.
+- **Rejillas:** dos columnas 4/7 en los makis, 44vw y el resto en el delivery, 6/5 en la reserva. En los barcos, el video toma el alto de la pantalla en 9:16 y el texto se queda con el resto.
+- **Tabletas:** si el texto obligaría a estirar una foto o un video, el título cruza las dos columnas (barcos, desde 60rem) o los locales bajan a su propia fila (delivery, desde 76rem).
 - **Cortes:** 60rem (la navegación pasa a menú), 52rem (una columna y barra fija de acciones), proporción vertical (portada y visor apilados), alto menor a 46rem (laptop baja) y alto menor a 34rem (celular echado).
 - **Capas en 3D:** campo de color 0, pared de neón y nombre 1, maki 2, texto y botones 3, secciones opacas 4, cabecera 20, barra fija 21.
 - **Muesca:** `pad` crece con `env(safe-area-inset-*)` cuando el celular está echado.

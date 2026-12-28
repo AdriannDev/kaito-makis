@@ -12,7 +12,7 @@ Todas son del propio restaurante: salieron de su cuenta de Instagram [@kaitosush
 | `alitas-acevichadas.jpg` | 1440 × 1800 | [Cz1lNqCx-FJ](https://www.instagram.com/p/Cz1lNqCx-FJ/) | Alitas |
 | `alitas-coreanas.jpg` | 670 × 730 | [DawL-WSyFjx](https://www.instagram.com/reel/DawL-WSyFjx/) (reel) | Alitas |
 | `alitas-bbq.jpg` | 720 × 768 | [DdDKG9cxZgB](https://www.instagram.com/reel/DdDKG9cxZgB/) (reel) | Alitas |
-| `alitas-honey-mustard.jpg` | 1080 × 960 | [DawL-WSyFjx](https://www.instagram.com/reel/DawL-WSyFjx/) (reel) | Alitas |
+| `alitas-honey-mustard.jpg` | 990 × 960 | [DawL-WSyFjx](https://www.instagram.com/reel/DawL-WSyFjx/) (reel) | Alitas |
 | `alitas-pina.jpg` | 720 × 794 | [DdDKG9cxZgB](https://www.instagram.com/reel/DdDKG9cxZgB/) (reel) | Alitas |
 | `alitas-crispy.jpg` | 1080 × 1350 | [Cu75yRMrhCI](https://www.instagram.com/p/Cu75yRMrhCI/) | Alitas |
 | `gyozas.jpg` | 1440 × 1800 | [Cx_TWNkPE5p](https://www.instagram.com/p/Cx_TWNkPE5p/) | Platos |
@@ -43,7 +43,7 @@ Todas son del propio restaurante: salieron de su cuenta de Instagram [@kaitosush
 | `barco-vela.jpg` | 1080 × 1350 | [C0xAFNNP2oX](https://www.instagram.com/p/C0xAFNNP2oX/) | Barcos |
 | `barco-costado.jpg` | 1080 × 1350 | [C0xAFNNP2oX](https://www.instagram.com/p/C0xAFNNP2oX/) | Barcos |
 | `neon-mesa.jpg` | 540 × 750 | [DawL-WSyFjx](https://www.instagram.com/reel/DawL-WSyFjx/) (reel) | Locales |
-| `muro-surco.jpg` | 720 × 675 | Reel de la cuenta sobre el local de Surco | Locales |
+| `muro-surco.jpg` | 696 × 675 | Reel de la cuenta sobre el local de Surco | Locales |
 | `barra-libre-alitas.jpg` | 1080 × 1350 | [DfN9Pi5oYBd](https://www.instagram.com/p/DfN9Pi5oYBd/) | Locales |
 
 Un maki lleva su nombre solo cuando la publicación o la carta lo confirman.
