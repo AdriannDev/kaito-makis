@@ -9,7 +9,7 @@
     "field": "rocoto",
     "fill": "ebi-palta",
     "cover": "fish",
-    "sauce": { "shape": "drizzle", "color": "#f7dcb4" },
+    "sauce": {"shape": "drizzle", "color": "#f7dcb4"},
     "toppers": ["negi", "togarashi"]
   },
   {
@@ -22,7 +22,7 @@
     "field": "mar",
     "fill": "ebi-palta",
     "cover": null,
-    "sauce": { "shape": "cap", "color": "#f6e3b8" },
+    "sauce": {"shape": "cap", "color": "#f6d3bf"},
     "toppers": ["pota", "culantro"]
   },
   {
@@ -35,7 +35,7 @@
     "field": "morado",
     "fill": "ebi-palta",
     "cover": "fish",
-    "sauce": { "shape": "ribbon", "color": "#ffc02e" },
+    "sauce": {"shape": "ribbon", "color": "#ffc02e"},
     "toppers": ["culantro"]
   },
   {
@@ -48,7 +48,7 @@
     "field": "maracuya",
     "fill": "sakana-palta",
     "cover": null,
-    "sauce": { "shape": "cap", "color": "#f4663a" },
+    "sauce": {"shape": "cap", "color": "#f4663a"},
     "toppers": ["calamar"]
   },
   {
@@ -61,7 +61,7 @@
     "field": "aji",
     "fill": "ebi-palta",
     "cover": "pulpo",
-    "sauce": { "shape": "ribbon", "color": "#8a6679" },
+    "sauce": {"shape": "ribbon", "color": "#8a6679"},
     "toppers": ["negi", "sesame"]
   },
   {
@@ -74,7 +74,7 @@
     "field": "aji",
     "fill": "lomo-platano",
     "cover": "carne",
-    "sauce": { "shape": "drizzle", "color": "#bfd98a" },
+    "sauce": {"shape": "cap", "color": "#d3d28c"},
     "toppers": ["camote"]
   },
   {
@@ -100,7 +100,7 @@
     "field": "rocoto",
     "fill": "lomo",
     "cover": "carne",
-    "sauce": { "shape": "ribbon", "color": "#5a2411" },
+    "sauce": {"shape": "cap", "color": "#d98230"},
     "toppers": ["negi"]
   },
   {
@@ -113,7 +113,7 @@
     "field": "trucha",
     "fill": "lomo-queso",
     "cover": "carne",
-    "sauce": { "shape": "ribbon", "color": "#4f7a1e" },
+    "sauce": {"shape": "ribbon", "color": "#6b9a2c"},
     "toppers": ["culantro"]
   },
   {
@@ -139,7 +139,7 @@
     "field": "morado",
     "fill": "ebi-palta",
     "cover": null,
-    "sauce": { "shape": "cap", "color": "#f58a45", "second": "#5a2410" },
+    "sauce": {"shape": "cap", "color": "#f58a45", "second": "#5a2410"},
     "toppers": ["parmesano", "togarashi"]
   },
   {
@@ -165,7 +165,7 @@
     "field": "palta",
     "fill": "ebi-palta",
     "cover": "trucha",
-    "sauce": { "shape": "drizzle", "color": "#ffb36b", "second": "#5a2410" },
+    "sauce": {"shape": "drizzle", "color": "#ffb36b", "second": "#5a2410"},
     "toppers": []
   },
   {
@@ -178,7 +178,7 @@
     "field": "maracuya",
     "fill": "ebi-palta",
     "cover": null,
-    "sauce": { "shape": "ribbon", "color": "#5a2410" },
+    "sauce": {"shape": "ribbon", "color": "#5a2410"},
     "toppers": ["kani", "togarashi"]
   },
   {
@@ -190,8 +190,8 @@
     "outside": ["Jalapeño al fry", "Spicy aligerado", "Salsa de anguila"],
     "field": "trucha",
     "fill": "ebi-trucha-queso-palta",
-    "cover": null,
-    "sauce": { "shape": "cap", "color": "#ffc79a", "second": "#5a2410" },
+    "cover": "palta",
+    "sauce": {"shape": "cap", "color": "#ffc79a", "second": "#5a2410"},
     "toppers": ["jalapeno"]
   },
   {
@@ -204,8 +204,22 @@
     "field": "nori",
     "fill": "ebi-queso-palta",
     "cover": null,
-    "sauce": { "shape": "ribbon", "color": "#5a2410" },
+    "sauce": {"shape": "ribbon", "color": "#5a2410"},
     "toppers": ["tartar", "negi"]
+  },
+  {
+    "id": "oriental",
+    "name": "Oriental",
+    "family": "fresco",
+    "note": "El más nuevo de la barra, con su montaña de hilos crocantes.",
+    "inside": ["Langostino empanizado", "Palta"],
+    "outside": ["Salsa oriental", "Hilos crocantes"],
+    "field": "rocoto",
+    "fill": "ebi-palta",
+    "cover": null,
+    "sauce": {"shape": "cap", "color": "#f0922e"},
+    "toppers": ["wantan"],
+    "isNew": true
   },
   {
     "id": "california",
@@ -243,7 +257,7 @@
     "field": "morado",
     "fill": "ebi-queso",
     "cover": "salmon",
-    "sauce": { "shape": "ribbon", "color": "#ffb01a", "seeds": true },
+    "sauce": {"shape": "ribbon", "color": "#ffb01a", "seeds": true},
     "toppers": ["wantan"]
   },
   {
@@ -256,7 +270,7 @@
     "field": "culantro",
     "fill": "ebi-queso",
     "cover": "mango",
-    "sauce": { "shape": "ribbon", "color": "#ff9c12", "seeds": true },
+    "sauce": {"shape": "ribbon", "color": "#ff9c12", "seeds": true},
     "toppers": []
   },
   {
@@ -270,7 +284,7 @@
     "fill": "trucha-palta-queso",
     "cover": null,
     "skin": "crunch",
-    "sauce": { "shape": "drizzle", "color": "#ffb36b" },
+    "sauce": {"shape": "drizzle", "color": "#ffb36b"},
     "toppers": ["negi"]
   }
 ]
