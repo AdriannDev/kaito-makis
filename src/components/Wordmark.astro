@@ -1,4 +1,7 @@
 ---
 import { WORDMARK } from '../brand/paths';
 ---
-<svg viewBox={WORDMARK.viewBox} fill="currentColor" fill-rule="evenodd" role="img" aria-label="KAI-TO"><path d={WORDMARK.d} /></svg>
+<svg viewBox={WORDMARK.viewBox} role="img" aria-label="KAI-TO">
+  <path fill="var(--kai, currentColor)" d={WORDMARK.kai} />
+  <path fill="var(--coral)" fill-rule="evenodd" d={WORDMARK.to} />
+</svg>

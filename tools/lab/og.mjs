@@ -7,8 +7,8 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, dev
 await page.goto('http://localhost:4321/', { waitUntil: 'load' });
 await page.addStyleTag({
   content: `astro-dev-toolbar, nav, .top .btn, .menu, .lead, .cta, .hoy, .abre, .skip { display: none !important }
-    .top { top: 2.25rem !important; background: none !important } .logo { width: 11rem !important }
-    .hero { min-height: 630px !important; padding-top: 7rem !important } .copy { width: 34rem !important }`,
+    .top { top: 2.25rem !important; background: none !important } .logo { width: 8.5rem !important; margin: 0 !important }
+    .hero { min-height: 630px !important; padding-top: 10rem !important } .copy { width: 34rem !important }`,
 });
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].filter((i) => i.loading !== 'lazy').map((i) => i.decode().catch(() => {}))]));
 await page.waitForTimeout(200);

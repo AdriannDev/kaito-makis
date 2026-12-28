@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T05:40:57Z",
+  "generatedAt": "2026-12-28T06:50:56Z",
   "title": "Design System: KAI-TO Barra Fusión",
   "extensions": {
     "colorMeta": {
@@ -22,166 +22,76 @@
       "nori-2": {
         "role": "neutral",
         "displayName": "Nori 2",
-        "canonical": "#1d1916",
+        "canonical": "#1d1b19",
         "tonalRamp": [
-          "#0d0b09",
-          "#282422",
-          "#45413e",
-          "#65605c",
-          "#86817d",
-          "#a9a4a0",
-          "#cdc8c5",
-          "#f1eeeb"
+          "#0c0b0a",
+          "#262523",
+          "#44423f",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cbc9c6",
+          "#f0eeec"
         ]
       },
       "arroz": {
         "role": "primary",
         "displayName": "Arroz",
-        "canonical": "#fbf1e0",
+        "canonical": "#f1f1e7",
         "tonalRamp": [
-          "#0e0b05",
-          "#2a241a",
-          "#484134",
-          "#686052",
-          "#8a8172",
-          "#aca495",
-          "#d0c8bb",
-          "#f4eee4"
+          "#0b0b08",
+          "#252520",
+          "#43423b",
+          "#626259",
+          "#83837a",
+          "#a6a69d",
+          "#cacac2",
+          "#efefe9"
         ]
       },
       "arroz-2": {
         "role": "neutral",
         "displayName": "Arroz 2",
-        "canonical": "#eddfc6",
+        "canonical": "#e1e1d2",
         "tonalRamp": [
-          "#100a03",
-          "#2c2415",
-          "#4b402d",
-          "#6c604a",
-          "#8d816a",
-          "#b0a38e",
-          "#d2c8b5",
-          "#f6eddf"
+          "#0c0c06",
+          "#26261d",
+          "#434338",
+          "#626255",
+          "#838376",
+          "#a6a699",
+          "#cacabf",
+          "#efefe6"
         ]
       },
-      "rocoto": {
+      "coral": {
         "role": "secondary",
-        "displayName": "Rocoto",
-        "canonical": "#ee4f33",
+        "displayName": "Coral",
+        "canonical": "#e35956",
         "tonalRamp": [
-          "#1e0100",
-          "#4a0700",
-          "#7b1604",
-          "#b12103",
-          "#e04327",
-          "#fd775d",
-          "#ffb4a4",
-          "#ffe9e4"
+          "#1e0001",
+          "#4c0107",
+          "#800212",
+          "#ae262b",
+          "#d64e4c",
+          "#f97872",
+          "#feb3ac",
+          "#ffe9e6"
         ]
       },
-      "aji": {
+      "marino": {
         "role": "secondary",
-        "displayName": "Ají",
-        "canonical": "#ffa51f",
+        "displayName": "Marino",
+        "canonical": "#303d71",
         "tonalRamp": [
-          "#140800",
-          "#371f00",
-          "#5e3800",
-          "#875406",
-          "#b3720d",
-          "#e19116",
-          "#fdba6b",
-          "#ffebd6"
-        ]
-      },
-      "maracuya": {
-        "role": "tertiary",
-        "displayName": "Maracuyá",
-        "canonical": "#f9cb1f",
-        "tonalRamp": [
-          "#100a00",
-          "#2f2400",
-          "#514004",
-          "#765e05",
-          "#9d7f0b",
-          "#c6a114",
-          "#e9c65a",
-          "#ffeebc"
-        ]
-      },
-      "palta": {
-        "role": "tertiary",
-        "displayName": "Palta",
-        "canonical": "#bcd84b",
-        "tonalRamp": [
-          "#090d00",
-          "#212900",
-          "#3c4800",
-          "#5a6a06",
-          "#788e0d",
-          "#9ab230",
-          "#bfd571",
-          "#e6f9ae"
-        ]
-      },
-      "trucha": {
-        "role": "tertiary",
-        "displayName": "Trucha",
-        "canonical": "#ff8d60",
-        "tonalRamp": [
-          "#1a0400",
-          "#431401",
-          "#712702",
-          "#a33b00",
-          "#ca5e31",
-          "#ec855d",
-          "#fdb69a",
-          "#ffe9e1"
-        ]
-      },
-      "morado": {
-        "role": "tertiary",
-        "displayName": "Morado",
-        "canonical": "#43103a",
-        "tonalRamp": [
-          "#180214",
-          "#3a1433",
-          "#5e2e54",
-          "#824b76",
-          "#a66c98",
-          "#c890ba",
-          "#e9b7dc",
-          "#ffe6f8"
-        ]
-      },
-      "mar": {
-        "role": "tertiary",
-        "displayName": "Mar",
-        "canonical": "#0b5e73",
-        "tonalRamp": [
-          "#000e13",
-          "#012a35",
-          "#004a5c",
-          "#216b80",
-          "#478da3",
-          "#70b0c5",
-          "#9dd3e5",
-          "#d7f4fe"
-        ]
-      },
-      "culantro": {
-        "role": "tertiary",
-        "displayName": "Culantro",
-        "canonical": "#1c683a",
-        "tonalRamp": [
-          "#001004",
-          "#002e13",
-          "#055027",
-          "#297243",
-          "#4d9464",
-          "#75b788",
-          "#a1d9b0",
-          "#d1fbdb"
+          "#050821",
+          "#192247",
+          "#323e6e",
+          "#4e5e94",
+          "#6e7fb8",
+          "#92a3da",
+          "#b8c7f8",
+          "#e8eeff"
         ]
       }
     },
@@ -220,7 +130,7 @@
       },
       {
         "name": "anillo-del-control",
-        "value": "0 0 0 3px #ffa51f",
+        "value": "0 0 0 3px #e35956",
         "purpose": "Aro del botón deslizante de la calculadora."
       }
     ],
@@ -272,12 +182,12 @@
   },
   "components": [
     {
-      "name": "Botón ají",
+      "name": "Botón coral",
       "kind": "button",
-      "refersTo": "boton-aji",
+      "refersTo": "boton-coral",
       "description": "La acción principal: siempre lleva a reservar.",
-      "html": "<a class=\"ds-btn-aji\" href=\"#\">Reservar</a>",
-      "css": ".ds-btn-aji { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #ffa51f; background: #ffa51f; color: #0b0a09; } .ds-btn-aji:hover { background: transparent; color: #ffa51f; } .ds-btn-aji:active { transform: translateY(1px); } .ds-btn-aji:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+      "html": "<a class=\"ds-btn-coral\" href=\"#\">Reservar</a>",
+      "css": ".ds-btn-coral { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #e35956; background: #e35956; color: #0b0a09; } .ds-btn-coral:hover { background: transparent; color: #e35956; } .ds-btn-coral:active { transform: translateY(1px); } .ds-btn-coral:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
       "name": "Botón crema",
@@ -285,23 +195,23 @@
       "refersTo": "boton-crema",
       "description": "Acción de apoyo sobre un campo oscuro.",
       "html": "<a class=\"ds-btn-crema\" href=\"#\">Preguntar en Surco</a>",
-      "css": ".ds-btn-crema { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #fbf1e0; background: #fbf1e0; color: #0b0a09; } .ds-btn-crema:hover { background: transparent; color: #fbf1e0; } .ds-btn-crema:active { transform: translateY(1px); } .ds-btn-crema:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+      "css": ".ds-btn-crema { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #f1f1e7; background: #f1f1e7; color: #0b0a09; } .ds-btn-crema:hover { background: transparent; color: #f1f1e7; } .ds-btn-crema:active { transform: translateY(1px); } .ds-btn-crema:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
       "name": "Botón de línea",
       "kind": "button",
       "refersTo": "boton-linea",
-      "description": "Segunda opción junto al botón ají, sobre nori.",
+      "description": "Segunda opción junto al botón coral, sobre nori.",
       "html": "<a class=\"ds-btn-linea\" href=\"#\">Pedir por Rappi</a>",
-      "css": ".ds-btn-linea { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #fbf1e0; background: transparent; color: #fbf1e0; } .ds-btn-linea:hover { background: #fbf1e0; color: #0b0a09; } .ds-btn-linea:active { transform: translateY(1px); } .ds-btn-linea:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+      "css": ".ds-btn-linea { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #f1f1e7; background: transparent; color: #f1f1e7; } .ds-btn-linea:hover { background: #f1f1e7; color: #0b0a09; } .ds-btn-linea:active { transform: translateY(1px); } .ds-btn-linea:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
       "name": "Botón oscuro",
       "kind": "button",
       "refersTo": "boton-oscuro",
-      "description": "Acción sobre un campo de ingrediente claro.",
+      "description": "Acción sobre un campo claro.",
       "html": "<button class=\"ds-btn-oscuro\" type=\"button\">Desarmar</button>",
-      "css": ".ds-btn-oscuro { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #0b0a09; background: #0b0a09; color: #fbf1e0; } .ds-btn-oscuro:hover { background: transparent; color: #0b0a09; } .ds-btn-oscuro:active { transform: translateY(1px); } .ds-btn-oscuro:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+      "css": ".ds-btn-oscuro { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #0b0a09; background: #0b0a09; color: #f1f1e7; } .ds-btn-oscuro:hover { background: transparent; color: #0b0a09; } .ds-btn-oscuro:active { transform: translateY(1px); } .ds-btn-oscuro:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
       "name": "Opción",
@@ -309,7 +219,7 @@
       "refersTo": "opcion",
       "description": "Botón de radio para local, plan y hora. Se llena de nori al elegirlo.",
       "html": "<label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-local\" checked><span>Miraflores</span></label> <label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-local\"><span>Surco</span></label>",
-      "css": ".ds-opcion { position: relative; display: inline-block; min-width: 9rem; cursor: pointer; color: #0b0a09; font: 700 1rem/1.2 'Onest Variable', system-ui, sans-serif; } .ds-opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-opcion span { display: grid; place-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #fbf1e0; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-opcion:hover span { background: #eddfc6; } .ds-opcion input:checked + span { background: #0b0a09; color: #fbf1e0; } .ds-opcion input:focus-visible + span { outline: 3px solid #ee4f33; outline-offset: 3px; }"
+      "css": ".ds-opcion { position: relative; display: inline-block; min-width: 9rem; cursor: pointer; color: #0b0a09; font: 700 1rem/1.2 'Onest Variable', system-ui, sans-serif; } .ds-opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-opcion span { display: grid; place-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #f1f1e7; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-opcion:hover span { background: #e1e1d2; } .ds-opcion input:checked + span { background: #0b0a09; color: #f1f1e7; } .ds-opcion input:focus-visible + span { outline: 3px solid #e35956; outline-offset: 3px; }"
     },
     {
       "name": "Campo",
@@ -317,7 +227,7 @@
       "refersTo": "campo",
       "description": "Texto y fecha de la comanda.",
       "html": "<label class=\"ds-campo\">Tu nombre<input type=\"text\" placeholder=\"Como quieras que te llamen\"></label>",
-      "css": ".ds-campo { display: grid; gap: 0.5rem; max-width: 22rem; color: #0b0a09; font: 800 1rem/1.3 'Onest Variable', system-ui, sans-serif; } .ds-campo input { width: 100%; height: 3.25rem; padding: 0 1rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #fffaf0; color: inherit; font: 600 1.0625rem/1 'Onest Variable', system-ui, sans-serif; box-sizing: border-box; } .ds-campo input::placeholder { color: #6a5c4b; font-weight: 400; } .ds-campo input:focus-visible { outline: 3px solid #ee4f33; outline-offset: 2px; } .ds-campo input[aria-invalid='true'] { border-color: #b3200c; }"
+      "css": ".ds-campo { display: grid; gap: 0.5rem; max-width: 22rem; color: #0b0a09; font: 800 1rem/1.3 'Onest Variable', system-ui, sans-serif; } .ds-campo input { width: 100%; height: 3.25rem; padding: 0 1rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #fbfbf6; color: inherit; font: 600 1.0625rem/1 'Onest Variable', system-ui, sans-serif; box-sizing: border-box; } .ds-campo input::placeholder { color: #5f5e55; font-weight: 400; } .ds-campo input:focus-visible { outline: 3px solid #e35956; outline-offset: 2px; } .ds-campo input[aria-invalid='true'] { border-color: #b3200c; }"
     },
     {
       "name": "Cabecera",
@@ -325,7 +235,7 @@
       "refersTo": "cabecera",
       "description": "Cinta de nori que cuelga del borde superior.",
       "html": "<nav class=\"ds-cinta\"><strong>KAI-TO</strong><a href=\"#\" aria-current=\"true\">Makis</a><a href=\"#\">Barra libre</a><a href=\"#\">Locales</a></nav>",
-      "css": ".ds-cinta { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.35rem; border-radius: 0 0 1.75rem 1.75rem; background: #0b0a09; color: #fbf1e0; font: 800 0.9375rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; } .ds-cinta strong { margin-right: auto; font-size: 1.375rem; font-weight: 900; } .ds-cinta a { display: block; padding: 0.9rem 0; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 3px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cinta a:hover, .ds-cinta a:focus-visible, .ds-cinta a[aria-current] { background-size: 100% 3px; } .ds-cinta a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+      "css": ".ds-cinta { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.35rem; border-radius: 0 0 1.75rem 1.75rem; background: #0b0a09; color: #f1f1e7; font: 800 0.9375rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; } .ds-cinta strong { margin-right: auto; font-size: 1.375rem; font-weight: 900; } .ds-cinta a { display: block; padding: 0.9rem 0; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 3px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cinta a:hover, .ds-cinta a:focus-visible, .ds-cinta a[aria-current] { background-size: 100% 3px; } .ds-cinta a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
       "name": "Etiqueta de origen",
@@ -333,7 +243,7 @@
       "refersTo": "etiqueta-peru",
       "description": "Dice de dónde viene cada capa del maki.",
       "html": "<span class=\"ds-origen ds-origen-peru\">Perú</span> <span class=\"ds-origen\">Japón</span>",
-      "css": ".ds-origen { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 99px; background: #fbf1e0; color: #0b0a09; font: 800 0.8125rem/1.1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 110%; } .ds-origen-peru { background: #ee4f33; }"
+      "css": ".ds-origen { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 99px; background: #f1f1e7; color: #0b0a09; font: 800 0.8125rem/1.1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 110%; } .ds-origen-peru { background: #e35956; }"
     },
     {
       "name": "Corte",
@@ -354,9 +264,9 @@
   ],
   "narrative": {
     "northStar": "El rollo",
-    "overview": "La página es un maki. Cerrada es Japón: negro nori, crema arroz y la geisha del logo en trazo grueso. Al abrirse es Perú: ají, rocoto, palta, maracuyá y maíz morado, cada uno a pantalla completa. El restaurante ya vive así, con neones de colores sobre una pared negra y una identidad en dos tintas.\n\nLa comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
+    "overview": "La página es un maki que se abre con el scroll, contado con los cuatro colores de Kaito: el negro de la pared de sus locales, y la crema, el rojo coral y el azul marino de su logo. Cada uno ocupa una pantalla entera. Los demás colores los pone la comida.\n\nLa comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
     "keyCharacteristics": [
-      "Campos de color de ingrediente que ocupan secciones enteras, siempre enmarcados por negro y crema.",
+      "Campos planos de coral y marino que ocupan secciones enteras, siempre separados por negro o crema.",
       "Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.",
       "El arco del corte de Kaito (lomo redondo, base plana) como ventana de foto, borde de sección e icono.",
       "Comida con volumen, interfaz sin sombras.",
@@ -365,12 +275,12 @@
     "rules": [
       {
         "name": "Regla del campo",
-        "body": "Un color de ingrediente llena un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca es degradado, borde decorativo ni fondo de tarjeta con texto.",
+        "body": "Coral y marino llenan un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca son degradado ni borde decorativo. En el visor, dos makis seguidos no comparten campo.",
         "section": "colors"
       },
       {
         "name": "Regla de la tinta",
-        "body": "Sobre arroz, ají, rocoto, maracuyá, palta y trucha se escribe en nori. Sobre nori, morado, mar y culantro se escribe en arroz. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#6a5c4b).",
+        "body": "Sobre crema y coral se escribe en negro. Sobre negro y marino se escribe en crema. El coral solo es letra sobre negro (5.5:1); sobre crema queda para la marca y sobre marino no se usa. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#5f5e55).",
         "section": "colors"
       },
       {
@@ -387,13 +297,14 @@
     "dos": [
       "**Do** mostrar el producto en cada sección: maki 3D, foto del restaurante o icono del corte.",
       "**Do** partir los titulares en una línea angosta (50 %) y una ancha (150 %), en mayúsculas.",
-      "**Do** usar un solo campo de ingrediente por sección y volver a nori o arroz entre dos campos fuertes.",
+      "**Do** usar un solo campo por sección y volver a negro o crema entre coral y marino.",
       "**Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.",
       "**Do** respetar `prefers-reduced-motion` con imágenes fijas del mismo maki.",
       "**Do** mantener los objetivos táctiles en 44px o más.",
       "**Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan."
     ],
     "donts": [
+      "**Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro.",
       "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.",
       "**Don't** usar rayos de sol naciente, dragones ni letras que imitan pinceladas asiáticas.",
       "**Don't** escribir en gris ni bajar la opacidad de un texto que se tiene que leer.",

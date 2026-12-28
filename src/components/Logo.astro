@@ -1,0 +1,6 @@
+---
+import { ruta } from '../lib/ruta';
+interface Props { alt?: string }
+const { alt = 'KAI-TO' } = Astro.props;
+---
+<img src={ruta('logo.svg')} alt={alt} width="400" height="400" />

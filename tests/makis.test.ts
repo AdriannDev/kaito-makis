@@ -25,6 +25,12 @@ test('no hay dos makis con el mismo id', () => {
   expect(new Set(makis.map((m) => m.id)).size).toBe(makis.length);
 });
 
+test('cada maki va sobre un color de Kaito, y dos seguidos no comparten color', () => {
+  const campos = makis.map((m) => m.field);
+  expect(['coral', 'marino', 'nori']).toEqual(expect.arrayContaining([...new Set(campos)]));
+  expect(campos.filter((c, i) => c === campos[(i + 1) % campos.length])).toEqual([]);
+});
+
 test.each(makis.map((m) => [m.name, m] as const))('%s tiene familia, color, letra, imágenes, icono y piezas 3D', (_, m) => {
   expect(families.map((f) => f.id)).toContain(m.family);
   expect(css).toContain(`--${m.field}:`);

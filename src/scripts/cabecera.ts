@@ -1,6 +1,7 @@
 /** Marca la sección actual, cierra el menú al elegir y esconde la barra móvil donde estorba. */
 export function cabecera() {
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-top] nav a')];
+  // solo los enlaces a secciones de esta misma página
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-top] nav a')].filter((a) => a.hash && a.pathname === location.pathname);
   const menu = document.querySelector<HTMLDetailsElement>('[data-menu]')!;
   const dock = document.querySelector<HTMLElement>('[data-dock]')!;
 
@@ -39,5 +40,8 @@ export function cabecera() {
     },
     { rootMargin: '-35% 0px -25% 0px' },
   );
-  for (const id of ['inicio', 'rollo', 'reserva']) cover.observe(document.getElementById(id)!);
+  for (const id of ['inicio', 'rollo', 'reserva']) {
+    const s = document.getElementById(id);
+    if (s) cover.observe(s);
+  }
 }

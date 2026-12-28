@@ -2,31 +2,28 @@
 @import '@fontsource-variable/onest/index.css';
 
 :root {
+  /* Los colores de Kaito: negro, crema, rojo coral y azul marino. No hay más. */
   --nori: #0b0a09;
-  --nori-2: #1d1916;
-  --arroz: #fbf1e0;
-  --arroz-2: #eddfc6;
-  --rocoto: #ee4f33;
-  --aji: #ffa51f;
-  --maracuya: #f9cb1f;
-  --palta: #bcd84b;
-  --trucha: #ff8d60;
-  --morado: #43103a;
-  --mar: #0b5e73;
-  --culantro: #1c683a;
+  --nori-2: #1d1b19;
+  --arroz: #f1f1e7;
+  --arroz-2: #e1e1d2;
+  --coral: #e35956;
+  --marino: #303d71;
 
   --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
   --body: 'Onest Variable', system-ui, sans-serif;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   /* con el celular echado, la muesca manda */
   --pad: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  --gap: clamp(5rem, 11vw, 10rem);
+  --gap: clamp(5.75rem, 11vw, 10rem);
+  /* diámetro del logo que cuelga de la cabecera */
+  --logo: clamp(4rem, 5.6vw, 5.25rem);
 
   /* El arco del corte, usado como ventana y como borde de sección */
   --arco: 50% 50% 14% 14% / 34% 34% 9% 9%;
 
   color-scheme: light;
-  accent-color: var(--rocoto);
+  accent-color: var(--coral);
   scrollbar-color: var(--arroz) var(--nori);
 }
 
@@ -41,7 +38,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: var(--aji); color: var(--nori); }
+::selection { background: var(--coral); color: var(--nori); }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -85,14 +82,14 @@ p { text-wrap: pretty; }
 .btn:active { transform: translateY(1px); }
 .btn.line { background: transparent; color: var(--b); }
 .btn.line:hover { background: var(--b); color: var(--t); }
-.btn.aji { --b: var(--aji); }
+.btn.coral { --b: var(--coral); }
 .btn.dark { --b: var(--nori); --t: var(--arroz); }
 @media (max-width: 26rem) { .btn { padding-inline: 1.1rem; font-stretch: 104%; } }
 @media (max-width: 22rem) { .btn { font-size: 0.9375rem; font-stretch: 90%; } }
 
 .skip {
   position: fixed; z-index: 60; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1.25rem;
-  background: var(--aji); color: var(--nori); border-radius: 999px; font-weight: 700;
+  background: var(--coral); color: var(--nori); border-radius: 999px; font-weight: 700;
   transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
