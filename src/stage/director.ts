@@ -311,9 +311,11 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     stage.frame(shot, reach);
     stage.render();
 
-    // Campo de color: aparece por donde ya pasó el rollo y se queda
-    const edge = p >= 0.5 || inVisor ? 0 : open > 0 && log ? 100 - (stage.project(log.bend.bodyX - 0.7, 0, middle).y / h) * 100 : 100;
-    tint.style.clipPath = `inset(0 0 ${Math.max(0, Math.min(100, edge)).toFixed(2)}% 0)`;
+    // Campo de color: sale de atrás del rollo cuando se abre, lo sigue hacia abajo y se queda
+    const line = useLog && log ? clamp(stage.project(log.bend.bodyX - 0.7, 0, middle).y / h) * 100 : 100;
+    const above = inVisor ? 0 : line * (1 - soft(p, 0.25, 0.3));
+    const below = inVisor ? 0 : (100 - line) * (1 - soft(p, 0.46, 0.5));
+    tint.style.clipPath = `inset(${above.toFixed(2)}% 0 ${below.toFixed(2)}% 0)`;
     paintField(inVisor && c > 0.35 ? visor.root.style.getPropertyValue('--c') : `var(--${hero.field})`);
 
     // Letras del rollo
