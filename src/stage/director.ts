@@ -12,6 +12,7 @@ import { blend, mix, Stage, type Shot } from './stage';
 
 const BASE = ruta('cocina/');
 const RAD = Math.PI / 180;
+const TAU = 2 * Math.PI;
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -112,6 +113,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const change = async (m: Maki, dir: number) => {
     wanted = m;
     asked = m.id;
+    // el nuevo se presenta de frente, aunque el anterior haya quedado girado
+    spinTo = TAU * Math.round(spinTo / TAU);
     try {
       const layers = await cook(m);
       if (wanted !== m) return;
@@ -275,7 +278,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     let whirl = 0;
     if (swap < 1) {
       swap = Math.min(1, swap + dt / 0.95);
-      whirl = swapDir * 2 * Math.PI * out(swap);
+      whirl = swapDir * TAU * out(swap);
       if (next && swap > 0.14) {
         solo.dress(next);
         worn = wanted;
