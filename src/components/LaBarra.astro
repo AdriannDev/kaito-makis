@@ -83,12 +83,12 @@ const plato = (id: string) => platos.find((p) => p.id === id)!;
     .fila { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; margin-top: 2.5rem; }
     li { grid-column: span 1; }
     li.ancho { grid-column: 1 / -1; margin-bottom: 2.5rem; order: -1; }
-    li.ancho .hueco { height: 74vw; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
-    .hueco { height: 52vw; }
+    /* cada tramo de barra se pasa hasta el borde: se tocan entre sí y la barra queda entera */
+    .hueco, li:first-child .hueco, li:last-child .hueco { height: 52vw; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+    li.ancho .hueco { height: 74vw; }
     li:last-child:nth-child(4) { grid-column: 1 / -1; margin-top: 2.5rem; }
     li:last-child:nth-child(4) .hueco { height: 78vw; }
     li:last-child:nth-child(4) .ventana { width: 62%; height: 100%; }
     li p { font-size: 0.9375rem; }
-    li:not(.ancho):first-child .hueco { margin-left: calc(var(--pad) * -1); padding-left: var(--pad); }
   }
 </style>
