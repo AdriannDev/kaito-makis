@@ -1,6 +1,5 @@
 // node tools/lab/shot.mjs salida.png "query" [ancho] [alto]
-import { createRequire } from 'node:module';
-const { chromium } = createRequire('/')('playwright');
+import { chromium } from './navegador.mjs';
 const jobs = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (let i = 0; i < jobs.length; i += 4) {

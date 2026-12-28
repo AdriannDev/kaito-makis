@@ -1,10 +1,9 @@
 // Genera public/quietos/*.webp con el motor 3D. Antes: npm run lab
 // node tools/lab/fijas.mjs [id…]
 import { mkdirSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import sharp from 'sharp';
+import { chromium } from './navegador.mjs';
 
-const { chromium } = createRequire('/')('playwright');
 const makis = JSON.parse(readFileSync('src/data/makis.json', 'utf8')).map((m) => m.id);
 const pick = process.argv.slice(2);
 const jobs = (pick.length ? pick : ['portada', 'rollo', ...makis]).map((id) => ({

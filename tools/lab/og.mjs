@@ -1,8 +1,7 @@
 // Genera public/og.jpg (la imagen que sale al compartir el enlace). Antes: npm run dev
-import { createRequire } from 'node:module';
 import sharp from 'sharp';
+import { chromium } from './navegador.mjs';
 
-const { chromium } = createRequire('/')('playwright');
 const browser = await chromium.launch({ args: ['--disable-gpu'] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
 await page.goto('http://localhost:4321/', { waitUntil: 'load' });
