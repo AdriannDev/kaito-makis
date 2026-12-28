@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import display from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
+import body from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+import combos from '../data/combos.json';
+import { soles } from '../lib/barra';
+import { locales } from '../lib/hours';
+import { ruta } from '../lib/ruta';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+// Sin dominio definido (SITE_URL) la web funciona igual, pero no afirma cuál es su dirección
+const url = Astro.site && new URL(import.meta.env.BASE_URL, Astro.site).href;
+const image = Astro.site ? new URL(ruta('og.jpg'), Astro.site).href : ruta('og.jpg');
+const day = (d: string[], [opens, closes]: [string, string]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d, opens, closes });
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': locales.map((l) => ({
+    '@type': 'Restaurant',
+    '@id': `${url ?? ''}#local-${l.id}`,
+    name: `KAI-TO Barra Fusión ${l.name}`,
+    url,
+    image: url && image,
+    telephone: l.phone,
+    servesCuisine: ['Sushi', 'Nikkei', 'Japonesa', 'Peruana'],
+    priceRange: `${soles(combos[0].price)} a ${soles(combos[combos.length - 1].price)}`,
+    acceptsReservations: true,
+    hasMenu: url && `${url}#makis`,
+    hasMap: l.maps,
+    address: { '@type': 'PostalAddress', streetAddress: l.geo.street, addressLocality: l.geo.district, addressRegion: 'Lima', addressCountry: 'PE' },
+    openingHoursSpecification: [
+      day(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], l.hours.weekdays),
+      day(['Sunday'], l.hours.sunday),
+    ],
+    sameAs: ['https://www.instagram.com/kaitosushipe/', 'https://www.tiktok.com/@kaitosushi.pe'],
+  })),
+};
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {url && <link rel="canonical" href={url} />}
+    <link rel="icon" href={ruta('favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="KAI-TO" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

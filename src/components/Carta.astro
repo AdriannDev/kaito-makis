@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import combos from '../data/combos.json';
+import { soles } from '../lib/barra';
+import { enLetras, families, makis } from '../lib/makis';
+import { ruta } from '../lib/ruta';
+import crocante from '../assets/fotos/crocante.jpg';
+import hilos from '../assets/fotos/hilos.jpg';
+import fuego from '../assets/fotos/fuego.jpg';
+import kani from '../assets/fotos/kani.jpg';
+import oriental from '../assets/fotos/oriental.jpg';
+
+const cuantos = enLetras(makis.length);
+const fotos = {
+  cevichero: { src: crocante, alt: 'Makis con salsa cremosa y chicharrón crocante encima, en plato de piedra clara', at: '45% 40%' },
+  criollo: { src: hilos, alt: 'Makis con lomo y plátano, salsa verde e hilos de camote encima', at: '40% 50%' },
+  gratinado: { src: fuego, alt: 'Fuego sobre una fila de makis recién armados', at: '50% 45%' },
+  picante: { src: kani, alt: 'Makis cubiertos con pulpa de cangrejo picante', at: '50% 50%' },
+  fresco: { src: oriental, alt: 'Maki Oriental con hilos crocantes encima', at: '50% 50%' },
+};
+---
+<section class="carta solid" id="carta" aria-labelledby="carta-t">
+  <header>
+    <h2 id="carta-t" class="wide">{cuantos[0].toUpperCase() + cuantos.slice(1)} makis</h2>
+    <div>
+      <p class="precio"><strong class="tight num">{soles(combos[0].price)}</strong> <span>los {combos[0].cortes} cortes, el que elijas</span></p>
+      <p class="pista">Toca uno para verlo de cerca<span>, girarlo y desarmarlo</span>.</p>
+    </div>
+  </header>
+
+  {families.map((f) => (
+    <article class="fam">
+      <div class="foto"><Image src={fotos[f.id].src} alt={fotos[f.id].alt} widths={[420, 640, 900]} sizes="(max-width: 52rem) 92vw, 36vw" style={`object-position: ${fotos[f.id].at}`} loading="lazy" /></div>
+      <div class="lista">
+        <h3 class="wide">{f.name}</h3>
+        <p>{f.text}</p>
+        <ul>
+          {makis.filter((m) => m.family === f.id).map((m) => (
+            <li>
+              <a href="#makis" data-ver={m.id}>
+                <span class="t" style={`background: var(--${m.field})`}><img src={ruta(`quietos/mini/${m.id}.webp`)} alt="" width="224" height="252" loading="lazy" /></span>
+                <span class:list={['n', { largo: m.name.length > 16 }]}>{m.name}{m.isNew && <em>Nuevo</em>}</span>
+                <span class="i"><b>Por dentro</b> {m.inside.join(', ').toLowerCase()}</span>
+                <span class="i"><b>Por fuera</b> {m.outside.join(', ').toLowerCase()}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .carta { margin-top: -100svh; background: var(--arroz); color: var(--nori); padding: var(--gap) var(--pad); border-radius: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem) 0 0; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; }
+  h2 { font-size: clamp(2.1rem, 7.2vw, 7.5rem); }
+  .precio { display: flex; align-items: end; gap: 0.75rem; font-weight: 600; line-height: 1.2; }
+  .precio strong { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.8; }
+  .precio span { max-width: 9rem; }
+  .pista { margin-top: 1.1rem; max-width: 17.5rem; line-height: 1.4; }
+  :global(html:not(.js-3d)) .pista span, :global(html:not(.js)) .pista { display: none; }
+
+  .fam { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3.5rem, 8vw, 7rem); align-items: start; }
+  .foto { position: sticky; top: 6rem; height: min(34rem, calc(100svh - 8rem)); overflow: hidden; border-radius: var(--arco); background: var(--arroz-2); }
+  .foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  h3 { font-size: clamp(1.5rem, 3vw, 2.75rem); }
+  .lista > p { margin-top: 0.6rem; font-size: 1.125rem; }
+
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0.25rem 1rem; margin: 1.5rem -0.75rem 0; }
+  a {
+    display: grid; grid-template: auto auto 1fr / 6.25rem 1fr; column-gap: 1.1rem; align-content: start; height: 100%; padding: 0.75rem;
+    text-decoration: none; border-radius: 1.25rem; transition: background 0.3s var(--out);
+  }
+  .t { grid-row: 1 / 4; align-self: start; border-radius: 1.1rem; overflow: hidden; }
+  .t img { width: 100%; transition: scale 0.5s var(--out); transform-origin: 50% 90%; }
+  .n { margin-top: 0.35rem; font: 900 1.375rem/1.05 var(--display); font-stretch: 75%; text-transform: uppercase; transition: font-stretch 0.45s var(--out); white-space: nowrap; }
+  .n em {
+    display: inline-block; margin-left: 0.6em; padding: 0.3em 0.6em; border-radius: 99px; background: var(--rocoto); vertical-align: 0.25em;
+    font: 800 0.6875rem/1 var(--body); text-transform: none;
+  }
+  .i { font-size: 0.9375rem; line-height: 1.4; }
+  .n + .i { margin-top: 0.4rem; }
+  .i b { font-weight: 800; }
+  a:hover, a:focus-visible { background: var(--arroz-2); }
+  a:hover img, a:focus-visible img { scale: 1.12; }
+  /* un nombre largo pasa a dos líneas y no se ensancha: taparía al vecino */
+  .n.largo { white-space: normal; }
+  @media (min-width: 52rem) { a:is(:hover, :focus-visible) .n:not(.largo) { font-stretch: 100%; } }
+
+  @media (max-width: 52rem) {
+    header { grid-template-columns: minmax(0, 1fr); }
+    .fam { grid-template-columns: 1fr; gap: 1.5rem; }
+    .foto { position: static; height: 72vw; max-height: 26rem; }
+    .n { white-space: normal; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Wordmark from './Wordmark.astro';
+const links = [['#makis', 'Makis'], ['#barra', 'La barra'], ['#barra-libre', 'Barra libre'], ['#en-casa', 'Rappi'], ['#barcos', 'Barcos'], ['#locales', 'Locales']];
+---
+<header class="top" data-top>
+  <a class="logo" href="#inicio" aria-label="KAI-TO, ir al inicio"><Wordmark /></a>
+  <nav aria-label="Principal">
+    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+  </nav>
+  <a class="btn aji" href="#reserva">Reservar</a>
+  <details class="menu" data-menu>
+    <summary>Menú</summary>
+    <ul>{links.map(([h, t]) => <li><a class="wide" href={h}>{t}</a></li>)}<li><a class="wide" href="#reserva">Reservar</a></li></ul>
+  </details>
+</header>
+
+<div class="dock" data-dock>
+  <a class="btn aji" href="#reserva">Reservar</a>
+  <a class="btn" href="#en-casa">Pedir por Rappi</a>
+</div>
+
+<style>
+  /* La cabecera es una cinta de nori que cuelga del borde: siempre negra, siempre legible */
+  .top {
+    --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
+    position: fixed; z-index: 20; top: 0; left: var(--edge); right: var(--edge);
+    display: flex; align-items: center; gap: 2rem; padding: 0.6rem 0.6rem 0.6rem calc(var(--pad) - var(--edge)); border-radius: 0 0 1.75rem 1.75rem;
+    background: var(--nori); color: var(--arroz);
+  }
+  .logo { width: clamp(5.25rem, 7.6vw, 7rem); padding-block: 0.8rem; }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: clamp(1rem, 2vw, 1.9rem); }
+  nav a {
+    display: block; padding: 0.7rem 0; font: 800 0.9375rem/1 var(--display); font-stretch: 100%; text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.3rem) / 0 3px no-repeat; transition: background-size 0.35s var(--out);
+  }
+  nav a:hover, nav a:focus-visible, nav a[aria-current] { background-size: 100% 3px; }
+  .top .btn { min-height: 2.75rem; padding: 0.5rem 1.25rem; font-size: 0.9375rem; }
+  .menu { display: none; }
+
+  .dock {
+    position: fixed; z-index: 21; inset: auto 0 0; display: none; grid-template-columns: 1fr 1.25fr; gap: 0.5rem;
+    padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom)); background: var(--nori);
+    transition: transform 0.45s var(--out), visibility 0.45s;
+  }
+  .dock[data-hide] { transform: translateY(101%); visibility: hidden; }
+  .dock .btn { padding-inline: 0.5rem; font-stretch: 100%; }
+
+  @media (max-width: 60rem) {
+    nav, .top > .btn { display: none; }
+    .top { --edge: 0px; justify-content: space-between; padding-right: var(--pad); }
+    .menu { display: block; }
+    summary {
+      display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; cursor: pointer; list-style: none;
+      font: 800 0.9375rem/1 var(--display); font-stretch: 110%; background: var(--arroz); color: var(--nori);
+    }
+    summary::-webkit-details-marker { display: none; }
+    /* al abrirse, la misma cinta se sigue desenrollando */
+    .top:has(.menu[open]) { border-radius: 0; }
+    .menu ul { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 0.5rem var(--pad) 1.25rem; border-radius: 0 0 1.75rem 1.75rem; background: var(--nori); max-height: calc(100svh - 5rem); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 0 0 100vmax rgb(11 10 9 / 0.72); clip-path: inset(0 -100vmax -100vmax); }
+    .menu li + li { border-top: 2px solid var(--nori-2); }
+    .menu a { display: block; padding: 0.95rem 0; font-size: 1.5rem; text-decoration: none; }
+  }
+  @media (max-width: 52rem) { .dock { display: grid; } }
+  @media (max-height: 34rem) and (min-aspect-ratio: 1) { .dock { display: none; } }
+</style>

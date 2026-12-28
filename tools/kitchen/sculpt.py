@@ -1,16 +1,20 @@
 """Herramientas de esculpido: ruido, SDF a malla, coberturas sobre el maki y oclusión.
 
-Espacio de trabajo: el maki mide 1.0 de radio y T de grosor; el eje del rollo es Z y +Y es arriba.
+El corte de Kaito no es redondo: es un arco alto de base plana. Se define como la envolvente de
+tres círculos, igual que en src/stage/profile.ts. Medio ancho = 1, base en y = 0, eje del rollo = Z.
 """
 import numpy as np
 import fast_simplification
 import trimesh
 from skimage import measure
 
-T = 0.92          # grosor de un corte
-N_EXP = 2.7       # exponente de la superelipse: el maki prensado no es un círculo perfecto
-R_NORI = 0.72     # radio exterior del alga
-R_FILL = 0.685    # radio útil del relleno
+T = 0.98                 # grosor de un corte
+XB, YB, RB = 0.5, 0.5, 0.5   # círculos de la base
+YT, RT = 1.84, 0.80          # círculo del lomo
+TOP = YT + RT
+RICE = 0.25              # espesor del arroz
+NORI = 0.028             # espesor del alga
+INNER = RICE + NORI + 0.012  # donde empieza el relleno
 
 rng = np.random.default_rng(11)
 
@@ -138,49 +142,100 @@ def rot_x(a):
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 
 
-# ---------------------------------------------------------------- superelipse
-def se(x, y, n=N_EXP):
-    return (np.abs(x) ** n + np.abs(y) ** n) ** (1 / n)
+# ---------------------------------------------------------------- arco del corte
+_D = np.hypot(XB, YT - YB)
+_PHI = np.arctan2(YB - YT, XB) + np.arccos((RT - RB) / _D)   # normal del costado
+_L1 = RT * (np.pi / 2 - _PHI)
+_L2 = np.sqrt(_D ** 2 - (RT - RB) ** 2)
+_L3 = RB * (_PHI + np.pi / 2)
+HALF = _L1 + _L2 + _L3 + XB      # medio perímetro
 
 
-def se_point(alpha, off=0.0, n=N_EXP, r=1.0):
-    """Punto de la superficie del rollo. alpha=0 es arriba; off empuja hacia afuera."""
-    sx, cy = np.sin(alpha), np.cos(alpha)
-    k = r / (np.abs(sx) ** n + np.abs(cy) ** n) ** (1 / n)
-    x, y = sx * k, cy * k
-    nx = np.sign(x) * np.abs(x / r) ** (n - 1)
-    ny = np.sign(y) * np.abs(y / r) ** (n - 1)
-    ln = np.sqrt(nx * nx + ny * ny) + 1e-9
-    return x + nx / ln * off, y + ny / ln * off, nx / ln, ny / ln
+def _capsule2(x, y, ax, ay, bx, by, ra, rb):
+    px, py, bx, by = x - ax, y - ay, bx - ax, by - ay
+    h = bx * bx + by * by
+    qx = np.abs((px * by - py * bx) / h)
+    qy = (px * bx + py * by) / h
+    b = ra - rb
+    cx = np.sqrt(h - b * b)
+    k = cx * qy - b * qx
+    m = cx * qx + b * qy
+    n = qx * qx + qy * qy
+    return np.where(k < 0, np.sqrt(h * n) - ra,
+                    np.where(k > cx, np.sqrt(np.maximum(h * (n + 1 - 2 * qy), 0)) - rb, m - ra))
+
+
+def arch(x, y, inset=0.0):
+    """Distancia con signo al arco, metido `inset` hacia adentro."""
+    rb, rt = RB - inset, RT - inset
+    d = np.minimum(_capsule2(x, y, 0, YT, XB, YB, rt, rb), _capsule2(x, y, 0, YT, -XB, YB, rt, rb))
+    d = np.minimum(d, _capsule2(x, y, -XB, YB, XB, YB, rb, rb))
+    inside = (y > YB) & (np.abs(x) < XB * (YT - y) / (YT - YB))
+    return np.where(inside, np.minimum(d, -0.25), d)
+
+
+def arch_at(t, off=0.0):
+    """Punto del contorno a `t` de arco desde el lomo (positivo a la derecha); off empuja hacia afuera."""
+    t = np.asarray(t, float)
+    s, a = np.sign(t), np.minimum(np.abs(t), HALF)
+    ph = np.pi / 2 - a / RT
+    x, y = RT * np.cos(ph), YT + RT * np.sin(ph)
+    nx, ny = np.cos(ph), np.sin(ph)
+    c, sn = np.cos(_PHI), np.sin(_PHI)
+    u = a - _L1
+    m = u > 0
+    x = np.where(m, RT * c + sn * u, x); y = np.where(m, YT + RT * sn - c * u, y)
+    nx = np.where(m, c, nx); ny = np.where(m, sn, ny)
+    u = a - _L1 - _L2
+    m = u > 0
+    p2 = _PHI - u / RB
+    x = np.where(m, XB + RB * np.cos(p2), x); y = np.where(m, YB + RB * np.sin(p2), y)
+    nx = np.where(m, np.cos(p2), nx); ny = np.where(m, np.sin(p2), ny)
+    u = a - _L1 - _L2 - _L3
+    m = u > 0
+    x = np.where(m, XB - u, x); y = np.where(m, 0.0, y)
+    nx = np.where(m, 0.0, nx); ny = np.where(m, -1.0, ny)
+    s = np.where(s == 0, 1, s)
+    return s * (x + nx * off), y + ny * off, s * nx, ny
 
 
 # ---------------------------------------------------------------- mallas
 class Part:
-    def __init__(self, v, f, n, c, ao=None):
+    """Malla con color, oclusión y fx por vértice. fx = (brillo, relieve, translucidez)."""
+
+    def __init__(self, v, f, n, c, ao=None, fx=(0.5, 0.0, 0.2)):
         self.v = np.asarray(v, np.float32)
         self.f = np.asarray(f, np.uint32)
         self.n = np.asarray(n, np.float32)
         self.c = np.clip(np.asarray(c, np.float32), 0, 1)
+        if self.c.ndim == 1:
+            self.c = np.tile(self.c, (len(self.v), 1))
         self.ao = np.ones(len(self.v), np.float32) if ao is None else ao
+        fx = np.asarray(fx, np.float32)
+        self.fx = np.tile(fx, (len(self.v), 1)) if fx.ndim == 1 else fx
 
     def moved(self, t=(0, 0, 0), rot=None, s=1.0):
-        v = self.v * s
+        v = self.v * np.asarray(s, np.float32)
         n = self.n
         if rot is not None:
             v = v @ rot.T
             n = n @ rot.T
-        return Part(v + np.asarray(t, np.float32), self.f, n, self.c, self.ao.copy())
+        return Part(v + np.asarray(t, np.float32), self.f.copy(), n, self.c.copy(), self.ao.copy(), self.fx.copy())
+
+    def tri(self):
+        return trimesh.Trimesh(self.v, self.f, process=False)
 
 
 def join(parts):
-    v, f, n, c, a, o = [], [], [], [], [], 0
+    v, f, n, c, a, x, o = [], [], [], [], [], [], 0
     for p in parts:
-        v.append(p.v); n.append(p.n); c.append(p.c); a.append(p.ao); f.append(p.f + o)
+        v.append(p.v); n.append(p.n); c.append(p.c); a.append(p.ao); x.append(p.fx); f.append(p.f + o)
         o += len(p.v)
-    return Part(np.concatenate(v), np.concatenate(f), np.concatenate(n), np.concatenate(c), np.concatenate(a))
+    cat = np.concatenate
+    return Part(cat(v), cat(f), cat(n), cat(c), cat(a), cat(x))
 
 
-def polygonize(sdf, lo, hi, res, color, tris=4000, chunk=400000):
+def polygonize(sdf, lo, hi, res, color, tris=None, chunk=400000):
     lo, hi = np.asarray(lo, float), np.asarray(hi, float)
     dims = np.ceil((hi - lo) / res).astype(int) + 1
     ax = [lo[i] + np.arange(dims[i]) * res for i in range(3)]
@@ -191,13 +246,15 @@ def polygonize(sdf, lo, hi, res, color, tris=4000, chunk=400000):
     v, f, _, _ = measure.marching_cubes(D, 0.0, spacing=(res, res, res))
     v = v + lo - res
     f = f[:, ::-1]
-    if len(f) > tris:
+    if tris and len(f) > tris:
         v, f = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tris, agg=4)
     v = v.astype(float)
     e = res * 0.8
     g = np.stack([sdf(v + np.eye(3)[i] * e) - sdf(v - np.eye(3)[i] * e) for i in range(3)], 1)
     n = g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-9)
-    return orient(Part(v, f, n, color(v, n)))
+    out = color(v, n)
+    c, fx = out if isinstance(out, tuple) else (out, (0.5, 0.0, 0.2))
+    return orient(Part(v, f, n, c, None, fx))
 
 
 def orient(p):
@@ -223,15 +280,15 @@ def grid_normals(P):
     return n / (np.linalg.norm(n, axis=2, keepdims=True) + 1e-9)
 
 
-def drape(th, color, amax=1.45, zmax=T / 2 + 0.03, nu=110, nv=64, base=0.0, cut=0.002, under=True):
+def drape(th, color, amax=1.45, zmax=T / 2 + 0.03, nu=150, nv=84, base=0.0, cut=0.002, under=True):
     """Lámina apoyada sobre el lomo del maki: th(a, z, p) da el grosor en cada punto."""
     a = np.linspace(-amax, amax, nu)
     z = np.linspace(-zmax, zmax, nv)
     A, Z = np.meshgrid(a, z, indexing='ij')
-    bx, by, _, _ = se_point(A, 0.0)
+    bx, by, _, _ = arch_at(A, 0.0)
     P0 = np.stack([bx, by, Z], 2)
     H = th(A.ravel(), Z.ravel(), P0.reshape(-1, 3)).reshape(A.shape)
-    x, y, nx, ny = se_point(A, base + np.maximum(H, 0))
+    x, y, nx, ny = arch_at(A, base + np.maximum(H, 0))
     P = np.stack([x, y, Z], 2)
     N = grid_normals(P)
     if N[nu // 2, nv // 2, 1] < 0:
@@ -246,7 +303,7 @@ def drape(th, color, amax=1.45, zmax=T / 2 + 0.03, nu=110, nv=64, base=0.0, cut=
     if under:
         st = 3
         A2, Z2, H2 = A[::st, ::st], Z[::st, ::st], H[::st, ::st]
-        x, y, nx, ny = se_point(A2, base - 0.012)
+        x, y, nx, ny = arch_at(A2, base - 0.012)
         V2 = np.stack([x, y, Z2], 2).reshape(-1, 3)
         N2 = -np.stack([nx, ny, 0 * nx], 2).reshape(-1, 3)
         F2 = grid_faces(*A2.shape)
@@ -260,7 +317,7 @@ def _compact(p):
     used = np.unique(p.f)
     m = np.full(len(p.v), -1, np.int64)
     m[used] = np.arange(len(used))
-    return Part(p.v[used], m[p.f], p.n[used], p.c[used], p.ao[used])
+    return Part(p.v[used], m[p.f], p.n[used], p.c[used], p.ao[used], p.fx[used])
 
 
 def tube(path, rad, sides=7, color=None, cap=True):
@@ -291,24 +348,39 @@ def tube(path, rad, sides=7, color=None, cap=True):
     return orient(Part(V, np.array(F), Nn, col))
 
 
-def bake_ao(p, rays=72, dist=0.55, strength=1.0, seed=3):
-    """Oclusión ambiental por vértice con trazado de rayos contra la propia pieza."""
-    m = trimesh.Trimesh(p.v, p.f, process=False)
+def bake_ao(p, others=(), rays=48, dist=0.45, strength=1.0, floor=0.0, seed=3):
+    """Oclusión ambiental por vértice: rayos contra la propia pieza y sus vecinas."""
     from trimesh.ray.ray_pyembree import RayMeshIntersector
-    it = RayMeshIntersector(m)
+    occl = trimesh.util.concatenate([p.tri()] + [o.tri() if isinstance(o, Part) else o for o in others])
+    it = RayMeshIntersector(occl)
     r = np.random.default_rng(seed)
     d = r.normal(size=(rays, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True)
     occ = np.zeros(len(p.v)); w = np.zeros(len(p.v))
+    o = p.v + p.n * 0.006
     for k in range(rays):
         c = p.n @ d[k]
         dirs = np.where(c[:, None] < 0, -d[k], d[k])
         c = np.abs(c)
-        o = p.v + p.n * 0.006
         loc, idx, _ = it.intersects_location(o, dirs, multiple_hits=False)
         hit = np.zeros(len(p.v))
         if len(idx):
-            L = np.linalg.norm(loc - o[idx], axis=1)
-            hit[idx] = np.clip(1 - L / dist, 0, 1)
+            hit[idx] = np.clip(1 - np.linalg.norm(loc - o[idx], axis=1) / dist, 0, 1)
         occ += hit * c; w += c
-    p.ao = np.clip(1 - strength * occ / np.maximum(w, 1e-6), 0, 1).astype(np.float32)
+    p.ao = np.clip(1 - strength * occ / np.maximum(w, 1e-6), floor, 1).astype(np.float32)
     return p
+
+
+def save(folder, name, nodes):
+    """Vuelca las piezas en crudo; pack.mjs las simplifica y las pasa a GLB."""
+    import json, pathlib
+    out = pathlib.Path(folder); out.mkdir(parents=True, exist_ok=True)
+    head, blob = [], b''
+    for key, p in nodes.items():
+        rgba = np.concatenate([p.c, p.ao[:, None]], 1)
+        fx = np.concatenate([p.fx, np.zeros((len(p.v), 1), np.float32)], 1)
+        head.append(dict(name=key, nv=len(p.v), nf=len(p.f), at=len(blob)))
+        for arr in (p.v.astype('<f4'), p.n.astype('<f4'), (np.clip(rgba, 0, 1) * 255 + .5).astype('u1'),
+                    (np.clip(fx, 0, 1) * 255 + .5).astype('u1'), p.f.astype('<u4')):
+            blob += arr.tobytes()
+    (out / f'{name}.json').write_text(json.dumps(head))
+    (out / f'{name}.bin').write_bytes(blob)

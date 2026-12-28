@@ -1,0 +1,6 @@
+{
+  "2026-12-24": { "close": "18:30", "label": "Nochebuena" },
+  "2026-12-25": { "closed": true, "label": "Navidad" },
+  "2026-12-31": { "close": "19:30", "label": "31 de diciembre" },
+  "2027-01-01": { "closed": true, "label": "Año Nuevo" }
+}

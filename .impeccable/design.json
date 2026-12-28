@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T05:40:57Z",
+  "title": "Design System: KAI-TO Barra Fusión",
+  "extensions": {
+    "colorMeta": {
+      "nori": {
+        "role": "primary",
+        "displayName": "Nori",
+        "canonical": "#0b0a09",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262524",
+          "#434240",
+          "#62615f",
+          "#838280",
+          "#a6a5a3",
+          "#cac9c8",
+          "#efeeed"
+        ]
+      },
+      "nori-2": {
+        "role": "neutral",
+        "displayName": "Nori 2",
+        "canonical": "#1d1916",
+        "tonalRamp": [
+          "#0d0b09",
+          "#282422",
+          "#45413e",
+          "#65605c",
+          "#86817d",
+          "#a9a4a0",
+          "#cdc8c5",
+          "#f1eeeb"
+        ]
+      },
+      "arroz": {
+        "role": "primary",
+        "displayName": "Arroz",
+        "canonical": "#fbf1e0",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a241a",
+          "#484134",
+          "#686052",
+          "#8a8172",
+          "#aca495",
+          "#d0c8bb",
+          "#f4eee4"
+        ]
+      },
+      "arroz-2": {
+        "role": "neutral",
+        "displayName": "Arroz 2",
+        "canonical": "#eddfc6",
+        "tonalRamp": [
+          "#100a03",
+          "#2c2415",
+          "#4b402d",
+          "#6c604a",
+          "#8d816a",
+          "#b0a38e",
+          "#d2c8b5",
+          "#f6eddf"
+        ]
+      },
+      "rocoto": {
+        "role": "secondary",
+        "displayName": "Rocoto",
+        "canonical": "#ee4f33",
+        "tonalRamp": [
+          "#1e0100",
+          "#4a0700",
+          "#7b1604",
+          "#b12103",
+          "#e04327",
+          "#fd775d",
+          "#ffb4a4",
+          "#ffe9e4"
+        ]
+      },
+      "aji": {
+        "role": "secondary",
+        "displayName": "Ají",
+        "canonical": "#ffa51f",
+        "tonalRamp": [
+          "#140800",
+          "#371f00",
+          "#5e3800",
+          "#875406",
+          "#b3720d",
+          "#e19116",
+          "#fdba6b",
+          "#ffebd6"
+        ]
+      },
+      "maracuya": {
+        "role": "tertiary",
+        "displayName": "Maracuyá",
+        "canonical": "#f9cb1f",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2400",
+          "#514004",
+          "#765e05",
+          "#9d7f0b",
+          "#c6a114",
+          "#e9c65a",
+          "#ffeebc"
+        ]
+      },
+      "palta": {
+        "role": "tertiary",
+        "displayName": "Palta",
+        "canonical": "#bcd84b",
+        "tonalRamp": [
+          "#090d00",
+          "#212900",
+          "#3c4800",
+          "#5a6a06",
+          "#788e0d",
+          "#9ab230",
+          "#bfd571",
+          "#e6f9ae"
+        ]
+      },
+      "trucha": {
+        "role": "tertiary",
+        "displayName": "Trucha",
+        "canonical": "#ff8d60",
+        "tonalRamp": [
+          "#1a0400",
+          "#431401",
+          "#712702",
+          "#a33b00",
+          "#ca5e31",
+          "#ec855d",
+          "#fdb69a",
+          "#ffe9e1"
+        ]
+      },
+      "morado": {
+        "role": "tertiary",
+        "displayName": "Morado",
+        "canonical": "#43103a",
+        "tonalRamp": [
+          "#180214",
+          "#3a1433",
+          "#5e2e54",
+          "#824b76",
+          "#a66c98",
+          "#c890ba",
+          "#e9b7dc",
+          "#ffe6f8"
+        ]
+      },
+      "mar": {
+        "role": "tertiary",
+        "displayName": "Mar",
+        "canonical": "#0b5e73",
+        "tonalRamp": [
+          "#000e13",
+          "#012a35",
+          "#004a5c",
+          "#216b80",
+          "#478da3",
+          "#70b0c5",
+          "#9dd3e5",
+          "#d7f4fe"
+        ]
+      },
+      "culantro": {
+        "role": "tertiary",
+        "displayName": "Culantro",
+        "canonical": "#1c683a",
+        "tonalRamp": [
+          "#001004",
+          "#002e13",
+          "#055027",
+          "#297243",
+          "#4d9464",
+          "#75b788",
+          "#a1d9b0",
+          "#d1fbdb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "angosta": {
+        "displayName": "Angosta",
+        "purpose": "Primera línea de los titulares, precios y totales."
+      },
+      "ancha": {
+        "displayName": "Ancha",
+        "purpose": "Segunda línea de los titulares y nombres de familia."
+      },
+      "boton": {
+        "displayName": "Botón",
+        "purpose": "Acciones, menú y etiquetas."
+      },
+      "entrada": {
+        "displayName": "Entrada",
+        "purpose": "Párrafo que acompaña a cada titular."
+      },
+      "cuerpo": {
+        "displayName": "Cuerpo",
+        "purpose": "Textos de apoyo e ingredientes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "halo-de-lectura",
+        "value": "0 0 0.6em rgb(11 10 9 / 0.75), 0 0 0.12em rgb(11 10 9 / 0.65)",
+        "purpose": "text-shadow de los nombres escritos sobre el rollo abierto."
+      },
+      {
+        "name": "telon-del-menu",
+        "value": "0 0 0 100vmax rgb(11 10 9 / 0.72)",
+        "purpose": "Oscurece la página con el menú abierto."
+      },
+      {
+        "name": "anillo-del-control",
+        "value": "0 0 0 3px #ffa51f",
+        "purpose": "Aro del botón deslizante de la calculadora."
+      }
+    ],
+    "motion": [
+      {
+        "name": "salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "La curva de toda la interfaz: sale rápido y frena suave."
+      },
+      {
+        "name": "respuesta",
+        "value": "0.25s",
+        "purpose": "Botones, opciones y selector."
+      },
+      {
+        "name": "ensanche",
+        "value": "0.45s",
+        "purpose": "Letra que pasa de angosta a ancha al señalarla."
+      },
+      {
+        "name": "campo",
+        "value": "0.7s",
+        "purpose": "Cambio de color al pasar de un maki a otro."
+      },
+      {
+        "name": "nombre",
+        "value": "0.8s",
+        "purpose": "El nombre gigante cambia de ancho y tamaño."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "60rem"
+      },
+      {
+        "name": "una-columna",
+        "value": "52rem"
+      },
+      {
+        "name": "vertical",
+        "value": "(max-aspect-ratio: 1)"
+      },
+      {
+        "name": "celular-echado",
+        "value": "(max-height: 34rem) and (min-aspect-ratio: 1)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón ají",
+      "kind": "button",
+      "refersTo": "boton-aji",
+      "description": "La acción principal: siempre lleva a reservar.",
+      "html": "<a class=\"ds-btn-aji\" href=\"#\">Reservar</a>",
+      "css": ".ds-btn-aji { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #ffa51f; background: #ffa51f; color: #0b0a09; } .ds-btn-aji:hover { background: transparent; color: #ffa51f; } .ds-btn-aji:active { transform: translateY(1px); } .ds-btn-aji:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón crema",
+      "kind": "button",
+      "refersTo": "boton-crema",
+      "description": "Acción de apoyo sobre un campo oscuro.",
+      "html": "<a class=\"ds-btn-crema\" href=\"#\">Preguntar en Surco</a>",
+      "css": ".ds-btn-crema { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #fbf1e0; background: #fbf1e0; color: #0b0a09; } .ds-btn-crema:hover { background: transparent; color: #fbf1e0; } .ds-btn-crema:active { transform: translateY(1px); } .ds-btn-crema:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón de línea",
+      "kind": "button",
+      "refersTo": "boton-linea",
+      "description": "Segunda opción junto al botón ají, sobre nori.",
+      "html": "<a class=\"ds-btn-linea\" href=\"#\">Pedir por Rappi</a>",
+      "css": ".ds-btn-linea { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #fbf1e0; background: transparent; color: #fbf1e0; } .ds-btn-linea:hover { background: #fbf1e0; color: #0b0a09; } .ds-btn-linea:active { transform: translateY(1px); } .ds-btn-linea:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón oscuro",
+      "kind": "button",
+      "refersTo": "boton-oscuro",
+      "description": "Acción sobre un campo de ingrediente claro.",
+      "html": "<button class=\"ds-btn-oscuro\" type=\"button\">Desarmar</button>",
+      "css": ".ds-btn-oscuro { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 999px; font: 800 1rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 118%; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); border: 2px solid #0b0a09; background: #0b0a09; color: #fbf1e0; } .ds-btn-oscuro:hover { background: transparent; color: #0b0a09; } .ds-btn-oscuro:active { transform: translateY(1px); } .ds-btn-oscuro:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+    },
+    {
+      "name": "Opción",
+      "kind": "input",
+      "refersTo": "opcion",
+      "description": "Botón de radio para local, plan y hora. Se llena de nori al elegirlo.",
+      "html": "<label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-local\" checked><span>Miraflores</span></label> <label class=\"ds-opcion\"><input type=\"radio\" name=\"ds-local\"><span>Surco</span></label>",
+      "css": ".ds-opcion { position: relative; display: inline-block; min-width: 9rem; cursor: pointer; color: #0b0a09; font: 700 1rem/1.2 'Onest Variable', system-ui, sans-serif; } .ds-opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-opcion span { display: grid; place-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #fbf1e0; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-opcion:hover span { background: #eddfc6; } .ds-opcion input:checked + span { background: #0b0a09; color: #fbf1e0; } .ds-opcion input:focus-visible + span { outline: 3px solid #ee4f33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Texto y fecha de la comanda.",
+      "html": "<label class=\"ds-campo\">Tu nombre<input type=\"text\" placeholder=\"Como quieras que te llamen\"></label>",
+      "css": ".ds-campo { display: grid; gap: 0.5rem; max-width: 22rem; color: #0b0a09; font: 800 1rem/1.3 'Onest Variable', system-ui, sans-serif; } .ds-campo input { width: 100%; height: 3.25rem; padding: 0 1rem; border: 2px solid #0b0a09; border-radius: 0.9rem; background: #fffaf0; color: inherit; font: 600 1.0625rem/1 'Onest Variable', system-ui, sans-serif; box-sizing: border-box; } .ds-campo input::placeholder { color: #6a5c4b; font-weight: 400; } .ds-campo input:focus-visible { outline: 3px solid #ee4f33; outline-offset: 2px; } .ds-campo input[aria-invalid='true'] { border-color: #b3200c; }"
+    },
+    {
+      "name": "Cabecera",
+      "kind": "nav",
+      "refersTo": "cabecera",
+      "description": "Cinta de nori que cuelga del borde superior.",
+      "html": "<nav class=\"ds-cinta\"><strong>KAI-TO</strong><a href=\"#\" aria-current=\"true\">Makis</a><a href=\"#\">Barra libre</a><a href=\"#\">Locales</a></nav>",
+      "css": ".ds-cinta { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.35rem; border-radius: 0 0 1.75rem 1.75rem; background: #0b0a09; color: #fbf1e0; font: 800 0.9375rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; } .ds-cinta strong { margin-right: auto; font-size: 1.375rem; font-weight: 900; } .ds-cinta a { display: block; padding: 0.9rem 0; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 3px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cinta a:hover, .ds-cinta a:focus-visible, .ds-cinta a[aria-current] { background-size: 100% 3px; } .ds-cinta a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
+    },
+    {
+      "name": "Etiqueta de origen",
+      "kind": "chip",
+      "refersTo": "etiqueta-peru",
+      "description": "Dice de dónde viene cada capa del maki.",
+      "html": "<span class=\"ds-origen ds-origen-peru\">Perú</span> <span class=\"ds-origen\">Japón</span>",
+      "css": ".ds-origen { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 99px; background: #fbf1e0; color: #0b0a09; font: 800 0.8125rem/1.1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 110%; } .ds-origen-peru { background: #ee4f33; }"
+    },
+    {
+      "name": "Corte",
+      "kind": "custom",
+      "refersTo": "opcion-elegida",
+      "description": "Un maki del selector del visor: el corte de Kaito como icono.",
+      "html": "<button class=\"ds-corte\" type=\"button\" aria-pressed=\"true\" aria-label=\"Acevichado\"><svg viewBox=\"-1.12 -.56 2.24 3.24\" aria-hidden=\"true\"><clipPath id=\"h-acevichado\"><path d=\"M-0.5 2.33H0.5A0.19 0.19 0 0 0 0.69 2.11L0.48 0.73A0.49 0.49 0 0 0 -0.48 0.73L-0.69 2.11A0.19 0.19 0 0 0 -0.5 2.33Z\"/></clipPath><path d=\"M-0.5 2.64H0.5A0.5 0.5 0 0 0 0.99 2.07L0.79 0.68A0.8 0.8 0 0 0 -0.79 0.68L-0.99 2.07A0.5 0.5 0 0 0 -0.5 2.64Z\" fill=\"#fffaf0\"/><path d=\"M-0.5 2.39H0.5A0.25 0.25 0 0 0 0.75 2.1L0.54 0.72A0.55 0.55 0 0 0 -0.54 0.72L-0.75 2.1A0.25 0.25 0 0 0 -0.5 2.39Z\" fill=\"#15180f\"/><g clip-path=\"url(#h-acevichado)\"><rect x=\"-1\" y=\"0.2\" width=\"2\" height=\"1\" fill=\"#a8cb3c\"/><ellipse cx=\"0\" cy=\"0.82\" rx=\".26\" ry=\".28\" fill=\"#e7e28a\"/><rect x=\"-1\" y=\"1.24\" width=\"2\" height=\"1.36\" fill=\"#e9a23b\"/><ellipse cx=\"0\" cy=\"1.78\" rx=\"0.48\" ry=\"0.36\" fill=\"#fff1e6\"/></g><path d=\"M-0.89 0.73L-0.89 0.67A0.9 0.9 0 0 1 0.89 0.67l0.01 0.06\" fill=\"none\" stroke=\"#f6c9bb\" stroke-width=\"0.19\" stroke-linecap=\"round\"/><path transform=\"translate(0 -0.14)\" d=\"M-0.75 0.42A0.85 0.85 0 0 1 0.75 0.42\" fill=\"none\" stroke=\"#f7dcb4\" stroke-width=\"0.09\" stroke-linecap=\"round\"/><circle cx=\"-0.42\" cy=\"-0.14\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"-0.14\" cy=\"-0.29\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"0.16\" cy=\"-0.27\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"0.44\" cy=\"-0.13\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"-0.57\" cy=\"-0.02\" r=\"0.05\" fill=\"#cf3a1c\"/><circle cx=\"-0.28\" cy=\"-0.23\" r=\"0.06\" fill=\"#cf3a1c\"/><circle cx=\"0.01\" cy=\"-0.3\" r=\"0.06\" fill=\"#cf3a1c\"/><circle cx=\"0.3\" cy=\"-0.22\" r=\"0.05\" fill=\"#cf3a1c\"/><circle cx=\"0.58\" cy=\"-0.01\" r=\"0.05\" fill=\"#cf3a1c\"/></svg></button> <button class=\"ds-corte\" type=\"button\" aria-pressed=\"false\" aria-label=\"Carretillero\"><svg viewBox=\"-1.12 -.56 2.24 3.24\" aria-hidden=\"true\"><clipPath id=\"h-acevichado\"><path d=\"M-0.5 2.33H0.5A0.19 0.19 0 0 0 0.69 2.11L0.48 0.73A0.49 0.49 0 0 0 -0.48 0.73L-0.69 2.11A0.19 0.19 0 0 0 -0.5 2.33Z\"/></clipPath><path d=\"M-0.5 2.64H0.5A0.5 0.5 0 0 0 0.99 2.07L0.79 0.68A0.8 0.8 0 0 0 -0.79 0.68L-0.99 2.07A0.5 0.5 0 0 0 -0.5 2.64Z\" fill=\"#fffaf0\"/><path d=\"M-0.5 2.39H0.5A0.25 0.25 0 0 0 0.75 2.1L0.54 0.72A0.55 0.55 0 0 0 -0.54 0.72L-0.75 2.1A0.25 0.25 0 0 0 -0.5 2.39Z\" fill=\"#15180f\"/><g clip-path=\"url(#h-acevichado)\"><rect x=\"-1\" y=\"0.2\" width=\"2\" height=\"1\" fill=\"#a8cb3c\"/><ellipse cx=\"0\" cy=\"0.82\" rx=\".26\" ry=\".28\" fill=\"#e7e28a\"/><rect x=\"-1\" y=\"1.24\" width=\"2\" height=\"1.36\" fill=\"#e9a23b\"/><ellipse cx=\"0\" cy=\"1.78\" rx=\"0.48\" ry=\"0.36\" fill=\"#fff1e6\"/></g><path d=\"M-0.89 0.73L-0.89 0.67A0.9 0.9 0 0 1 0.89 0.67l0.01 0.06\" fill=\"none\" stroke=\"#f6c9bb\" stroke-width=\"0.19\" stroke-linecap=\"round\"/><path transform=\"translate(0 -0.14)\" d=\"M-0.75 0.42A0.85 0.85 0 0 1 0.75 0.42\" fill=\"none\" stroke=\"#f7dcb4\" stroke-width=\"0.09\" stroke-linecap=\"round\"/><circle cx=\"-0.42\" cy=\"-0.14\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"-0.14\" cy=\"-0.29\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"0.16\" cy=\"-0.27\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"0.44\" cy=\"-0.13\" r=\"0.06\" fill=\"#4f9a2b\"/><circle cx=\"-0.57\" cy=\"-0.02\" r=\"0.05\" fill=\"#cf3a1c\"/><circle cx=\"-0.28\" cy=\"-0.23\" r=\"0.06\" fill=\"#cf3a1c\"/><circle cx=\"0.01\" cy=\"-0.3\" r=\"0.06\" fill=\"#cf3a1c\"/><circle cx=\"0.3\" cy=\"-0.22\" r=\"0.05\" fill=\"#cf3a1c\"/><circle cx=\"0.58\" cy=\"-0.01\" r=\"0.05\" fill=\"#cf3a1c\"/></svg></button>",
+      "css": ".ds-corte { width: 3.1rem; padding: 0.55rem 0.3rem 0.35rem; border: 0; border-radius: 0.9rem; background: none; cursor: pointer; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-corte svg { display: block; width: 100%; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: 50% 100%; } .ds-corte:hover svg { transform: translateY(-3px); } .ds-corte[aria-pressed='true'] { background: #0b0a09; } .ds-corte[aria-pressed='true'] svg { transform: scale(1.06); } .ds-corte:focus-visible { outline: 3px solid #0b0a09; outline-offset: 4px; }"
+    },
+    {
+      "name": "Titular en dos anchos",
+      "kind": "custom",
+      "refersTo": "ancha",
+      "description": "Una línea angosta y una ancha de la misma familia.",
+      "html": "<h2 class=\"ds-titular\"><span>No solo de makis</span><span>vive la barra</span></h2>",
+      "css": ".ds-titular { margin: 0; color: #0b0a09; font-family: 'Anybody Variable', 'Arial Narrow', sans-serif; font-weight: 900; text-transform: uppercase; } .ds-titular span { display: block; } .ds-titular span:first-child { font-size: 3.25rem; line-height: 0.88; letter-spacing: 0.014em; font-stretch: 50%; } .ds-titular span:last-child { margin-top: 0.12em; font-size: 1.9rem; line-height: 0.94; letter-spacing: -0.012em; font-stretch: 150%; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El rollo",
+    "overview": "La página es un maki. Cerrada es Japón: negro nori, crema arroz y la geisha del logo en trazo grueso. Al abrirse es Perú: ají, rocoto, palta, maracuyá y maíz morado, cada uno a pantalla completa. El restaurante ya vive así, con neones de colores sobre una pared negra y una identidad en dos tintas.\n\nLa comida es lo único que tiene volumen. El maki 3D, sus sombras y las fotos llevan toda la textura; lo demás es plano, de bordes gruesos, como una xilografía. La letra también se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
+    "keyCharacteristics": [
+      "Campos de color de ingrediente que ocupan secciones enteras, siempre enmarcados por negro y crema.",
+      "Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.",
+      "El arco del corte de Kaito (lomo redondo, base plana) como ventana de foto, borde de sección e icono.",
+      "Comida con volumen, interfaz sin sombras.",
+      "Un solo maki que acompaña el recorrido, desde los palitos de la geisha hasta el visor."
+    ],
+    "rules": [
+      {
+        "name": "Regla del campo",
+        "body": "Un color de ingrediente llena un campo entero: una sección, la pantalla del visor o la miniatura de un maki. Nunca es degradado, borde decorativo ni fondo de tarjeta con texto.",
+        "section": "colors"
+      },
+      {
+        "name": "Regla de la tinta",
+        "body": "Sobre arroz, ají, rocoto, maracuyá, palta y trucha se escribe en nori. Sobre nori, morado, mar y culantro se escribe en arroz. No hay textos grises: el único tono intermedio es el ejemplo dentro de un campo vacío (#6a5c4b).",
+        "section": "colors"
+      },
+      {
+        "name": "Regla del rollo",
+        "body": "El énfasis se hace con el ancho de la letra, no con el color ni con la inclinación. Un elemento activo se ensancha; uno en reposo se queda angosto.",
+        "section": "typography"
+      },
+      {
+        "name": "Regla del volumen",
+        "body": "Si no se come, no tiene sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mostrar el producto en cada sección: maki 3D, foto del restaurante o icono del corte.",
+      "**Do** partir los titulares en una línea angosta (50 %) y una ancha (150 %), en mayúsculas.",
+      "**Do** usar un solo campo de ingrediente por sección y volver a nori o arroz entre dos campos fuertes.",
+      "**Do** dejar que el 3D acompañe: la carta, los precios y los botones funcionan sin él.",
+      "**Do** respetar `prefers-reduced-motion` con imágenes fijas del mismo maki.",
+      "**Do** mantener los objetivos táctiles en 44px o más.",
+      "**Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan."
+    ],
+    "donts": [
+      "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz.",
+      "**Don't** usar rayos de sol naciente, dragones ni letras que imitan pinceladas asiáticas.",
+      "**Don't** escribir en gris ni bajar la opacidad de un texto que se tiene que leer.",
+      "**Don't** agregar una tercera familia tipográfica: el contraste sale del ancho de Anybody.",
+      "**Don't** usar emojis como iconos.",
+      "**Don't** inventar reseñas, premios ni cifras."
+    ]
+  }
+}

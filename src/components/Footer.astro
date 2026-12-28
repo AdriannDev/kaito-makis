@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+---
+<footer class="solid">
+  <div class="arriba">
+    <p class="wide">Japón por fuera.<br />Perú por dentro.</p>
+    <ul>
+      <li><a href="https://www.instagram.com/kaitosushipe/" target="_blank" rel="noopener"><Icon name="instagram" /> @kaitosushipe</a></li>
+      <li><a href="https://www.tiktok.com/@kaitosushi.pe" target="_blank" rel="noopener"><Icon name="tiktok" /> @kaitosushi.pe</a></li>
+    </ul>
+  </div>
+  <div class="marca"><Wordmark /></div>
+  <p class="fin">KAI-TO Barra Fusión. Miraflores y Surco, Lima. Precios en soles por persona o por plato, sujetos a cambio en el local.</p>
+</footer>
+
+<style>
+  footer { background: var(--arroz); color: var(--nori); padding: clamp(3rem, 6vw, 5rem) var(--pad) calc(2rem + var(--dock, 0px)); }
+  .arriba { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .arriba p { font-size: clamp(1.25rem, 2.6vw, 2.5rem); }
+  ul { display: grid; gap: 0.25rem; }
+  li a { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  li :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .marca { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .marca :global(svg) { width: 100%; height: auto; }
+  .fin { margin-top: 2rem; font-size: 0.9375rem; max-width: 70ch; }
+  @media (max-width: 52rem) { footer { --dock: 5.5rem; } }
+</style>

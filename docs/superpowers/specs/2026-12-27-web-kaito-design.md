@@ -42,17 +42,17 @@ Siempre a la vista: «Reservar» en la cabecera y, en móvil, una barra inferior
 - **Feriados nacionales:** 1 ene, Jueves y Viernes Santo, 1 may, 7 jun, 29 jun, 23 jul, 28 y 29 jul, 6 ago, 30 ago, 8 oct, 1 nov, 8 dic, 9 dic, 25 dic.
 - **Horario:** Miraflores lun a sáb 12:30–22:30, dom 12:30–21:30. Surco lun a sáb 12:30–22:00, dom 12:30–21:00. Excepciones: 24 dic hasta 18:30, 25 dic cerrado, 31 dic hasta 19:30, 1 ene cerrado.
 - **Calculadora:** makis a la carta a S/ 28 los 12 cortes (S/ 2.33 por corte); alitas S/ 20.90 y gyozas S/ 20.90 cada 6; sándwich furai S/ 29.90.
-- **Reserva:** nombre, local, fecha desde hoy, hora dentro del horario de ese día, de 1 a 30 personas. El mensaje sale legible, sin emojis y sin datos en la URL de la propia web.
+- **Reserva:** nombre, local, fecha desde hoy, hora dentro del horario de ese día, de 1 a 40 personas. El mensaje sale legible, sin emojis y sin datos en la URL de la propia web.
 - **Sin inventos:** nada de reseñas, premios ni cifras que el restaurante no publicó.
 
 ## 3D
 
-- Un canvas transparente fijo, detrás del texto y encima de los campos de color. Se apaga fuera de vista y con la pestaña oculta.
+- Un canvas transparente fijo entre los campos de color y el texto. En vertical, el maki de la portada pasa por delante del titular. Se apaga fuera de vista y con la pestaña oculta.
 - El maki sigue el corte real de Kaito: arco alto de base plana, arroz por fuera, línea fina de nori, palta arriba y langostino abajo.
 - Arroz con granos instanciados y una función de enrollado única para arroz, nori y rellenos.
 - Rellenos, coberturas, salsas y toppings se modelan en Python (`tools/kitchen`) y viajan en GLB comprimido. Un sabor nuevo se arma en `makis.json` combinando piezas.
-- Calidad según el equipo: menos granos y sombras más chicas en móvil, DPR máximo 1.5, baja sola si caen los cuadros.
-- Sin WebGL o con movimiento reducido: imágenes fijas del mismo maki y cambios sin desplazamiento.
+- Calidad según el equipo: menos granos y sombras más chicas en móvil; la resolución se fija por cantidad de píxeles (3 millones en computadora, 1.7 en celular) y no por el DPR; baja sola si caen los cuadros.
+- Sin tarjeta gráfica, con ahorro de datos o con movimiento reducido: imágenes fijas del mismo maki y cambios sin desplazamiento.
 
 ## Calidad
 

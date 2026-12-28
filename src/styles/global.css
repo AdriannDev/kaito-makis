@@ -1,0 +1,115 @@
+@import '@fontsource-variable/anybody/wdth.css';
+@import '@fontsource-variable/onest/index.css';
+
+:root {
+  --nori: #0b0a09;
+  --nori-2: #1d1916;
+  --arroz: #fbf1e0;
+  --arroz-2: #eddfc6;
+  --rocoto: #ee4f33;
+  --aji: #ffa51f;
+  --maracuya: #f9cb1f;
+  --palta: #bcd84b;
+  --trucha: #ff8d60;
+  --morado: #43103a;
+  --mar: #0b5e73;
+  --culantro: #1c683a;
+
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --body: 'Onest Variable', system-ui, sans-serif;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* con el celular echado, la muesca manda */
+  --pad: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --gap: clamp(5rem, 11vw, 10rem);
+
+  /* El arco del corte, usado como ventana y como borde de sección */
+  --arco: 50% 50% 14% 14% / 34% 34% 9% 9%;
+
+  color-scheme: light;
+  accent-color: var(--rocoto);
+  scrollbar-color: var(--arroz) var(--nori);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--nori); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 1.0625rem/1.55 var(--body);
+  color: var(--arroz);
+  background: var(--nori);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--aji); color: var(--nori); }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 0.09em; }
+ul, ol { list-style: none; padding: 0; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+/* el foco no queda debajo de la cabecera ni de la barra fija del celular */
+:where(a, button, input, summary) { scroll-margin-block: 6rem; }
+
+/* Letra que se enrolla (condensada) y se desenrolla (ultra ancha) */
+.wide, .tight {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.wide { font-stretch: 150%; }
+.tight { font-stretch: 50%; line-height: 0.88; letter-spacing: 0.014em; }
+
+.ink { color: var(--nori); }
+.lead { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; max-width: 34ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn {
+  --b: var(--arroz);
+  --t: var(--nori);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 3.25rem; padding: 0.75rem 1.5rem;
+  border: 2px solid var(--b); border-radius: 999px;
+  background: var(--b); color: var(--t);
+  font: 800 1rem/1 var(--display); font-stretch: 118%;
+  text-decoration: none; white-space: nowrap;
+  transition: background 0.25s var(--out), color 0.25s var(--out);
+}
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+.btn:hover { background: transparent; color: var(--b); }
+.btn:active { transform: translateY(1px); }
+.btn.line { background: transparent; color: var(--b); }
+.btn.line:hover { background: var(--b); color: var(--t); }
+.btn.aji { --b: var(--aji); }
+.btn.dark { --b: var(--nori); --t: var(--arroz); }
+@media (max-width: 26rem) { .btn { padding-inline: 1.1rem; font-stretch: 104%; } }
+@media (max-width: 22rem) { .btn { font-size: 0.9375rem; font-stretch: 90%; } }
+
+.skip {
+  position: fixed; z-index: 60; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1.25rem;
+  background: var(--aji); color: var(--nori); border-radius: 999px; font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Capas: el campo de color queda al fondo, luego el dibujo, luego el maki 3D y encima el texto */
+.field { position: fixed; inset: 0; z-index: 0; background: var(--nori); pointer-events: none; }
+.field i { position: absolute; inset: 0; background: var(--c, var(--nori)); transition: background 0.7s var(--out); }
+.stage { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+.js-3d .stage { opacity: 1; }
+.solid { position: relative; z-index: 4; }
+
+.cut { width: 100%; height: auto; overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html, [data-cortes], [data-dias] { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

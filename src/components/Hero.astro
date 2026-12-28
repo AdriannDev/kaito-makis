@@ -1,0 +1,122 @@
+---
+import { GEISHA } from '../brand/paths';
+import { locales } from '../lib/hours';
+import { ruta } from '../lib/ruta';
+import Icon from './Icon.astro';
+---
+<section class="hero" id="inicio">
+  <div class="arte" aria-hidden="true">
+    <svg class="geisha" viewBox={GEISHA.viewBox}>
+      <path fill="var(--arroz)" fill-rule="evenodd" d={GEISHA.body} />
+      <g class="palito">
+        <path d="M8 1392 18 1412 792 1056 784 1040Z" />
+        <path class="veta" d="M40 1390 740 1069" />
+      </g>
+    </svg>
+  </div>
+  <img class="quieto" src={ruta('quietos/portada.webp')} alt="" width="900" height="900" fetchpriority="high" />
+  <div class="arte delante" aria-hidden="true">
+    <span class="agarre" data-grip></span>
+    <svg class="geisha" viewBox={GEISHA.viewBox}>
+      <g class="palito">
+        <path d="M40 1444 52 1470 664 1176 656 1160Z" />
+        <path class="veta" d="M74 1446 620 1184" />
+      </g>
+      <path fill="var(--arroz)" stroke="var(--nori)" stroke-width="14" paint-order="stroke" fill-rule="evenodd" d={GEISHA.hand} />
+    </svg>
+  </div>
+
+  <div class="copy">
+    <h1>
+      <span class="tight">Japón por fuera.</span>
+      <span class="wide a">Perú</span>
+      <span class="wide b">por dentro.</span>
+    </h1>
+    <p class="lead">Makis de sabor criollo, alitas, gyozas y barra libre en Miraflores y Surco.</p>
+    <div class="cta">
+      <a class="btn aji" href="#reserva">Reservar barra libre</a>
+      <a class="btn line" href="#en-casa">Pedir por Rappi</a>
+    </div>
+    <ul class="hoy">
+      {locales.map((l) => <li><a href={`#local-${l.id}`}><strong>{l.name}</strong> <span data-open={l.id}>{l.address.split(',')[0]}</span></a></li>)}
+    </ul>
+  </div>
+  <a class="abre" href="#rollo"><span>Desenrolla el maki</span><Icon name="arrow" /></a>
+</section>
+
+<style>
+  .hero {
+    --u: min(100svh / 1430, 100vw / 2350);
+    --gx: 57vw;
+    --gy: calc(1000 * var(--u));
+    position: relative; min-height: 100svh; display: flex; align-items: center;
+    padding: 5.5rem var(--pad) 2.5rem; overflow-x: clip;
+    border-bottom: 12px solid var(--arroz);
+  }
+  .arte { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .delante { z-index: 3; }
+  .geisha {
+    position: absolute; width: calc(2220 * var(--u)); max-width: none;
+    left: calc(var(--gx) - 470 * var(--u)); top: calc(var(--gy) - 1000 * var(--u));
+  }
+  .palito { fill: var(--nori); stroke: var(--arroz); stroke-width: 7; stroke-linejoin: round; }
+  .veta { fill: none; stroke-width: 4; stroke-linecap: round; }
+  .agarre { position: absolute; left: var(--gx); top: var(--gy); width: calc(520 * var(--u)); height: calc(640 * var(--u)); transform: translate(-50%, -54%); }
+  .quieto {
+    position: absolute; z-index: 2; left: var(--gx); top: calc(var(--gy) - 25.6 * var(--u)); width: calc(900 * var(--u)); max-width: none; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  /* se queda debajo mientras el maki 3D aparece encima */
+  :global(.js-3d) .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
+
+  .copy { position: relative; z-index: 3; width: min(45vw, 44rem); container-type: inline-size; }
+  h1 { font-size: 100cqi; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 .tight { font-size: 0.19em; }
+  h1 .a { font-size: 0.236em; margin: 0.06em 0 0 -0.055em; }
+  h1 .b { font-size: 0.0935em; margin: 0.12em 0 0 -0.02em; }
+  .copy { --aire: clamp(0.75rem, 2.4vh, 1.75rem); }
+  .lead { margin-top: var(--aire); max-width: 30ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--aire); }
+  .hoy { display: grid; justify-items: start; margin-top: var(--aire); font-size: 0.9375rem; }
+  .hoy a { text-decoration: none; display: block; padding-block: 0.35rem; }
+  .hoy a:hover span { text-decoration: underline; }
+  @media (pointer: coarse) { .hoy a { padding-block: 0.7rem; } }
+  .hoy strong { font-weight: 700; margin-right: 0.35em; }
+
+  .abre {
+    position: absolute; z-index: 3; right: var(--pad); bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.6rem;
+    min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 99px; background: var(--nori);
+    font: 800 0.9375rem/1 var(--display); font-stretch: 105%; text-decoration: none; white-space: nowrap;
+  }
+  .abre :global(svg) { width: 1.2rem; height: 1.2rem; rotate: 90deg; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 .a, h1 .b { animation: abrir 1.1s var(--out) both; }
+    h1 .b { animation-delay: 0.08s; }
+    .abre :global(svg) { animation: baja 1.8s var(--out) infinite; }
+  }
+  @keyframes abrir { from { font-stretch: 50%; } to { font-stretch: 150%; } }
+  @keyframes baja { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+
+  @media (max-aspect-ratio: 1) {
+    .hero {
+      --u: min(50svh / 1430, 100vw / 1130);
+      --gx: 40vw;
+      --gy: calc(1000 * var(--u) + 1.5rem);
+      display: block; padding: calc(1430 * var(--u) + 1.5rem) 0 0; border-bottom: 0;
+    }
+    .arte { bottom: auto; height: calc(1430 * var(--u) + 1.5rem); border-bottom: 10px solid var(--arroz); }
+    .delante { border-color: transparent; }
+    /* el maki baja por delante del texto: crema sobre crema no se lee */
+    .copy { z-index: 1; width: auto; padding: 1.5rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom)); }
+    h1 { font-size: calc(100cqi - 2.5rem); }
+    .lead { margin-top: 1rem; }
+    .cta { margin-top: 1.25rem; flex-wrap: nowrap; gap: 0.5rem; }
+    .cta .btn { flex: 1 1 auto; padding-inline: 0.8rem; font-size: 0.9375rem; font-stretch: 88%; }
+    .hoy { margin-top: 0.6rem; font-size: 0.875rem; }
+    .abre { display: none; }
+  }
+  /* celulares angostos: la letra se enrolla para que entren los dos botones */
+  @media (max-aspect-ratio: 1) and (max-width: 24rem) { .cta .btn { padding-inline: 0.6rem; font-stretch: 72%; } }
+</style>

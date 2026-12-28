@@ -1,0 +1,7 @@
+---
+import { CUT_VIEWBOX, cutArt } from '../lib/cut';
+import { makis } from '../lib/makis';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  {makis.map((m) => <symbol id={`cut-${m.id}`} viewBox={CUT_VIEWBOX} set:html={cutArt(m)} />)}
+</svg>

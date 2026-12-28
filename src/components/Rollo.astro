@@ -1,0 +1,76 @@
+---
+import { ruta } from '../lib/ruta';
+
+const capas = [
+  { id: 'pesca', name: 'Pesca del día', from: 'Perú', text: 'Fresca, en láminas, como para tiradito.' },
+  { id: 'palta', name: 'Palta', from: 'Perú', text: 'La cremosidad que le faltaba al arroz.' },
+  { id: 'ebi', name: 'Langostino al panko', from: 'Japón', text: 'Ebi furai: dorado por fuera, jugoso por dentro.' },
+  { id: 'nori', name: 'Nori y arroz de sushi', from: 'Japón', text: 'La hoja que sostiene todo lo demás.' },
+];
+---
+<section class="rollo" id="rollo" data-rollo aria-labelledby="rollo-t">
+  <h2 id="rollo-t" class="sr">Así es un maki acevichado por dentro</h2>
+  <div class="pin fondo">
+    <p class="frase tight" data-frase="0">Un rollo.<br />Doce cortes.</p>
+    <p class="frase tight fin" data-frase="1">Y ahora,<br />elige el tuyo.</p>
+  </div>
+  <div class="pin frente">
+    <img class="quieto" src={ruta('quietos/rollo.webp')} alt="Rollo acevichado abierto: nori, palta, langostino al panko y pesca del día" width="1400" height="900" loading="lazy" />
+    <ol class="capas" data-capas>
+      {capas.map((c) => (
+        <li data-capa={c.id}>
+          <strong class="wide">{c.name}</strong>
+          <span class="de" data-de={c.from}>{c.from}</span>
+          <span class="txt">{c.text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .rollo { position: relative; }
+  .pin { position: relative; padding: 0 var(--pad); }
+  .fondo { padding-top: var(--gap); }
+  .frente { padding-bottom: var(--gap); }
+  .fin { display: none; }
+  .frase { font-size: clamp(3.5rem, 11vw, 10rem); }
+  .quieto { width: 100%; margin-block: 2rem; }
+  .capas { display: grid; gap: 1.25rem; }
+  li strong { display: block; font-size: clamp(1.25rem, 3.4vw, 3rem); }
+  .de {
+    display: inline-block; margin: 0.5rem 0.6rem 0 0; padding: 0.28rem 0.7rem; border-radius: 99px;
+    font: 800 0.8125rem/1.1 var(--display); font-stretch: 110%; background: var(--arroz); color: var(--nori);
+  }
+  .de[data-de='Perú'] { background: var(--rocoto); }
+
+  :global(.js-3d) .rollo { height: 620svh; }
+  :global(.js-3d) .pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
+  /* el canvas pasa entre estas dos capas */
+  :global(.js-3d) .fondo { z-index: 1; }
+  :global(.js-3d) .frente { z-index: 3; margin-top: -100svh; pointer-events: none; }
+  :global(.js-3d) .quieto { display: none; }
+  :global(.js-3d) .frase {
+    display: block; position: absolute; left: var(--pad); top: clamp(5.5rem, 14vh, 9rem); opacity: var(--o, 0);
+    font-size: clamp(min(3.5rem, 22vh - 2rem), min(11vw, 22vh - 2rem), 10rem);
+    transform: translateY(calc((1 - var(--o, 0)) * 1.5rem));
+  }
+  :global(.js-3d) .fin { color: var(--nori); }
+  :global(.js-3d) .capas { position: absolute; inset: 0; }
+  :global(.js-3d) .capas li {
+    position: absolute; left: 0; right: var(--x, 0px); top: 0; margin-left: var(--x, 0px); color: var(--arroz);
+    opacity: var(--o, 0); translate: 0 calc(var(--y, 0px) - 50%);
+    display: flex; align-items: center; gap: 0.35rem 1rem;
+  }
+  :global(.js-3d) .capas strong {
+    font-size: clamp(1.35rem, min(3.3vw, 5.3vh), 4rem); font-stretch: calc(50% + var(--abre, 100%) * var(--o, 0)); white-space: nowrap;
+    text-shadow: 0 0 0.6em rgb(11 10 9 / 0.75), 0 0 0.12em rgb(11 10 9 / 0.65);
+  }
+  :global(.js-3d) .capas .de { margin: 0; }
+  :global(.js-3d) .capas .txt { display: none; }
+  /* el último nombre cae fuera del alga, sobre el campo de color */
+  :global(.js-3d) .capas li:last-child { color: var(--nori); }
+  :global(.js-3d) .capas li:last-child strong { text-shadow: none; }
+  @media (max-width: 52rem) { :global(.js-3d) .capas li { --abre: 45%; } }
+
+</style>

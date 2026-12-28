@@ -52,9 +52,12 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 
 ### Por confirmar con el restaurante
 
-- Horario de Surco (solo aparece en un directorio).
-- Precio 2026 de la barra libre y cobro por sobras.
 - Uso de las fotos y del logo, y los archivos originales de ambos.
+- Horario de Surco (solo aparece en un directorio).
+- Precio de la barra libre, cobro por sobras y última hora de ingreso.
+- Los 30 sabores que anuncia la barra libre: la carta publicada trae 22.
+- Nombres de las salsas: «salsa de anguila» y «salsa oriental».
+- Si se muestran la promoción de almuerzo y las tiendas de PedidosYa y DiDi Food.
 
 ## Product Principles
 
