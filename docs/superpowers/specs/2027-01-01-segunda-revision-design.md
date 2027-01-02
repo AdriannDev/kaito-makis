@@ -29,7 +29,7 @@ Fecha: 1 de enero de 2027. Ajusta la portada, el rollo y el visor después de la
 ## Cómo queda
 
 - **Cabecera:** el nombre en crema y coral, alineado con el texto de la página. Igual en `/carta/`. El logo completo sigue en el ícono de la pestaña y en los datos para buscadores.
-- **Portada:** titular a dos anchos, descripción de 20px o más, botones, y abajo los dos locales juntos a la izquierda para dejarle la tabla al maki.
+- **Portada:** titular a dos anchos, descripción de 18px en celular y de 20px o más en computadora, botones, y abajo los dos locales juntos a la izquierda para dejarle la tabla al maki. En celular el letrero KAI-TO se guarda, porque el nombre ya está en la cabecera, y el maki gana ese sitio.
 - **Rollo:** «Pesca del día *o pulpo, carne, mango u otra cubierta*», «Palta *o queso crema, plátano u otro relleno*», «Langostino al panko *o lomo, trucha u otro relleno*» y «Nori y arroz de sushi». Los ejemplos salen de la carta. Todo el conjunto se centra entre la cabecera y el borde de abajo.
 - **Sabores:** cinco tramos de 55 % de pantalla. Elegir un maki o desarmarlo reinicia el tramo: nadie pierde lo que eligió por mover apenas la rueda. Una línea bajo la familia muestra cuánto falta para la siguiente. Desde la lista de los 22 se llega al final de la pausa, para volver a la lista con poco scroll.
 

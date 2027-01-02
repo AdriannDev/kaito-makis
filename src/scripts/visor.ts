@@ -81,7 +81,7 @@ export function visor() {
   };
   /** Un maki elegido a mano. */
   const pick = (id: string, dir?: number) => {
-    card.ariaLive = 'polite';
+    card.setAttribute('aria-live', 'polite');
     show(id, dir);
     stay();
   };
@@ -106,7 +106,7 @@ export function visor() {
       if (famOf(order[at]) === stop.parada) return;
       changed = performance.now();
       // quien usa lector de pantalla no escucha cada maki que pasa: solo los que elige
-      card.ariaLive = 'off';
+      card.setAttribute('aria-live', 'off');
       show(fams[stop.parada].star, down);
     }, Math.max(0, changed + RITMO - performance.now()));
   };
