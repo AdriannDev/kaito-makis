@@ -276,7 +276,7 @@ Los 22 makis como iconos del corte, agrupados por familia y dibujados desde los 
 
 El nombre gigante detrás, el maki 3D en medio y la ficha delante. Al desarmarlo, el nombre baja a 12 % de opacidad y cada capa recibe un rótulo con su línea. Rótulos, botón y flechas llevan la tinta del campo: nori sobre los claros, arroz sobre los oscuros. «Desarmar» va lleno y «Armar» en línea. Los rótulos nunca tapan la pieza, la cabecera ni los botones.
 
-Se queda en pantalla durante cinco tramos de scroll de 55 % de alto y en cada uno muestra un maki de otra familia (`pasa` en `src/lib/makis.ts`); el fondo cambia cada vez. Una línea bajo el nombre de la familia se va llenando hasta la siguiente. Es scroll normal, nunca se intercepta. Elegir un maki o desarmarlo le devuelve medio tramo, para que no se vaya enseguida. Al salir de la sección, hacia arriba o hacia abajo, el maki se arma solo.
+Se queda en pantalla durante cinco tramos de scroll de 55 % de alto y en cada uno muestra un maki de otra familia (`pasa` en `src/lib/makis.ts`); el fondo cambia cada vez. Una línea bajo el nombre de la familia se va llenando hasta la siguiente. Es scroll normal, nunca se intercepta. Elegir un maki o desarmarlo le devuelve medio tramo, para que no se vaya enseguida. Cerca de los bordes no empieza otra familia si no alcanza a verse al menos medio tramo. Al salir de la sección, hacia arriba o hacia abajo, el maki se arma solo.
 
 ### Fila de la carta
 

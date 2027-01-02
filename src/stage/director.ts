@@ -293,7 +293,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     const free = inVisor ? c : 0;
     if (c <= IN) {
       asked = '';
-      if (next && next.maki !== hero) next = null;
+      if (next && next.maki.id !== hero.id) next = null;
       if (worn.id !== hero.id && !next) {
         if (inVisor) turnTo(hero, heroLayers, -1);
         else dress(hero, heroLayers);
@@ -355,9 +355,10 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
         const o = shown * (1 - soft(p, 0.67, 0.71));
         el.style.setProperty('--o', o.toFixed(3));
         if (o > 0) {
-          const at = { ...stage.project(spots[i], i === 3 ? 0 : 0.29, left) };
+          const up = i === 3 ? 0 : 0.29;
+          const at = stage.project(spots[i], up, left);
+          const end = stage.project(spots[i], up, 0.5 * T);
           el.style.setProperty('--y', `${at.y.toFixed(1)}px`);
-          const end = stage.project(spots[i], i === 3 ? 0 : 0.29, 0.5 * T);
           el.style.setProperty('--x', `${Math.max(20, at.x + 14).toFixed(1)}px`);
           el.style.setProperty('--r', `${Math.max(20, W() - end.x + 14).toFixed(1)}px`);
         }

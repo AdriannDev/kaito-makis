@@ -91,6 +91,7 @@ export function visor() {
   let changed = 0;
   let down = 1;
   let lastY = 0;
+  let lastStep = 0;
   const follow = () => {
     const { h, wait, step, y } = size();
     if (y !== lastY) down = y > lastY ? 1 : -1;
@@ -98,6 +99,9 @@ export function visor() {
     // un maki desarmado no sale de su sección
     if (!quieto(y, wait, h * 0.12) && root.hasAttribute('data-abierto')) setApart(false);
     const here = within(y, wait);
+    // al girar el celular cambian las medidas: se queda con el que estaba
+    if (lastStep && Math.abs(step - lastStep) > 1) stop = fijar(famOf(order[at]), here, step);
+    lastStep = step;
     stop = avanzar(stop, here, step, fams.length);
     fams.forEach((f, i) => f.el.style.setProperty('--av', i === stop.parada ? avance(stop, here, step).toFixed(3) : '0'));
     if (turn || famOf(order[at]) === stop.parada) return;

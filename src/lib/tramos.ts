@@ -9,11 +9,18 @@ export interface Tramo {
   parada: number;
 }
 
-/** El tramo que toca en `y`. Al pasar de la última familia sigue la primera. */
+/**
+ * El tramo que toca en `y`. Al pasar de la última familia sigue la primera.
+ * En los bordes de la pausa no empieza uno al que le quede menos de la mitad: aparecería justo al irse.
+ */
 export function avanzar(t: Tramo, y: number, paso: number, total: number): Tramo {
   if (paso <= 0) return t;
   // el pequeño margen absorbe el redondeo de sumar y restar pasos con decimales
-  const saltos = Math.floor((y - t.desde) / paso + 1e-6);
+  const van = t.desde / paso;
+  const saltos = Math.min(
+    Math.floor(total - 0.5 - van + 1e-6),
+    Math.max(Math.ceil(-0.5 - van - 1e-6), Math.floor(y / paso - van + 1e-6)),
+  );
   if (!saltos) return t;
   return { desde: t.desde + saltos * paso, parada: (((t.parada + saltos) % total) + total) % total };
 }

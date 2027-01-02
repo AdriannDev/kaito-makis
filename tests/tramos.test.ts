@@ -42,6 +42,24 @@ describe('tramos del visor', () => {
     expect(baja(fijar(0, 900, paso), 600).parada).toBe(4);
   });
 
+  it('no empieza otra familia si le queda menos de medio tramo antes de irse', () => {
+    // desarmar el cuarto a los 1390 corre los tramos: el quinto termina a los 1990 de 2000
+    const t = fijar(3, 1390, paso);
+    expect(baja(t, 1590).parada).toBe(4);
+    expect(baja(t, 1590, 1990).parada).toBe(4);
+    expect(baja(t, 1999).parada).toBe(4);
+    expect(baja(t, 1999, 1589).parada).toBe(3);
+    // con medio tramo o más sí alcanza a verse
+    expect(baja(fijar(3, 1200, paso), 1800).parada).toBe(0);
+  });
+
+  it('tampoco al volver arriba, justo antes de salir', () => {
+    const t = fijar(1, 320, paso);
+    expect(baja(t, 119).parada).toBe(1);
+    expect(baja(t, 0).parada).toBe(1);
+    expect(baja(fijar(1, 500, paso), 0).parada).toBe(0);
+  });
+
   it('con medidas que no son enteras, volver arriba no se pasa de la primera', () => {
     for (const medida of [401.6, 429.0625, 318.9, 1 / 3 + 300]) {
       let t = inicio;
