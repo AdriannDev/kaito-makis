@@ -1,7 +1,7 @@
 ---
 import { hayCarta } from '../lib/paginas';
 import { ruta, seccion } from '../lib/ruta';
-import Logo from './Logo.astro';
+import Wordmark from './Wordmark.astro';
 
 const a = (id: string) => seccion(id, Astro.url.pathname);
 const enInicio = a('inicio').startsWith('#');
@@ -17,7 +17,7 @@ const links = [
 ];
 ---
 <header class="top" data-top data-suelta={enInicio ? '' : undefined}>
-  <a class="logo" href={a('inicio')}><Logo alt="KAI-TO, ir al inicio" /></a>
+  <a class="marca" href={a('inicio')} aria-label="KAI-TO, ir al inicio"><Wordmark /></a>
   <nav aria-label="Principal">
     <ul>{links.map(([h, t]) => <li><a href={h} aria-current={enCarta && t === 'Carta' ? 'page' : undefined}>{t}</a></li>)}</ul>
   </nav>
@@ -34,18 +34,16 @@ const links = [
 </div>
 
 <style>
-  /* La cabecera es una cinta negra que cuelga del borde, con el logo como medalla: siempre legible */
+  /* La cabecera es una cinta negra que cuelga del borde, con el nombre en sus letras: siempre legible */
   .top {
     --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
     position: fixed; z-index: 20; top: 0; left: var(--edge); right: var(--edge);
     display: flex; align-items: center; gap: 2rem; padding: 0.6rem 0.6rem 0.6rem calc(var(--pad) - var(--edge)); border-radius: 0 0 1.75rem 1.75rem;
     background: var(--nori); color: var(--arroz);
   }
-  /* el logo es más alto que la cinta; el aro negro lo separa de lo que pase por debajo */
-  .logo {
-    position: relative; z-index: 1; flex: none; width: var(--logo); margin-block: -0.1rem calc(3.05rem - var(--logo));
-    border-radius: 50%; box-shadow: 0 0 0 0.35rem var(--nori);
-  }
+  /* las letras del logo oficial; el alto es el de la cinta, para el dedo (4.15rem en total: lo usa el riel de la carta) */
+  .marca { flex: none; display: grid; align-items: center; width: 7.75rem; height: 2.95rem; }
+  .marca :global(svg) { display: block; width: 100%; height: auto; }
   nav { margin-left: auto; }
   nav ul { display: flex; gap: clamp(1rem, 2vw, 1.9rem); }
   nav a {
@@ -67,7 +65,7 @@ const links = [
   @media (max-width: 60rem) {
     nav, .top > .btn { display: none; }
     .top { --edge: 0px; justify-content: space-between; padding-right: var(--pad); transition: background 0.3s var(--out); }
-    /* sobre la pared de neón no hace falta la cinta: el logo y el botón ya se leen solos */
+    /* sobre la pared de neón no hace falta la cinta: el nombre y el botón ya se leen solos */
     :global(.js) .top[data-suelta]:not(:has(.menu[open])) { background: transparent; }
     .menu { display: block; }
     summary {
