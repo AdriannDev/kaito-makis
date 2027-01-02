@@ -21,10 +21,10 @@ const lugar = ({ h, v, g, e }: (typeof PARED)[number]) =>
   /* un poco más ancha que la portada: se corre con el puntero */
   .muro { position: absolute; inset: 0 -0.75rem; z-index: 1; overflow: hidden; }
   @media (hover: hover) { :global(.js-3d) .muro { will-change: transform; } }
-  .letrero { position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(var(--y) * 0.1%); translate: -50% -50%; }
+  .letrero { position: absolute; left: calc(0.75rem + var(--eje) + var(--x) * var(--u)); top: calc(var(--y) * 0.1%); translate: -50% -50%; }
   .parada { display: none; }
   @media (max-aspect-ratio: 1) {
-    .letrero { left: calc(50% + var(--vx) * var(--u)); top: calc(var(--vy) * 0.1%); }
+    .letrero { left: calc(0.75rem + var(--eje) + var(--vx) * var(--u)); top: calc(var(--vy) * 0.1%); }
     .parada { display: block; }
     .echada { display: none; }
   }

@@ -6,19 +6,21 @@ import Neon from './Neon.astro';
 ---
 <section class="hero" id="inicio">
   <Muro />
-  <div class="centro">
+  <div class="dicho">
     <h1>
       <Neon id="kaito" alt="KAI-TO" class="kaito" />
       <span class="lema"><span class="tight">Japón por fuera.</span> <span class="wide">Perú por dentro.</span></span>
     </h1>
-    <p class="lead">Makis de sabor criollo, alitas, gyozas y barra libre en Miraflores y Surco.</p>
-    <div class="cta">
-      <a class="btn coral" href="#reserva">Reservar barra libre</a>
-      <a class="btn line" href="#delivery">Pedir delivery</a>
+    <div class="resto">
+      <p class="lead">Makis de sabor criollo, alitas, gyozas y barra libre en Miraflores y Surco.</p>
+      <div class="cta">
+        <a class="btn coral" href="#reserva">Reservar barra libre</a>
+        <a class="btn line" href="#delivery">Pedir delivery</a>
+      </div>
     </div>
-    <div class="agarre" data-grip>
-      <img class="quieto" src={ruta('quietos/portada.webp')} alt="" width="900" height="900" fetchpriority="high" />
-    </div>
+  </div>
+  <div class="agarre" data-grip>
+    <img class="quieto" src={ruta('quietos/portada.webp')} alt="" width="900" height="900" fetchpriority="high" />
   </div>
   <ul class="tabla">
     {locales.map((l) => <li><a href={`#local-${l.id}`}><strong>{l.name}</strong> <span data-open={l.id}>{l.address.split(',')[0]}</span></a></li>)}
@@ -26,37 +28,47 @@ import Neon from './Neon.astro';
 </section>
 
 <style>
-  /* Sentado en la barra: al frente la pared de neón del local y, sobre la tabla, el maki */
+  /* Sentado en la barra: al frente la pared de neón del local. A la izquierda, lo que dice Kaito, encima de la
+     pared; a la derecha, su letrero encendido y el maki parado sobre la tabla */
   .hero {
     /* unidad de muro: 1600 a lo ancho y entre 900 y 1000 a lo alto */
     --u: max(100svh / 1000, min(100vw / 1600, 100svh / 900));
+    /* el eje del letrero y del maki; la pared se cuelga desde ahí */
+    --eje: 73vw;
     --tabla: clamp(3.75rem, 8.5svh, 5rem);
-    --cartel: 22.2svh;
-    position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: clip;
+    /* alto de «Japón por fuera.»: cinco anchos y pico de letra, hasta donde empieza el maki */
+    --voz: min(19.5svh, (var(--eje) - var(--pad) - 290 * var(--u)) / 5.35);
+    position: relative; min-height: 100svh; display: grid; grid-template: 1fr auto / 1fr; overflow: clip;
   }
-  .centro {
-    position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding-top: calc(var(--cartel) - 67.5 * var(--u)); pointer-events: none;
-  }
-  .centro a { pointer-events: auto; }
-  h1 { font-size: calc(29 * var(--u)); }
-  .lema { display: flex; justify-content: center; align-items: baseline; gap: 0.55em; margin-top: 0.8em; white-space: nowrap; }
-  .lema .tight, .lema .wide { line-height: 1; }
-  .lema .tight { font-size: 1.42em; }
-  .lema .wide { font-size: 0.9em; }
-  .lead { margin-top: 0.9rem; max-width: 40ch; text-wrap: balance; }
-  .cta { display: flex; justify-content: center; gap: 0.75rem; margin-top: clamp(1rem, 2.6svh, 1.6rem); }
+  .dicho { z-index: 3; align-self: end; justify-self: start; padding: 5rem 0 clamp(1.75rem, 5.5svh, 3.5rem) var(--pad); pointer-events: none; }
+  .dicho a { pointer-events: auto; }
+  h1 :global(.kaito) { position: absolute; left: var(--eje); top: calc(4.15rem + 4svh); translate: -50% 0; }
+  .lema { display: block; }
+  .lema > span { display: block; white-space: nowrap; }
+  .lema .tight { font-size: var(--voz); line-height: 0.82; }
+  .lema .wide { margin-top: 0.3em; font-size: calc(var(--voz) * 0.352); line-height: 1; }
+  .lead { margin-top: 1.1rem; max-width: 29ch; font-size: clamp(1.125rem, 3.4svh, 2rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .cta { display: flex; gap: 0.75rem; margin-top: clamp(1rem, 3svh, 1.9rem); }
   .cta .line { background: var(--nori); }
   .cta .line:hover { background: var(--b); }
 
+  /* detrás de las letras la pared baja la luz: los letreros siguen ahí, sin competir */
+  .lema, .resto { position: relative; width: fit-content; }
+  .lema::before, .resto::before { content: ''; position: absolute; z-index: -1; border-radius: 3rem; background: var(--nori); filter: blur(1.35rem); opacity: 0.86; }
+  .lema::before { inset: -1.25rem -2rem -1rem calc(var(--pad) * -1.5); }
+  .resto::before { inset: -1rem -2.5rem -1.5rem calc(var(--pad) * -1.5); opacity: 0.88; }
+
   /* aquí se para el maki: el 3D mide esta caja y la imagen fija calza en el mismo sitio */
-  .agarre { position: relative; flex: 1; width: 100%; min-height: 9rem; margin: clamp(0.75rem, 2.2svh, 1.5rem) 0 calc(var(--tabla) * -0.3); }
-  .quieto { position: absolute; left: 50%; bottom: max(-17%, -15.1vw); height: 138.9%; max-height: 123.9vw; width: auto; max-width: none; translate: -50% 0; }
+  .agarre {
+    position: absolute; left: var(--eje); top: calc(4.15rem + 7.5svh + 135 * var(--u)); bottom: calc(var(--tabla) * 0.7);
+    aspect-ratio: 1.15; translate: -50% 0; pointer-events: none;
+  }
+  .quieto { position: absolute; z-index: 2; left: 50%; bottom: -17%; height: 138.9%; width: auto; max-width: none; translate: -50% 0; }
   /* se queda debajo mientras el maki 3D aparece encima */
   :global(.js-3d) .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
 
   .tabla {
-    position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(1.5rem, 3.5vw, 3.5rem);
     min-height: var(--tabla); padding-inline: var(--pad); color: var(--nori); font-size: 0.9375rem;
     /* la luz de la pared cae sobre la tabla, más fuerte al fondo */
     background:
@@ -80,37 +92,43 @@ import Neon from './Neon.astro';
     .hero {
       /* un celular muestra 795 de ancho; una tableta, un poco más de pared */
       --u: min(100vw / 795, 100svh / 1650);
+      --eje: 50vw;
       --tabla: 5.25rem;
-      --cartel: 32.6svh;
+      --voz: min(9.5svh, (100vw - 2 * var(--pad)) / 5.35);
+      grid-template: auto minmax(9rem, 1fr) auto / 1fr;
     }
-    .lema { flex-direction: column; align-items: center; gap: 0.1em; margin-top: 0.35em; }
-    .lema .tight { font-size: calc(117 * var(--u)); }
-    .lema .wide { font-size: calc(40 * var(--u)); }
-    .lead { max-width: 32ch; margin-top: 0.75rem; padding-inline: var(--pad); font-size: 1rem; }
-    .cta { gap: 0.5rem; margin-top: clamp(0.8rem, 2.2svh, 1.6rem); padding-inline: var(--pad); }
-    .cta .btn { padding-inline: 1rem; font-size: 0.9375rem; font-stretch: 92%; }
+    .lema, .resto { margin-inline: auto; }
+    .dicho { justify-self: center; text-align: center; padding: 25svh var(--pad) 0; }
+    h1 :global(.kaito) { position: relative; left: auto; top: auto; translate: none; margin-inline: auto; }
+    .lema { margin-top: 1.1rem; }
+    .lead { max-width: 33ch; margin: 0.8rem auto 0; font-size: clamp(1.125rem, 2.7vw, 1.625rem); }
+    .cta { justify-content: center; gap: 0.5rem; margin-top: clamp(0.8rem, 2.2svh, 1.75rem); }
+    .cta .btn { padding-inline: 0.85rem; font-size: 0.9375rem; font-stretch: 90%; }
+    .lema::before, .resto::before { inset: -0.9rem -1.25rem; }
+    .agarre { position: relative; left: auto; top: auto; bottom: auto; aspect-ratio: auto; translate: none; margin: clamp(0.75rem, 2.2svh, 1.5rem) 0 calc(var(--tabla) * -0.24); }
+    .quieto { bottom: max(-17%, -15.1vw); max-height: 123.9vw; }
     .tabla {
-      align-items: flex-end; gap: 0.5rem; padding-bottom: 0.2rem; font-size: 0.8125rem; line-height: 1.35; white-space: nowrap;
+      justify-content: space-between; align-items: flex-end; gap: 0.5rem; padding-bottom: 0.2rem; font-size: clamp(0.71875rem, 3.2vw, 0.8125rem); line-height: 1.35; white-space: nowrap;
       background: radial-gradient(38% 44% at 8% 0, rgb(255 110 30 / 0.3), transparent), radial-gradient(38% 44% at 92% 0, rgb(160 80 255 / 0.28), transparent), var(--arroz);
     }
     .tabla strong { display: block; margin: 0; }
     .tabla li + li { text-align: right; }
-    .agarre { margin-bottom: calc(var(--tabla) * -0.24); }
   }
-  @media (max-aspect-ratio: 1) and (max-width: 23.5rem) { .tabla { font-size: 0.75rem; } .cta .btn { padding-inline: 0.8rem; font-stretch: 82%; } }
-  /* celular chico: el maki antes que la bajada */
-  @media (max-aspect-ratio: 1) and (max-height: 37rem) { .lead { display: none; } .cta { margin-top: 0.9rem; } .agarre { min-height: 7.5rem; } }
-  /* laptop baja: el texto se aprieta para que el maki tenga sitio */
-  @media (max-height: 46rem) and (min-aspect-ratio: 1) {
-    .hero { --u: calc(100svh / 1000); }
-    .lead { margin-top: 0.6rem; font-size: 1rem; }
-    .cta { margin-top: 0.85rem; }
-    .cta .btn { min-height: 2.75rem; padding-block: 0.5rem; font-size: 0.9375rem; font-stretch: 108%; }
-  }
+  /* celular angosto */
+  @media (max-aspect-ratio: 1) and (max-width: 23.5rem) { .cta .btn { padding-inline: 0.75rem; font-stretch: 80%; } }
+  @media (max-aspect-ratio: 1) and (max-width: 21.5rem) { .cta .btn { padding-inline: 0.6rem; font-size: 0.875rem; font-stretch: 72%; } .tabla { white-space: normal; } .tabla li { max-width: 8rem; } }
+  /* celular: el nombre ya se lee en la cabecera, así que el letrero le deja su sitio al maki. Se decide por el ancho:
+     el alto cambia cuando el navegador esconde su barra y la portada saltaría */
+  @media (max-aspect-ratio: 1) and (max-width: 34rem) { h1 :global(.kaito) { position: absolute; opacity: 0; } .lema { margin-top: 0; } }
+  /* en una pantalla angosta los locales van en dos líneas, para no quedar bajo el maki */
+  @media (max-width: 70rem) and (min-aspect-ratio: 1) { .tabla { line-height: 1.3; } .tabla a { padding-block: 0.55rem; } .tabla strong { display: block; } }
+  /* laptop baja */
+  @media (max-height: 46rem) and (min-aspect-ratio: 1) { .hero { --u: calc(100svh / 1000); } }
   /* celular echado */
   @media (max-height: 34rem) and (min-aspect-ratio: 1) {
-    .hero { --cartel: calc(4.5rem + 67.5 * var(--u)); --tabla: 2.9rem; }
-    .lead { display: none; }
+    .hero { --tabla: 2.9rem; }
+    .dicho { padding-bottom: 1rem; }
+    .lead { margin-top: 0.6rem; font-size: 1rem; }
     .cta { margin-top: 0.7rem; }
     .cta .btn { min-height: 2.5rem; padding: 0.4rem 1rem; font-size: 0.875rem; font-stretch: 84%; }
     .tabla { font-size: 0.8125rem; }
