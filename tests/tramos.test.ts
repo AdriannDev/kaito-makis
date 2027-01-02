@@ -42,6 +42,15 @@ describe('tramos del visor', () => {
     expect(baja(fijar(0, 900, paso), 600).parada).toBe(4);
   });
 
+  it('con medidas que no son enteras, volver arriba no se pasa de la primera', () => {
+    for (const medida of [401.6, 429.0625, 318.9, 1 / 3 + 300]) {
+      let t = inicio;
+      for (let y = 0; y < medida * 5; y += 37) t = avanzar(t, y, medida, total);
+      for (let y = medida * 5 - 1; y > 0; y -= 41) t = avanzar(t, y, medida, total);
+      expect(avanzar(t, 0, medida, total).parada).toBe(0);
+    }
+  });
+
   it('dice cuánto falta para la siguiente', () => {
     expect(avance(inicio, 100, paso)).toBe(0.25);
     expect(avance(fijar(3, 1000, paso), 1000, paso)).toBe(0.5);

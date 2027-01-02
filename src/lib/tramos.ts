@@ -12,7 +12,8 @@ export interface Tramo {
 /** El tramo que toca en `y`. Al pasar de la última familia sigue la primera. */
 export function avanzar(t: Tramo, y: number, paso: number, total: number): Tramo {
   if (paso <= 0) return t;
-  const saltos = Math.floor((y - t.desde) / paso);
+  // el pequeño margen absorbe el redondeo de sumar y restar pasos con decimales
+  const saltos = Math.floor((y - t.desde) / paso + 1e-6);
   if (!saltos) return t;
   return { desde: t.desde + saltos * paso, parada: (((t.parada + saltos) % total) + total) % total };
 }
