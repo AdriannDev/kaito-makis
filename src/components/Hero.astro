@@ -60,10 +60,10 @@ import Neon from './Neon.astro';
 
   /* aquí se para el maki: el 3D mide esta caja y la imagen fija calza en el mismo sitio */
   .agarre {
-    position: absolute; left: var(--eje); top: calc(4.15rem + 7.5svh + 135 * var(--u)); bottom: calc(var(--tabla) * 0.7);
+    position: absolute; z-index: 2; left: var(--eje); top: calc(4.15rem + 7.5svh + 135 * var(--u)); bottom: calc(var(--tabla) * 0.7);
     aspect-ratio: 1.15; translate: -50% 0; pointer-events: none;
   }
-  .quieto { position: absolute; z-index: 2; left: 50%; bottom: -17%; height: 138.9%; width: auto; max-width: none; translate: -50% 0; }
+  .quieto { position: absolute; left: 50%; bottom: -17%; height: 138.9%; width: auto; max-width: none; translate: -50% 0; }
   /* se queda debajo mientras el maki 3D aparece encima */
   :global(.js-3d) .quieto { visibility: hidden; transition: visibility 0s 0.35s; }
 
@@ -106,7 +106,8 @@ import Neon from './Neon.astro';
     .cta .btn { padding-inline: 0.85rem; font-size: 0.9375rem; font-stretch: 90%; }
     .lema::before, .resto::before { inset: -0.9rem -1.25rem; }
     .agarre { position: relative; left: auto; top: auto; bottom: auto; aspect-ratio: auto; translate: none; margin: clamp(0.75rem, 2.2svh, 1.5rem) 0 calc(var(--tabla) * -0.24); }
-    .quieto { bottom: max(-17%, -15.1vw); max-height: 123.9vw; }
+    /* en vertical la cámara 3D está más lejos y el maki se ve un poco más bajo */
+    .quieto { bottom: max(-16.2%, -14.4vw); height: 132.2%; max-height: 118vw; }
     .tabla {
       justify-content: space-between; align-items: flex-end; gap: 0.5rem; padding-bottom: 0.2rem; font-size: clamp(0.71875rem, 3.2vw, 0.8125rem); line-height: 1.35; white-space: nowrap;
       background: radial-gradient(38% 44% at 8% 0, rgb(255 110 30 / 0.3), transparent), radial-gradient(38% 44% at 92% 0, rgb(160 80 255 / 0.28), transparent), var(--arroz);

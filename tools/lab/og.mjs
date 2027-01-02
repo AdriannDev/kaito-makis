@@ -9,8 +9,8 @@ const browser = await chromium.launch({ args: ['--disable-gpu'] });
 const page = await browser.newPage({ viewport: { width: ancho, height: alto + menu }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
 await page.goto('http://localhost:4321/', { waitUntil: 'load' });
 await page.addStyleTag({
-  content: `astro-dev-toolbar, .top, .dock, .skip, .hero .lead, .hero .cta, .hero .tabla span, .hero .burbujas { display: none !important }
-    .hero .tabla { font-size: 1.25rem !important } .hero .agarre { margin-top: 1.9rem !important }`,
+  content: `astro-dev-toolbar, .top, .dock, .skip, .hero .cta, .hero .tabla span, .hero .burbujas { display: none !important }
+    .hero .tabla { font-size: 1.25rem !important } .hero .lead { font-size: 1.75rem !important; margin-bottom: 1rem }`,
 });
 await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].filter((i) => i.loading !== 'lazy').map((i) => i.decode().catch(() => {}))]));
 await page.waitForTimeout(200);
