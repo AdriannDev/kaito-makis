@@ -39,7 +39,7 @@ const nombre = (id?: string) => makis.find((m) => m.id === id)?.name;
         <ul>
           {makis.filter((m) => m.family === f.id).map((m) => (
             <li>
-              <a href="#makis" data-ver={m.id}>
+              <a href="#sabor" data-ver={m.id}>
                 <span class="t" style={`background: var(--${m.field})`}><img src={ruta(`quietos/mini/${m.id}.webp`)} alt="" width="224" height="252" loading="lazy" /></span>
                 <span class:list={['n', { largo: m.name.length > 16 }]}>{m.name}{m.isNew && <em>Nuevo</em>}</span>
                 <span class="i"><b>Por dentro</b> {m.inside.join(', ').toLowerCase()}</span>

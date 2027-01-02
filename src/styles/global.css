@@ -16,8 +16,6 @@
   /* con el celular echado, la muesca manda */
   --pad: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --gap: clamp(5.75rem, 11vw, 10rem);
-  /* diámetro del logo que cuelga de la cabecera */
-  --logo: clamp(4rem, 5.6vw, 5.25rem);
 
   color-scheme: light;
   accent-color: var(--coral);

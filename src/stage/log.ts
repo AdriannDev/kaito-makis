@@ -18,8 +18,8 @@ export interface LogPose {
   hideFirst: boolean;
 }
 
-/** Fila donde descansa cada ingrediente cuando la hoja está abierta. */
-export const ROWS = { hat: 1.8, palta: -1.68, ebi: -4.36 };
+/** Fila donde descansa cada ingrediente cuando la hoja está abierta. La cubierta queda pegada al borde de la hoja, encima de su nombre. */
+export const ROWS = { hat: 1.2, palta: -1.68, ebi: -4.36 };
 const FLOOR = RICE + NORI;
 const PIVOT = 1.18;
 const clamp = (t: number) => Math.min(1, Math.max(0, t));

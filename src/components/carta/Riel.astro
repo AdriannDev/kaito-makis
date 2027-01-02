@@ -27,8 +27,8 @@ const secciones = [
     --edge: max(0.5rem, calc(var(--pad) - 1.35rem));
     position: sticky; z-index: 19; top: calc(var(--cab) - 1px); height: var(--riel);
     display: flex; align-items: center; gap: 1.5rem; margin-inline: var(--edge);
-    /* a la izquierda cuelga el logo de la cabecera */
-    padding: 0 0.6rem 0.25rem calc(var(--pad) - var(--edge) + var(--logo) + 1.75rem);
+    /* empieza donde empieza el nombre de la cabecera */
+    padding: 0 0.6rem 0.25rem calc(var(--pad) - var(--edge));
     background: var(--nori); color: var(--arroz); border-radius: 0 0 1.75rem 1.75rem;
   }
   nav { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }

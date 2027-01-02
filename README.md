@@ -91,6 +91,8 @@ El pedido se guarda en el navegador de cada persona, no en un servidor. Los nomb
 4. Guarda su foto en `src/assets/carta/<id>.webp` y descríbela en `src/data/carta-fotos.json`.
 5. `npm test` confirma que no falta nada.
 
+Al bajar por el visor pasa un maki de cada familia. Cuál representa a cada una se elige con `pasa`, en `src/lib/makis.ts`.
+
 Si el maki lleva un ingrediente que todavía no existe en 3D, se modela en `tools/kitchen` y se empaqueta con `npm run cocina`. Los pasos 2 y este usan Python 3.13 con `pip install -r tools/requirements.txt`.
 
 ## Cómo está hecha

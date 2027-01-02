@@ -23,7 +23,7 @@ if (q === 'rollo') {
   const log = new Log(n, 700, true, await buildMaki('/cocina/', makis[0]));
   log.pose({ curl: 0, count: n - 1, gap: 0, leave: 0, hideFirst: false });
   stage.scene.add(log.group);
-  shot = { cx: W / 2, cy: H * 0.5, s: W / 13.6, az: -90 * RAD, el: 70 * RAD, x: -1.72, y: 0, z: (-(n - 1) / 2) * T, tilt: 0 };
+  shot = { cx: W / 2, cy: H * 0.5, s: W / 13.6, az: -90 * RAD, el: 70 * RAD, x: -2.02, y: 0, z: (-(n - 1) / 2) * T, tilt: 0 };
   reach = 8.6;
 } else {
   const hero = q === 'portada';

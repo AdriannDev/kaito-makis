@@ -1,11 +1,15 @@
 ---
 import { ruta } from '../lib/ruta';
 
+/**
+ * El rollo es un acevichado, pero cada maki cambia de cubierta y de relleno: `otros` lo dice con ejemplos de la carta.
+ * Donde no hay sitio se ocultan los ejemplos y se sigue leyendo bien («Pesca del día u otra cubierta»).
+ */
 const capas = [
-  { id: 'pesca', name: 'Pesca del día', from: 'Perú', text: 'Fresca, en láminas, como para tiradito.' },
-  { id: 'palta', name: 'Palta', from: 'Perú', text: 'La cremosidad que le faltaba al arroz.' },
-  { id: 'ebi', name: 'Langostino al panko', from: 'Japón', text: 'Ebi furai: dorado por fuera, jugoso por dentro.' },
-  { id: 'nori', name: 'Nori y arroz de sushi', from: 'Japón', text: 'La hoja que sostiene todo lo demás.' },
+  { id: 'pesca', name: 'Pesca del día', otros: ['o pulpo, carne, mango ', 'u otra cubierta'], text: 'Fresca, en láminas, como para tiradito.' },
+  { id: 'palta', name: 'Palta', otros: ['o queso crema, plátano ', 'u otro relleno'], text: 'La cremosidad que le faltaba al arroz.' },
+  { id: 'ebi', name: 'Langostino al panko', otros: ['o lomo, trucha ', 'u otro relleno'], text: 'Dorado por fuera, jugoso por dentro.' },
+  { id: 'nori', name: 'Nori y arroz de sushi', text: 'La hoja que sostiene todo lo demás.' },
 ];
 ---
 <section class="rollo" id="rollo" data-rollo aria-labelledby="rollo-t">
@@ -19,8 +23,10 @@ const capas = [
     <ol class="capas" data-capas>
       {capas.map((c) => (
         <li data-capa={c.id}>
-          <strong class="wide">{c.name}</strong>
-          <span class="de" data-de={c.from}>{c.from}</span>
+          <p class="fila">
+            <strong class="wide">{c.name}</strong>
+            {c.otros && <span class="otros"><span class="ej">{c.otros[0]}</span>{c.otros[1]}</span>}
+          </p>
           <span class="txt">{c.text}</span>
         </li>
       ))}
@@ -38,11 +44,8 @@ const capas = [
   .quieto { width: 100%; margin-block: 2rem; }
   .capas { display: grid; gap: 1.25rem; }
   li strong { display: block; font-size: clamp(1.25rem, 3.4vw, 3rem); }
-  .de {
-    display: inline-block; margin: 0.5rem 0.6rem 0 0; padding: 0.28rem 0.7rem; border-radius: 99px;
-    font: 800 0.8125rem/1.1 var(--display); font-stretch: 110%; background: var(--arroz); color: var(--nori);
-  }
-  .de[data-de='Perú'] { background: var(--coral); }
+  .otros { display: block; margin-top: 0.35rem; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+  .txt { display: block; margin-top: 0.35rem; }
 
   :global(.js-3d) .rollo { height: 620svh; }
   :global(.js-3d) .pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
@@ -57,20 +60,31 @@ const capas = [
   }
   :global(.js-3d) .fin { color: var(--nori); }
   :global(.js-3d) .capas { position: absolute; inset: 0; }
+  /* cada nombre va sobre el alga, justo debajo de su ingrediente, y no se sale de la hoja */
   :global(.js-3d) .capas li {
-    position: absolute; left: 0; right: var(--x, 0px); top: 0; margin-left: var(--x, 0px); color: var(--arroz);
-    opacity: var(--o, 0); translate: 0 calc(var(--y, 0px) - 50%);
-    display: flex; align-items: center; gap: 0.35rem 1rem;
+    position: absolute; left: var(--x, 0px); right: var(--r, 0px); top: 0; color: var(--arroz); container-type: inline-size;
+    font-size: clamp(1.35rem, min(3.3vw, 5.3vh), 4rem); opacity: var(--o, 0); translate: 0 calc(var(--y, 0px) - 50%);
   }
-  :global(.js-3d) .capas strong {
-    font-size: clamp(1.35rem, min(3.3vw, 5.3vh), 4rem); font-stretch: calc(50% + var(--abre, 100%) * var(--o, 0)); white-space: nowrap;
-    text-shadow: 0 0 0.6em rgb(11 10 9 / 0.75), 0 0 0.12em rgb(11 10 9 / 0.65);
-  }
-  :global(.js-3d) .capas .de { margin: 0; }
+  :global(.js-3d) .fila { display: flex; align-items: baseline; gap: 0 1rem; text-shadow: 0 0 1.4rem rgb(11 10 9 / 0.75), 0 0 0.3rem rgb(11 10 9 / 0.65); }
+  :global(.js-3d) .capas strong { font-size: 1em; font-stretch: calc(50% + 45% * var(--o, 0)); white-space: nowrap; }
+  :global(.js-3d) .otros { margin: 0; font-size: clamp(1rem, 2.7vh, 1.625rem); line-height: 1.2; white-space: nowrap; }
   :global(.js-3d) .capas .txt { display: none; }
+  /* el nombre más largo lleva ejemplos solo si entran en la hoja */
+  :global(.js-3d) .capas [data-capa='ebi'] .ej { display: none; }
+  @container (min-width: 18.5em) { :global(.js-3d) .capas [data-capa='ebi'] .ej { display: inline; } }
   /* el último nombre cae fuera del alga, sobre el campo de color */
   :global(.js-3d) .capas li:last-child { color: var(--nori); }
-  :global(.js-3d) .capas li:last-child strong { text-shadow: none; }
-  @media (max-width: 52rem) { :global(.js-3d) .capas li { --abre: 45%; } }
-
+  :global(.js-3d) .capas li:last-child .fila { text-shadow: none; }
+  @media (max-aspect-ratio: 1) {
+    :global(.js-3d) .fila { flex-direction: column; gap: 0.2rem; }
+    :global(.js-3d) .capas li { font-size: clamp(1.35rem, 4vw, 2.6rem); }
+    :global(.js-3d) .otros { font-size: clamp(0.9375rem, 2.4vw, 1.5rem); }
+    :global(.js-3d) .capas [data-capa='ebi'] .ej { display: inline; }
+  }
+  /* celular echado: la hoja es angosta y la variante se anota al lado, sobre el campo */
+  @media (max-height: 34rem) and (min-aspect-ratio: 1) {
+    :global(.js-3d) .capas li { font-size: 1.15rem; }
+    :global(.js-3d) .otros { position: absolute; left: calc(100% + 1.75rem); right: calc(1.25rem - var(--r, 0px)); font-size: 0.9375rem; white-space: normal; color: var(--nori); text-shadow: none; }
+    :global(.js-3d) .capas [data-capa='ebi'] .ej { display: inline; }
+  }
 </style>

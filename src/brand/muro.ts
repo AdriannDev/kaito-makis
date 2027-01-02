@@ -1,11 +1,11 @@
 import { LETREROS, type Nombre, type Tono } from './neon';
 
-/** Lugar de un letrero: x desde el centro, en unidades de muro; y en milésimas del alto de la portada. */
+/** Lugar de un letrero: x desde el eje del letrero KAI-TO, en unidades de muro; y en milésimas del alto de la portada. */
 type Punto = readonly [x: number, y: number];
 
 export interface Lugar {
   id: Nombre;
-  /** En pantalla echada: entre −800 y 800 se ve siempre; más allá, solo en pantallas anchas. */
+  /** En pantalla echada se ve siempre de −970 a 340; una laptop común llega de −1500 a 560. El texto va de −1450 a −330, desde 400 hacia abajo. */
   h?: Punto;
   /** En pantalla parada: un celular muestra de −397 a 397; una tableta, un poco más. */
   v?: Punto;
@@ -18,50 +18,44 @@ export interface Lugar {
   a?: string;
 }
 
-/** La pared, en el orden de los locales: lo de comer a la izquierda, lo de brindar a la derecha. */
+/** La pared: encendida alrededor del texto y del maki, y a media luz detrás de las letras. */
 export const PARED: readonly Lugar[] = [
-  { id: 'letseat', h: [-520, 205], v: [-520, 150], g: 3 },
-  { id: 'langostino', h: [-734, 196], v: [-520, 900] },
-  { id: 'flecha', h: [-372, 262], g: 180 },
-  { id: 'all', h: [-684, 444], v: [-262, 196], a: 'barra-libre' },
-  { id: 'boca', h: [-443, 472], v: [-8, 186] },
-  { id: 'estrella', h: [-548, 338], v: [-132, 268], g: 8, e: 0.85, c: 'naranja' },
-  { id: 'flama', h: [-738, 735], v: [-312, 738] },
-  { id: 'sello', h: [-578, 706], v: [-520, 400] },
-  { id: 'estrella', h: [-405, 640], v: [-222, 652], g: -12, e: 0.92, c: 'amarillo' },
-  { id: 'pez', h: [-318, 752] },
-  { id: 'burbujas', h: [-190, 606], v: [226, 652] },
-  { id: 'pezmaki', h: [-530, 874] },
-  { id: 'nube', h: [-300, 893] },
-  { id: 'flecha', h: [366, 160] },
-  { id: 'mano', h: [500, 214], v: [222, 178] },
-  { id: 'estrella', h: [636, 132], v: [128, 96], g: 10, c: 'azul' },
-  { id: 'rayo', h: [740, 172], v: [352, 128] },
-  { id: 'tarros', h: [690, 312], v: [372, 250] },
-  { id: 'cara', h: [430, 418], v: [520, 130] },
-  { id: 'estrella', h: [548, 352], g: -8, e: 0.85 },
-  { id: 'naruto', h: [564, 452] },
-  { id: 'cheers', h: [712, 470] },
-  { id: 'makis', h: [312, 722], v: [316, 768], a: 'makis' },
-  { id: 'ikt', h: [456, 616], v: [520, 420] },
-  { id: 'nigiri', h: [664, 616], v: [530, 700] },
-  { id: 'estrella', h: [578, 552], e: 0.8, c: 'naranja' },
-  { id: 'huevos', h: [424, 812], v: [318, 916] },
-  { id: 'estrella', h: [530, 740], g: 14, c: 'violeta' },
-  { id: 'ramen', h: [562, 852], v: [510, 900] },
-  { id: 'mar', h: [722, 778] },
-  // los costados de una pantalla ancha
-  { id: 'pokes', h: [-905, 296], v: [-520, 700], a: 'barra' },
-  { id: 'sandwich', h: [-944, 566] },
-  { id: 'vaso', h: [-878, 790] },
-  { id: 'sopa', h: [-1062, 250], v: [-306, 894] },
-  { id: 'estrella', h: [-1050, 720], c: 'azul' },
-  { id: 'tocino', h: [868, 300] },
-  { id: 'vaso', h: [985, 260] },
-  { id: 'sopa', h: [905, 600] },
-  { id: 'estrella', h: [860, 740], c: 'celeste' },
-  { id: 'langostino', h: [1050, 560], g: -20 },
-  { id: 'sello', h: [985, 840] },
+  // la fila de arriba, sobre el titular
+  { id: 'flecha', h: [-356, 296], g: 180 },
+  { id: 'letseat', h: [-500, 212], v: [-520, 150], g: 3 },
+  { id: 'boca', h: [-752, 250], v: [-10, 168] },
+  { id: 'estrella', h: [-618, 342], g: 8, e: 0.85, c: 'naranja' },
+  { id: 'all', h: [-1000, 246], v: [-268, 170], a: 'barra-libre' },
+  { id: 'langostino', h: [-1188, 232], v: [-520, 900] },
+  { id: 'pokes', h: [-1352, 250], v: [-520, 700], a: 'barra' },
+  { id: 'sopa', h: [-1530, 220], v: [-306, 894] },
+  // al lado de los botones
+  { id: 'flama', h: [-330, 742], v: [-312, 738] },
+  { id: 'sello', h: [-512, 790], v: [-520, 400] },
+  { id: 'burbujas', h: [-268, 440], v: [226, 652] },
+  { id: 'estrella', h: [-400, 640], v: [-222, 652], g: -12, e: 0.92, c: 'amarillo' },
+  { id: 'pezmaki', h: [-760, 858] },
+  // detrás de las letras
+  { id: 'cara', h: [-470, 480], v: [520, 130] },
+  { id: 'pez', h: [-740, 470], v: [-250, 414] },
+  { id: 'nube', h: [-980, 520], v: [40, 500] },
+  { id: 'sandwich', h: [-1240, 480] },
+  { id: 'vaso', h: [-1470, 560] },
+  { id: 'nigiri', h: [-720, 700], v: [530, 700] },
+  { id: 'langostino', h: [-960, 720], g: -20 },
+  { id: 'huevos', h: [-1180, 740], v: [318, 916] },
+  // alrededor del maki
+  { id: 'mano', h: [478, 218], v: [208, 166] },
+  { id: 'estrella', h: [350, 306], v: [128, 96], g: 10, c: 'azul' },
+  { id: 'rayo', v: [350, 176] },
+  { id: 'tarros', h: [468, 408], v: [520, 262] },
+  { id: 'naruto', h: [286, 430], v: [290, 540] },
+  { id: 'makis', h: [292, 716], v: [316, 768], a: 'makis' },
+  { id: 'ikt', h: [450, 592], v: [520, 420] },
+  { id: 'mar', h: [440, 800], v: [262, 392] },
+  { id: 'estrella', h: [538, 706], g: 14, c: 'violeta' },
+  { id: 'cheers', v: [-280, 560] },
+  { id: 'ramen', h: [600, 850], v: [510, 900] },
 ];
 
 /** Cuánto se extiende el resplandor alrededor de un letrero. */
