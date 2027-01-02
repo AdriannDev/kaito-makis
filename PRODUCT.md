@@ -42,7 +42,7 @@ Barra de sushi japo‑peruana en Lima con dos locales (Miraflores y Surco). Cada
 ## Brand Commitments
 
 - Nombre: **KAI‑TO**, con guion. Barra Fusión / Fusion Sushi Bar. Kana: かいと. Lema en el logo: 食べ放題 (come todo lo que quieras).
-- Logo oficial: el círculo crema con el kanji 海 (mar), las montañas, tres olas y el nombre en azul y coral. Es el que Kaito usa siempre; la geisha de noviembre de 2026 no se usa.
+- Logo oficial: el círculo crema con el kanji 海 (mar), las montañas, tres olas y el nombre en azul y coral. Es el que Kaito usa siempre; la geisha de noviembre de 2026 no se usa. En la página va solo su nombre, porque el círculo desproporciona la cabecera (1 de enero de 2027).
 - Colores: azul marino #303D71, rojo coral #E35956, crema #F1F1E7 y negro.
 - Voz: cercana, juguetona, de tú, con humor de redes. Nunca solemne.
 - Los locales tienen un muro negro con neones de colores. Es la esencia de Kaito y le da color al local: por eso es la portada de la web.

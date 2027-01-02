@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T09:53:11Z",
+  "generatedAt": "2027-01-02T04:32:19Z",
   "title": "Design System: KAI-TO Barra Fusión",
   "extensions": {
     "colorMeta": {
@@ -397,14 +397,6 @@
       "css": ".ds-cinta { display: flex; align-items: center; gap: 1.5rem; padding: 0.6rem 1.35rem; border-radius: 0 0 1.75rem 1.75rem; background: #0b0a09; color: #f1f1e7; font: 800 0.9375rem/1 'Anybody Variable', 'Arial Narrow', sans-serif; } .ds-cinta strong { margin-right: auto; font-size: 1.375rem; font-weight: 900; } .ds-cinta a { display: block; padding: 0.9rem 0; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 3px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-cinta a:hover, .ds-cinta a:focus-visible, .ds-cinta a[aria-current] { background-size: 100% 3px; } .ds-cinta a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }"
     },
     {
-      "name": "Etiqueta de origen",
-      "kind": "chip",
-      "refersTo": "etiqueta-peru",
-      "description": "Dice de dónde viene cada capa del maki.",
-      "html": "<span class=\"ds-origen ds-origen-peru\">Perú</span> <span class=\"ds-origen\">Japón</span>",
-      "css": ".ds-origen { display: inline-block; padding: 0.28rem 0.7rem; border-radius: 99px; background: #f1f1e7; color: #0b0a09; font: 800 0.8125rem/1.1 'Anybody Variable', 'Arial Narrow', sans-serif; font-stretch: 110%; } .ds-origen-peru { background: #e35956; }"
-    },
-    {
       "name": "Corte",
       "kind": "custom",
       "refersTo": "opcion-elegida",
@@ -441,7 +433,7 @@
     "northStar": "Una noche en la barra de Kaito",
     "overview": "La página empieza sentada en el local: al frente, la pared negra con sus letreros de neón; sobre la tabla, un maki de verdad. Al bajar, ese maki se vuelve rollo, se abre capa por capa y se corta en doce. Después vienen los platos, uno tras otro, enteros y del tamaño del apetito.\n\nLos colores de la interfaz son los cuatro de Kaito: el negro de sus paredes, y la crema, el rojo coral y el azul marino de su logo. Los demás los ponen la comida y los neones. La letra se enrolla y se desenrolla: la misma familia pasa de muy angosta a muy ancha, y ese contraste hace de título, de pausa y de respuesta al dedo.\n\nRechaza el sitio de sushi oscuro y elegante, la comida recortada en círculos, el carrusel de fotos con la carta en PDF y cualquier rayo de sol naciente.",
     "keyCharacteristics": [
-      "La pared de neón de los locales como portada: 30 letreros redibujados a partir de la pared real.",
+      "La pared de neón de los locales como portada: 29 letreros redibujados a partir de la pared real.",
       "Fotos enteras, a sangre y de esquinas rectas. Lo redondo es solo lo que se toca.",
       "Campos planos de coral y marino que ocupan secciones enteras, siempre separados por negro o crema.",
       "Un titular partido en dos anchos: una línea al 50 % y otra al 150 %.",
@@ -485,7 +477,7 @@
       "**Do** dejar siempre a la vista lo que recibe el foco: ni la cabecera, ni la barra fija del celular, ni la carta lo tapan."
     ],
     "donts": [
-      "**Don't** redibujar, recolorear ni inclinar el logo. Va completo en su círculo crema, o solo su nombre: marino y coral sobre crema, crema y coral sobre negro. El KAI-TO celeste de la portada es el letrero de la pared, no el logo.",
+      "**Don't** redibujar, recolorear ni inclinar el logo. En la página va solo su nombre: crema y coral sobre negro, marino y coral sobre crema. El círculo completo queda para el ícono de la pestaña y las fichas de los buscadores. El KAI-TO celeste de la portada es el letrero de la pared, no el logo.",
       "**Don't** recortar un plato en círculo, en arco ni con esquinas redondeadas, y no taparlo con textos.",
       "**Don't** usar los colores ni el brillo del neón fuera de la portada.",
       "**Don't** poner sombras, degradados ni vidrio esmerilado en la interfaz. El único degradado es el reflejo de la pared en la tabla de la portada.",
