@@ -216,7 +216,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     flat(): Shot {
       const bar = tall() ? 0 : 76;
       const s = tall() ? (H() * 0.8) / 9.1 : Math.min((W() * 0.86) / (N * T), (H() - bar) / 10);
-      return { cx: W() / 2, cy: tall() ? H() * 0.535 : (H() + bar) / 2, s, az: -90 * RAD, el: 70 * RAD, x: -2.18, y: 0, z: middle, tilt: 0 };
+      return { cx: W() / 2, cy: tall() ? H() * 0.535 : (H() + bar) / 2, s, az: -90 * RAD, el: 70 * RAD, x: -2.6, y: 0, z: middle, tilt: 0 };
     },
     plate(): Shot {
       const r = plate.getBoundingClientRect();
@@ -355,9 +355,11 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
         const o = shown * (1 - soft(p, 0.67, 0.71));
         el.style.setProperty('--o', o.toFixed(3));
         if (o > 0) {
-          const at = stage.project(spots[i], i === 3 ? 0 : 0.29, left);
+          const at = { ...stage.project(spots[i], i === 3 ? 0 : 0.29, left) };
           el.style.setProperty('--y', `${at.y.toFixed(1)}px`);
+          const end = stage.project(spots[i], i === 3 ? 0 : 0.29, 0.5 * T);
           el.style.setProperty('--x', `${Math.max(20, at.x + 14).toFixed(1)}px`);
+          el.style.setProperty('--r', `${Math.max(20, W() - end.x + 14).toFixed(1)}px`);
         }
       });
     }
