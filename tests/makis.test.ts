@@ -30,6 +30,13 @@ test('cada maki va sobre un color de Kaito, y dos seguidos no comparten color', 
   expect(campos.filter((c, i) => c === campos[(i + 1) % campos.length])).toEqual([]);
 });
 
+test('al bajar por el visor pasa un maki de cada familia y el fondo cambia cada vez', () => {
+  const pasan = families.map((f) => makis.find((m) => m.id === f.pasa)!);
+  expect(pasan.map((m) => m?.family)).toEqual(families.map((f) => f.id));
+  expect(pasan[0]).toBe(makis[0]);
+  expect(pasan.filter((m, i) => m.field === pasan[i + 1]?.field)).toEqual([]);
+});
+
 test.each(makis.map((m) => [m.name, m] as const))('%s tiene familia, color, letra, imágenes, icono y piezas 3D', (_, m) => {
   expect(families.map((f) => f.id)).toContain(m.family);
   expect(css).toContain(`--${m.field}:`);

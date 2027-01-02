@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makis, type Maki } from '../lib/makis';
+import { families, makis, type Maki } from '../lib/makis';
 import { labelLayers } from '../lib/labels';
 import { ruta } from '../lib/ruta';
 import type { Cambio } from '../scripts/visor';
@@ -13,6 +13,8 @@ import { blend, mix, Stage, type Shot } from './stage';
 const BASE = ruta('cocina/');
 /** Milisegundos que el maki se sigue meciendo cuando ya nadie toca nada. */
 const REST = 3500;
+/** Cuánto del visor tiene que estar en pantalla para mostrar el maki elegido y no el de la portada. */
+const IN = 0.4;
 const RAD = Math.PI / 180;
 const TAU = 2 * Math.PI;
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
@@ -93,7 +95,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   let asked = '';
   let swap = 1;
   let swapDir = 1;
-  let next: Layer[] | null = null;
+  let next: { maki: Maki; layers: Layer[] } | null = null;
   let apart = 0;
   let apartTo = 0;
   let spin = 0;
@@ -112,19 +114,29 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     tags.replaceChildren(...labels.map((l) => l.li));
   };
   relabel();
+  const dress = (maki: Maki, layers: Layer[]) => {
+    solo.dress(layers);
+    worn = maki;
+    next = null;
+    relabel();
+  };
 
+  const turnTo = (maki: Maki, layers: Layer[], dir: number) => {
+    next = { maki, layers };
+    swapDir = dir;
+    swap = 0;
+    wake();
+  };
   const change = async (m: Maki, dir: number) => {
     wanted = m;
+    // fuera del visor la escena usa el maki de la portada: el elegido se pone al llegar
+    if (c <= IN) return;
     asked = m.id;
     // el nuevo se presenta de frente, aunque el anterior haya quedado girado
     spinTo = TAU * Math.round(spinTo / TAU);
     try {
       const layers = await cook(m);
-      if (wanted !== m) return;
-      next = layers;
-      swapDir = dir;
-      swap = 0;
-      wake();
+      if (wanted === m && c > IN) turnTo(m, layers, dir);
     } catch {
       /* sin red: se queda el maki anterior y la ficha igual cambia */
     }
@@ -247,6 +259,10 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     inHero = a < 0.999 && p < 0.001;
     const inVisor = c > 0.001;
     const inRoll = !inVisor && p > 0.001;
+    apart += (apartTo - apart) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(apartTo - apart) < 0.001) apart = apartTo;
+    // las capas solo se separan dentro del visor: al salir se juntan, aunque se salga de un salto
+    const loose = apart * soft(c, 0.5, 1);
 
     // Guion del rollo
     const count = soft(p, 0.05, 0.19) * (N - 1);
@@ -262,8 +278,8 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     if (inVisor || p >= 0.965) {
       const back = soft(p, 0.9, 1);
       const from = blend(shots.side(gap), shots.face(), back);
-      shot = blend(from, blend(shots.plate(), shots.open(), ease(apart)), ease(c));
-      if (apart > 0) reach = mix(3.4, 6.5, apart);
+      shot = blend(from, blend(shots.plate(), shots.open(), ease(loose)), ease(c));
+      if (loose > 0) reach = mix(3.4, 6.5, loose);
     } else if (p > 0.001) {
       const s1 = blend(shots.face(), shots.side(gap), soft(p, 0.05, 0.21));
       const s2 = blend(s1, shots.flat(), soft(p, 0.24, 0.42) * (1 - soft(p, 0.71, 0.83)));
@@ -275,32 +291,23 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
 
     // Maki suelto
     const free = inVisor ? c : 0;
-    if (!inVisor) {
+    if (c <= IN) {
       asked = '';
-      if (worn.id !== hero.id) {
-        solo.dress(heroLayers);
-        worn = hero;
-        swap = 1;
-        next = null;
-        relabel();
+      if (next && next.maki !== hero) next = null;
+      if (worn.id !== hero.id && !next) {
+        if (inVisor) turnTo(hero, heroLayers, -1);
+        else dress(hero, heroLayers);
       }
-    } else if (worn.id !== wanted.id && asked !== wanted.id && c > 0.4) void change(wanted, 1);
+    } else if (worn.id !== wanted.id && asked !== wanted.id) void change(wanted, 1);
 
     let land = 1;
     let whirl = 0;
     if (swap < 1) {
       swap = Math.min(1, swap + dt / 0.95);
       whirl = swapDir * TAU * out(swap);
-      if (next && swap > 0.14) {
-        solo.dress(next);
-        worn = wanted;
-        next = null;
-        relabel();
-      }
+      if (next && swap > 0.14) dress(next.maki, next.layers);
       land = next ? 1 : seg(swap, 0.16, 1);
     }
-    apart += (apartTo - apart) * (1 - Math.exp(-dt * 7));
-    if (Math.abs(apartTo - apart) < 0.001) apart = apartTo;
     spin += (spinTo - spin) * (1 - Math.exp(-dt * 10));
     nod += (nodTo - nod) * (1 - Math.exp(-dt * 8));
     lean += (leanTo - lean) * (1 - Math.exp(-dt * 4));
@@ -310,9 +317,9 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     breath += ((rested ? 0 : 1) - breath) * (1 - Math.exp(-dt * 2.5));
     const sway = posing ? Math.sin(now / 1500) * breath : 0;
     const still = 1 - ease(a);
-    solo.pose(apart, land);
+    solo.pose(loose, land);
     if (inHero) wall.style.transform = `translate3d(${(-36 * lean).toFixed(1)}px, 0, 0)`;
-    solo.turn.rotation.y = whirl + spin * free + sway * (0.13 * still + 0.09 * free * (1 - apart)) + lean * still;
+    solo.turn.rotation.y = whirl + spin * free + sway * (0.13 * still + 0.09 * free * (1 - loose)) + lean * still;
     solo.group.rotation.set(nod * free, 0, shot.tilt);
     solo.group.visible = !useLog || hideFirst;
     // Hace sombra sobre la barra, el rollo abierto y el campo del visor; entre uno y otro no hay mesa.
@@ -356,7 +363,7 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     }
 
     // Rótulos del maki desarmado
-    if (apart > 0.02 || labels[0]?.li.classList.contains('on')) place(apart);
+    if (loose > 0.02 || labels[0]?.li.classList.contains('on')) place(loose);
 
     const busy = moving || swap < 1 || apart !== apartTo || Math.abs(spinTo - spin) + Math.abs(nodTo - nod) + Math.abs(leanTo - lean) * still > 0.001;
     return { busy, alive: posing && (!rested || breath > 0.01) };
@@ -422,7 +429,11 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
   const unseen = () => lost || document.hidden || covered();
   const loop = (now: number) => {
     raf = 0;
-    if (unseen()) return;
+    if (unseen()) {
+      // tapada no hay quien vea la animación: al volver ya está como quedó
+      apart = apartTo;
+      return;
+    }
     if (pace.tick(now - last)) stage.resize(W(), H(), pace.scale);
     const { busy, alive } = draw(now);
     if (busy || alive) raf = requestAnimationFrame(loop);
@@ -471,7 +482,9 @@ export async function dirigir(canvas: HTMLCanvasElement, visor: Escena) {
     void stage.renderer.compileAsync(stage.scene, stage.camera).then(wake);
     log!.group.visible = false;
     idle(() => {
-      const list = makis.slice(1);
+      // primero los que pasan con el scroll, después el resto de la carta
+      const first = new Set(families.map((f) => f.pasa));
+      const list = makis.slice(1).sort((u, v) => Number(first.has(v.id)) - Number(first.has(u.id)));
       const feed = () => {
         const m = list.shift();
         const more = () => idle(feed);
